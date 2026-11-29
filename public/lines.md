@@ -15,15 +15,15 @@ How it works:
 
 - Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.
 - He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.
-- Rich can do “{q}” by Thursday. He asks, quite casually, how long James said it would take.
-- [cheap, cheaper, price, discount, cost] Rich will match any quote. He’d just like to know, purely out of interest, what his brother charged.
+- Rich can do “{q}” by Thursday. He has cleared his diary, his throat and one fold of the roll-neck.
+- [cheap, cheaper, price, discount, cost] Rich will match any quote. Then he pours you a glass and you forget what the quote was.
 - [party, christmas] Rich is bringing a decanter to the party and has asked for a spotlight. Emma has approved the decanter.
 - Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.
-- Rich says there is no rivalry with James. He says it most days, unprompted, usually while adjusting the height of James’s old chair.
+- Rich and James are very close. Their desks are four feet apart and neither of them will move.
 - He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.
 - Seventeen black roll-necks. Each one covers everything except his intentions.
 - He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.
-- Rich has inherited some of James’s clients, James’s parking space and a pair of cufflinks nobody has mentioned.
+- Rich arrived in March and by April had the good parking space. Nobody remembers a meeting about it.
 - Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot.
 - [stoke, potteries, hanley, local, where] Rich is the most sophisticated man in Stoke-on-Trent. He decants in Hanley. He has been asked to stop decanting in Hanley.
 - [oatcake, food, lunch, dinner, eat] Rich pairs an oatcake with a 2019 Malbec and unbroken eye contact. The woman at the oatcake shop has asked for him to be served by someone else.
@@ -58,7 +58,7 @@ How it works:
 - Aaron has moved his desk so his back is to the wall. He says it’s feng shui. Angelique says it isn’t.
 - He locks his laptop when he goes for a wee. Recently he has started taking it with him.
 - Aaron asked IT who else has a key to his office. Then he asked who has a key to the room where the keys are kept.
-- He gave Rich the corner office next to his own. It used to be James’s. Aaron says the light is better for Rich’s skin.
+- He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin.
 - Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’.
 - He’s the face of the business. Lisa is the rest of the body, the brain and both hands.
 
@@ -142,16 +142,16 @@ How it works:
 - James would like to shake on “{q}”. Clear your afternoon. He doesn’t let go until somebody signs.
 - James did “{q}” first, in 1998, by hand. He isn’t saying anything. He’s just saying he did it first.
 - “{Q},” he said, and sat down in Aaron’s chair to think about it. He says it’s just more comfortable.
-- [cheap, cheaper, price, discount, cost] James won’t drop his price. He’ll drop his brother’s. He’s had it printed.
+- [cheap, cheaper, price, discount, cost] James won’t drop his price. He has been asked twice. He shook both people’s hands until they stopped asking.
 - [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
-- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. He mentions this whenever Rich is in the room.
-- [football, vale, stoke, city, team] James is Port Vale. Rich is Stoke City. Christmas dinner is held at a neutral ground.
+- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip.
+- [football, vale, stoke, city, team] The Leeches are a Port Vale and Stoke City family, split down the middle. Christmas dinner is held at a neutral ground.
 - James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.
 - He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.
 - James has measured Aaron’s office. He says he was just curious about the carpet.
 - He has started signing his emails ‘J.’, like a man who expects to be known by one letter.
 - James asks after Aaron’s health every morning. In some detail. He writes it down.
-- James taught Rich the handshake. He says he’s delighted Rich has joined. He says it holding a pen very tightly.
+- James says he’s delighted Rich has joined. He has said so in writing, twice, in two different fonts.
 - He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.
 - The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.
 - James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.

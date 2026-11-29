@@ -1202,10 +1202,10 @@ $("#d4-bays").innerHTML =
   '<div class="bx cash"><div class="it">' + mini("katrina") + "</div>" + label("Cash office", "No entry", tier("katrina").label + ". She set every price on every sticker.", tier("katrina").note) + "</div>" +
   '<div class="bx ctr2"><div class="it">' + mini("pete") + "</div>" + label("Behind the counter", "Staff only", tier("pete").label + ". " + tier("pete").note, "Free. Cannot be returned.") + "</div>";
 var RV = ABG.org.rivalry, JA = ABG.member("james");
-$("#d4-lvl").innerHTML = "<h3>" + esc(RV.name) + '</h3><p class="s">Same recipe. Same aisle. Not speaking.</p><div class="lvl-r">' +
-  '<button type="button" class="ob l" data-goto="team" data-id="james" aria-label="View ' + esc(JA.name) + '’s profile"><span class="ob-t"><b>LEECH</b><span>The original · 30 years on shelf</span></span><span class="film">' + pic(JA.img, "", 300, 300) + '</span><span class="tg">' + esc(JA.tag) + '</span><span class="u">' + esc(JA.sticker.now) + " · 66p per martini</span></button>" +
+$("#d4-lvl").innerHTML = "<h3>" + esc(RV.name) + '</h3><p class="s">Same recipe. Same aisle.</p><div class="lvl-r">' +
+  '<button type="button" class="ob l" data-goto="team" data-id="james" aria-label="View ' + esc(JA.name) + '’s profile"><span class="ob-t"><b>LEECH</b><span>The original</span></span><span class="film">' + pic(JA.img, "", 300, 300) + '</span><span class="tg">' + esc(JA.tag) + '</span><span class="u">' + esc(JA.sticker.now) + " · 66p per martini</span></button>" +
   '<span class="vs" aria-hidden="true">v.</span>' +
-  '<button type="button" class="ob r" data-goto="team" data-id="riccardo" aria-label="View ' + esc(R.name) + '’s profile"><span class="ob-t"><b>LEECH</b><span>New in · Same recipe, younger</span></span><span class="film">' + pic(R.alt || R.img, "", 300, 300) + '</span><span class="tg">' + esc(R.tag) + '</span><span class="u">' + esc(R.sticker.now) + " · 38p per roll-neck</span></button>" +
+  '<button type="button" class="ob r" data-goto="team" data-id="riccardo" aria-label="View ' + esc(R.name) + '’s profile"><span class="ob-t"><b>LEECH</b><span>New in</span></span><span class="film">' + pic(R.alt || R.img, "", 300, 300) + '</span><span class="tg">' + esc(R.tag) + '</span><span class="u">' + esc(R.sticker.now) + " · 38p per roll-neck</span></button>" +
   '</div><p class="note">' + esc(RV.note) + "</p>";
 $("#d4-cline").textContent = ABG.org.couplesLine;
 $("#d4-multi").innerHTML = ABG.org.couples.map(function (c) {

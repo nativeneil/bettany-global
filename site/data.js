@@ -33,24 +33,24 @@ window.ABG = (function () {
   var team = [
     {
       id: "riccardo", bloke: true, partner: "emma", name: "Riccardo Leech", short: "Rich", img: "img/riccardo.jpg", alt: "img/riccardo-wine.jpg",
-      role: "Chief Disruption Officer", was: "James’s little brother. Liked wine.", arche: "The Disruptor", riser: true,
+      role: "Chief Disruption Officer", was: "Liked wine. That was the whole CV.", arche: "The Disruptor", riser: true,
       tag: "Move fast and smoulder.",
       lines: [
         "Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.",
-        "Rich says there is no rivalry with James. He says it most days, unprompted, usually while adjusting the height of James’s old chair.",
+        "Rich and James are very close. Their desks are four feet apart and neither of them will move.",
         "He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.",
         "Seventeen black roll-necks. Each one covers everything except his intentions.",
         "He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.",
-        "Rich has inherited some of James’s clients, James’s parking space and a pair of cufflinks nobody has mentioned.",
+        "Rich arrived in March and by April had the good parking space. Nobody remembers a meeting about it.",
         "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot."
       ],
       tpl: [
         "Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.",
         "He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.",
-        "Rich can do “{q}” by Thursday. He asks, quite casually, how long James said it would take."
+        "Rich can do “{q}” by Thursday. He has cleared his diary, his throat and one fold of the roll-neck."
       ],
       steps: ["Swirling “{q}” for ninety seconds", "Adjusting roll-neck to Setting 3"],
-      frag: { name: "DISRUPT", kind: "pour Homme", notes: ["Malbec, uncorked in a meeting", "Black merino", "His brother’s dignity"] },
+      frag: { name: "DISRUPT", kind: "pour Homme", notes: ["Malbec, uncorked in a meeting", "Black merino", "Somebody else’s parking space"] },
       bio: { prompt: "Looking for", answer: "A market I can enter quickly and leave changed." },
       phone: { number: "0898 DISRUPT", pitch: "“I’ll tell you what I’m wearing. It’s a roll-neck. It’s always a roll-neck.”" },
       sticker: { was: "£1,400 a day", now: "£6.50", note: "New in. Opened. Still breathing." },
@@ -93,7 +93,7 @@ window.ABG = (function () {
         "Aaron has moved his desk so his back is to the wall. He says it’s feng shui. Angelique says it isn’t.",
         "He locks his laptop when he goes for a wee. Recently he has started taking it with him.",
         "Aaron asked IT who else has a key to his office. Then he asked who has a key to the room where the keys are kept.",
-        "He gave Rich the corner office next to his own. It used to be James’s. Aaron says the light is better for Rich’s skin.",
+        "He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin.",
         "Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’.",
         "He’s the face of the business. Lisa is the rest of the body, the brain and both hands."
       ],
@@ -229,7 +229,7 @@ window.ABG = (function () {
         "James has measured Aaron’s office. He says he was just curious about the carpet.",
         "He has started signing his emails ‘J.’, like a man who expects to be known by one letter.",
         "James asks after Aaron’s health every morning. In some detail. He writes it down.",
-        "James taught Rich the handshake. He says he’s delighted Rich has joined. He says it holding a pen very tightly.",
+        "James says he’s delighted Rich has joined. He has said so in writing, twice, in two different fonts.",
         "He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.",
         "The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.",
         "James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.",
@@ -242,9 +242,9 @@ window.ABG = (function () {
       ],
       steps: ["Calibrating grip", "James is trying Aaron’s chair for size"],
       frag: { name: "HANDSHAKE", kind: "Vintage 1987", notes: ["Three martinis", "A blazer, warm from the car", "Grip"] },
-      bio: { prompt: "Green flag / red flag", answer: "A firm one. A younger brother." },
+      bio: { prompt: "Green flag / red flag", answer: "A firm one. People who say ‘disrupt’." },
       phone: { number: "0898 FIRM-GRIP", pitch: "“I’m holding the receiver right now. Very firmly. I won’t be the first to let go.”" },
-      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Slight wink. Do not shelve next to Rich." },
+      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Slight wink. Sold as seen." },
       sign: "TRADITIONAL HANDWORK · EST. 1987",
       replacedBy: "A DocuSign link. It doesn’t wink."
     },
@@ -362,7 +362,7 @@ window.ABG = (function () {
   var org = {
     title: "Who’s on top",
     tiers: [
-      { label: "On top", note: "New in. Has his brother’s old parking space. Hasn’t mentioned it.", ids: ["riccardo"] },
+      { label: "On top", note: "New in. Has the good parking space. Nobody remembers a meeting about it.", ids: ["riccardo"] },
       { label: "Actually on top", note: "The real power. Lets Aaron keep the title.", ids: ["lisa"] },
       { label: "Just helping out", note: "Has the spare keys, the minutes and three of the board.", ids: ["emma"] },
       { label: "Thinks he’s on top", note: "The boss. Sits with his back to the wall.", ids: ["aaron"] },
@@ -383,7 +383,7 @@ window.ABG = (function () {
       { ids: ["pete", "hayley"], name: "No Record", note: "He lives in fear that somebody wrote it down. She can’t remember last night at all. Between them, one clean record." },
       { ids: ["dan", "katrina"], name: "The Transfer Budget", note: "She controls the money. He wants a new striker. It’s not going in." }
     ],
-    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. They say there is no rivalry. They say it at the same time, slightly too loudly. HR has removed the letter openers." },
+    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. Everything is fine. They have each said so, separately, without being asked." },
     extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)", "One oatcake (shared)"],
     restructure: "Press to restructure. Each press replaces one more human with whatever AI can do the job. Stop when you feel something."
   };
