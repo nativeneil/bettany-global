@@ -1,73 +1,25 @@
-# React + TypeScript + Vite
+# A. Bettany Global
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A parody site for twelve friends and one Christmas party. It is not a real company.
 
-Currently, two official plugins are available:
+One page, five worlds. A visitor chooses how they would like to be sold to, and can change mood at any time. Every call to action in every world leads to the agent, Agentic Come-merce™.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| World | File | Idea |
+|---|---|---|
+| Maison Bettany | `site/worlds/d1.html` | A perfume house |
+| Smoulder | `site/worlds/d2.html` | A dating app |
+| Channel 969 | `site/worlds/d3.html` | Late-night telly and Teletext |
+| Reduced to Clear | `site/worlds/d4.html` | The yellow-sticker shelf |
+| Financial Models Upstairs | `site/worlds/d5.html` | A neon street |
 
-## React Compiler
+## How it is built
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `site/data.js` holds every joke, every profile, the org chart and the innuendo engine (`ABG.respond(text)`). Change a joke here and all five worlds change.
+- `site/shell.html` is the page: a thin strip, the stage, and the chooser.
+- Each world is a self-contained fragment mounted in a Shadow DOM. Its script returns `{ destroy, goAgent }`.
+- `node build.mjs` writes `dist/`. There are no dependencies.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm run build   # writes dist/
+npm run dev     # builds, then serves dist/
 ```

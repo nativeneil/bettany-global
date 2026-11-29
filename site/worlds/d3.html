@@ -1,0 +1,781 @@
+<!-- fonts: VT323&family=Anton&family=Archivo+Narrow:ital,wght@0,500;0,700;1,500 -->
+<style>
+.app{position:absolute;inset:0;container-type:size;overflow:hidden;background:#161616;background:linear-gradient(180deg,#2a2a2a 0,#121212 70%,#0a0a0a 100%);color:#fff;font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--tt:"VT323","Courier New",ui-monospace,monospace;--an:"Anton",Impact,"Arial Narrow Bold",sans-serif;--ar:"Archivo Narrow","Arial Narrow",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.app *{box-sizing:border-box}
+.app p,.app h1,.app h2,.app ul{margin:0;padding:0;font-weight:400}
+.app button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-radius:0;-webkit-tap-highlight-color:transparent}
+.app button:disabled{cursor:default}
+.app :focus-visible{outline:3px solid #ff0;outline-offset:2px;box-shadow:0 0 0 5px #000}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the set */
+.crt{position:absolute;left:6px;right:6px;top:6px;bottom:58px;border-radius:20px/24px;overflow:hidden;background:#000;container-type:size;--adv:.46;box-shadow:0 0 0 2px #000,0 0 0 3px #303030}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.track::-webkit-scrollbar,.hs::-webkit-scrollbar,.pv::-webkit-scrollbar,.vp::-webkit-scrollbar{display:none}
+.ch{flex:0 0 100%;width:100%;min-width:0;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+.pv{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:20;border-radius:inherit}
+.scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.2) 2px 3px)}
+.vig{background:radial-gradient(130% 100% at 50% 50%,rgba(0,0,0,0) 62%,rgba(0,0,0,.5) 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.6)}
+.glass{background:radial-gradient(90% 45% at 28% 6%,rgba(255,255,255,.07),rgba(255,255,255,0) 60%)}
+.static{position:absolute;inset:0;width:100%;height:100%;z-index:30;image-rendering:pixelated;pointer-events:none}
+.osd{position:absolute;top:3%;right:6%;z-index:31;pointer-events:none;text-align:right;font-family:var(--tt);color:#0f0;line-height:.85;text-shadow:3px 3px 0 #000,-1px -1px 0 #000}
+.osd b{display:block;font-weight:400;font-size:16cqw}
+.osd span{display:block;font-size:5.6cqw;line-height:1;margin-top:.15em;text-transform:uppercase}
+
+/* the remote */
+.remote{position:absolute;left:6px;right:6px;bottom:7px;height:44px;display:flex;align-items:stretch;gap:6px}
+.rb.tx{background:linear-gradient(180deg,#ff3df5,#b000a8);color:#fff;font-family:var(--an);font-weight:400;font-size:15px;letter-spacing:.06em;padding:0 10px}
+.rb{background:linear-gradient(180deg,#474747,#262626);border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 2px 0 #000;color:#eee;font:700 14px/1 var(--ar);letter-spacing:.08em;padding:0 12px;min-width:58px;text-transform:uppercase;white-space:nowrap}
+.rb:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.rb:disabled{opacity:.45;cursor:default}
+.led{flex:1;display:flex;align-items:center;gap:8px;background:#060606;border-radius:7px;padding:0 10px;box-shadow:inset 0 1px 4px #000,0 1px 0 rgba(255,255,255,.06);min-width:0;overflow:hidden}
+.led b{font:400 30px/1 var(--tt);color:#ff3b1f;text-shadow:0 0 8px rgba(255,59,31,.55);flex:none}
+.led span{font:400 17px/1 var(--tt);color:#a0a0a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;min-width:0}
+
+/* broadcast furniture */
+.fr{text-shadow:-.035em 0 rgba(255,0,64,.6),.035em 0 rgba(0,224,255,.6)}
+.st{display:inline-block;font-family:var(--an);font-weight:400;text-transform:uppercase;line-height:1.02;padding:.1em .26em .06em;letter-spacing:.01em;max-width:100%}
+.sY{background:#ff0;color:#000}.sM{background:#f0f;color:#fff}.sR{background:#f00;color:#fff}.sK{background:#000;color:#fff}.sB{background:#00f;color:#fff}
+.blink{animation:bl 1s linear infinite}
+@keyframes bl{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+.num{font:400 13cqw/.95 var(--an);color:#ff0;white-space:nowrap;letter-spacing:.005em}
+.redact{background:currentColor;letter-spacing:0}
+.hr{color:#ff0}
+.shade{position:absolute;inset:0;pointer-events:none}
+.crawl{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;z-index:6;background:#00f;color:#fff;font:700 15px/26px var(--ar);text-transform:uppercase;letter-spacing:.02em;overflow:hidden}
+.crawl .lab{flex:none;background:#f00;padding:0 8px;font:400 15px/26px var(--an);letter-spacing:.06em}
+.crawl .vp{flex:1;min-width:0;overflow:hidden;white-space:nowrap;scrollbar-width:none}
+.crawl .mv{display:inline-block;white-space:nowrap}
+.crawl .mv>span{display:inline-block;padding-left:10px}
+.crawl i{font-style:normal;color:#ff0;padding:0 .8em 0 .1em}
+.crawl.small{background:#000;font:500 13px/26px var(--ar);text-transform:none;letter-spacing:0;color:#ddd}
+.crawl.small .lab{background:#333;color:#fff;font:700 11px/26px var(--ar);letter-spacing:.12em;text-transform:uppercase}
+@keyframes cr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 969 cover */
+.cv .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cv .shade{background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 34%,rgba(0,0,0,.8) 58%,#000 88%)}
+.ident{position:absolute;left:5%;top:3.4%;font:400 15cqw/.86 var(--an);color:#fff;letter-spacing:-.01em}
+.ident small{display:block;font:400 4.4cqw/1.1 var(--tt);letter-spacing:.14em;margin-top:.35em;text-shadow:none}
+.cv .stack{position:absolute;left:4.5%;right:4.5%;bottom:36px;display:flex;flex-direction:column;align-items:flex-start;gap:min(1.1cqh,9px)}
+.cv .t1{font-size:7.4cqw}
+.cv .t2{font-size:10.2cqw}
+.tag{background:#000;color:#fff;font:700 4.4cqw/1.25 var(--ar);padding:.2em .45em;text-transform:uppercase;letter-spacing:.02em;max-width:100%}
+.vo{min-height:3.5em;font:400 5.6cqw/1.16 var(--tt);color:#fff;max-width:100%}
+.vo span,.cpl span,.subs>span{background:#000;padding:0 .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.call{display:flex;align-items:center;gap:2.4cqw;flex-wrap:wrap;text-align:left}
+.call .st{font-size:5.2cqw}
+.hint{font:400 4.6cqw/1.2 var(--tt);color:#0ff;text-transform:uppercase;background:#000;padding:.15em .4em;letter-spacing:.03em}
+
+/* 970 feature */
+.ft .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;background:#000}
+.ft .shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 52%,rgba(0,0,0,.85) 80%,#000 100%)}
+.bugs{position:absolute;left:4.5%;top:3.4%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:7px;pointer-events:none}
+.live{display:inline-flex;align-items:center;gap:.35em;background:#f00;color:#fff;font:400 5cqw/1 var(--an);padding:.18em .4em .12em;letter-spacing:.08em;text-transform:uppercase}
+.live i{width:.5em;height:.5em;border-radius:50%;background:#fff}
+.prem{font:700 3.6cqw/1.1 var(--ar);color:#ff0;text-transform:uppercase;letter-spacing:.12em;text-shadow:0 1px 0 #000}
+.prem b{display:block;font:400 9cqw/1 var(--an);color:#fff;letter-spacing:.01em}
+.vtap{position:absolute;left:0;right:0;top:0;bottom:40%;z-index:2;display:flex;align-items:center;justify-content:center}
+.vlab{font:400 9cqw/1 var(--tt);color:#0f0;background:rgba(0,0,0,.6);padding:.12em .45em;text-shadow:2px 2px 0 #000;border:2px solid #0f0}
+.ft.on .vlab{visibility:hidden}
+.vcr{position:absolute;right:6%;top:26%;z-index:3;font:400 7cqw/1 var(--tt);color:#0f0;text-shadow:2px 2px 0 #000;pointer-events:none}
+.lows{position:absolute;left:4.5%;right:4.5%;bottom:3.5%;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:9px;pointer-events:none}
+.lows button{pointer-events:auto}
+.tnow{font-size:5.4cqw;padding:.35em .55em .3em}
+.tnow small{font:400 .9em/1 var(--tt);margin-left:.4em;color:inherit}
+.lt,.ltr{display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.lt .nm{font-size:7.2cqw}
+.lt .rl{background:#000;color:#fff;font:600 3.9cqw/1.22 var(--ar);padding:.3em .55em;max-width:100%}
+.lt .rl em{color:#0ff;font-style:italic;font-weight:500}
+.cpl{font:400 4.5cqw/1.18 var(--tt);color:#fff}
+.cpl b{font-weight:400;color:#ff0}
+.brk{position:absolute;inset:0;z-index:5;background:#00f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;gap:3cqh}
+.brk .b1{font:400 26cqw/.9 var(--an);color:#fff}
+.brk .b2{font-size:7.6cqw}
+.brk .b3{font:400 5.2cqw/1.2 var(--tt);color:#ff0;max-width:30ch}
+
+/* 971 the lines */
+.ln .hs{position:absolute;left:0;right:0;top:0;bottom:26px}
+.hs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ad{flex:0 0 100%;width:100%;min-width:0;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
+.ad .pt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.ad .shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 54%,#000 90%)}
+.low{position:absolute;left:4%;right:4%;bottom:10px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.pitch{background:#000;color:#fff;font:italic 500 4.3cqw/1.28 var(--ar);padding:.3em .5em;max-width:100%}
+.subs{display:none;font:400 6cqw/1.18 var(--tt);color:#fff;max-width:100%;min-height:3.6em}
+.ad.oncall .pitch{display:none}
+.ad.oncall .subs{display:block}
+.ltr .nm{font-size:6.6cqw}
+.ltr .rl{background:#00f;color:#fff;font:700 3.7cqw/1.2 var(--ar);padding:.3em .55em;text-transform:uppercase;letter-spacing:.03em;max-width:100%}
+.cn{display:flex;align-items:center;gap:8px}
+.cn .st{font-size:5cqw}
+.cn small{font:400 4.6cqw/1 var(--tt);color:#0ff}
+.cn .tnow{font-size:5cqw}
+.ltr .rl em{font-style:italic;font-weight:500;text-transform:none;color:#ff0}
+.ctl{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
+.stay{flex:none;background:#0f0;color:#000;font:400 4.6cqw/1 var(--an);text-transform:uppercase;letter-spacing:.04em;padding:.55em .8em .45em}
+.stay[aria-pressed="true"]{background:#f00;color:#fff}
+.meter{font:400 5cqw/1 var(--tt);color:#0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.dnav{position:absolute;left:4%;top:10px;z-index:4;display:flex;align-items:stretch;background:#000}
+.dnav button{width:40px;height:36px;font:400 30px/1 var(--tt);color:#ff0}
+.dnav span{font:400 22px/36px var(--tt);color:#fff;padding:0 4px;min-width:5.4ch;text-align:center}
+.ad.pete{background:linear-gradient(90deg,#fff 0 12.5%,#bfbf00 12.5% 25%,#00bfbf 25% 37.5%,#00bf00 37.5% 50%,#bf00bf 50% 62.5%,#bf0000 62.5% 75%,#0000bf 75% 87.5%,#000 87.5%)}
+.ad.pete .shade{background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 46%,rgba(0,0,0,.85) 62%,#000 90%)}
+.disc{position:absolute;left:4%;right:4%;top:54px;background:#000;color:#fff;font:400 7.2cqw/1.05 var(--an);text-transform:uppercase;text-align:center;padding:.3em .4em}
+.slab{position:absolute;left:50%;top:calc(62px + 20cqw);transform:translateX(-50%);height:clamp(90px,calc(100cqh - 430px),250px);aspect-ratio:4/5;border:4px solid #000;background:#000;overflow:hidden}
+.slab img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.slate{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;gap:4px}
+.slate b{font:400 4.6cqw/1.02 var(--tt);color:#ff0;text-transform:uppercase}
+.slate span{font:400 4cqw/1.05 var(--tt);color:#fff}
+.num .redact{background:#ff0}
+
+/* 972 price crash */
+.pc{background:#000084}
+.pch{padding:16px 4.5% 12px;background:#000}
+.pch .st{font-size:4.4cqw}
+.pch h2{margin-top:.12em;font:400 18cqw/.92 var(--an);color:#ff0;text-transform:uppercase}
+.pch p{font:600 4.2cqw/1.25 var(--ar);color:#fff;margin-top:6px}
+.pi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 4.5%;border-top:3px solid #000}
+.pi:nth-of-type(odd){background:#0000c4}
+.pi .nm{font:700 5cqw/1.05 var(--ar);text-transform:uppercase;color:#fff}
+.pi .nt{font:500 3.8cqw/1.25 var(--ar);color:#0ff;margin-top:3px}
+.px{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.was{font:600 3.7cqw/1.15 var(--ar);color:#fff;white-space:nowrap}
+.was small{font:400 1em/1 var(--tt);color:#0ff;margin-right:.3em}
+.was s{text-decoration-color:#f00;text-decoration-thickness:2px}
+.now{margin-top:4px;background:#ff0;color:#000;font:400 6.4cqw/1 var(--an);padding:.12em .3em .08em;box-shadow:3px 3px 0 #f00;white-space:nowrap;text-transform:uppercase}
+.pcf{display:block;margin:14px 4.5% 18px;width:91%;text-align:left;background:#f00;color:#fff;font:400 5cqw/1.2 var(--tt);padding:.35em .5em;text-transform:uppercase}
+.pcf b{display:block;font:400 9cqw/1 var(--an);color:#ff0;margin-bottom:.15em}
+
+/* teletext */
+.tp{background:#000}
+.ttf{font-family:var(--tt);font-size:calc(97cqw / (40 * var(--adv)));--lh:1.08em;line-height:var(--lh)}
+.tt{width:40ch;margin:0 auto;padding-top:4px;white-space:pre;color:#fff}
+.r{display:block;width:40ch;height:var(--lh);line-height:var(--lh);white-space:pre;overflow:hidden}
+.r.dh{height:calc(var(--lh) * 2)}
+.r.dh>span{display:inline-block;height:var(--lh);transform:scaleY(2);transform-origin:0 0}
+.w{color:#fff}.y{color:#ff0}.c{color:#0ff}.g{color:#0f0}.m{color:#f0f}.e{color:#f00}.u{color:#00f}.k{color:#000}
+.Bw{background:#fff}.By{background:#ff0}.Bc{background:#0ff}.Bg{background:#0f0}.Bm{background:#f0f}.Br{background:#f00}.Bu{background:#00f}
+.mos{display:block;width:40ch;height:calc(var(--lh) * 4)}
+.mos svg{display:block;width:100%;height:100%}
+.r2{display:flex;align-items:stretch;width:40ch;height:calc(var(--lh) * 2);white-space:pre}
+.tb{display:flex;align-items:center;height:100%;font:inherit;white-space:pre;line-height:1}
+.tb:disabled{background:#00f;color:#0ff}
+.fast{position:sticky;bottom:0;z-index:3;width:40ch;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#000;padding:4px 0 3px}
+.fk{height:calc(var(--lh) * 1.8);font:inherit;line-height:1;white-space:pre;text-align:center;border:2px solid #000}
+.fk:nth-child(1){background:#f00;color:#fff}.fk:nth-child(2){background:#0f0;color:#000}.fk:nth-child(3){background:#ff0;color:#000}.fk:nth-child(4){background:#00f;color:#fff}
+.inrow{background:#00f}
+.inrow:focus-within{box-shadow:inset 0 0 0 2px #ff0}
+#d3-text{flex:1;min-width:0;height:100%;background:transparent;border:0;border-radius:0;color:#ff0;font:inherit;padding:0;margin:0;caret-color:#0f0;-webkit-appearance:none;appearance:none}
+#d3-text:focus{outline:none;box-shadow:none}
+#d3-text::placeholder{color:#0ff;opacity:1}
+.send{background:#0f0;color:#000;padding:0}
+.chips{display:flex;flex-wrap:nowrap;column-gap:1ch;width:40ch;padding:0 1ch;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:calc(var(--lh) * 2);line-height:calc(var(--lh) * 2);font:inherit;color:#0ff;white-space:pre}
+.chip b{font-weight:400;color:#000;background:#ff0}
+.chip:hover{color:#fff}
+.sub{width:40ch;align-items:flex-start}
+.sp{flex:0 0 100%;width:40ch;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.sph{display:flex;width:40ch}
+.timw{position:relative;flex:none;width:10ch;height:calc(var(--lh) * 6);margin-right:1ch;background:#00f;overflow:hidden}
+.tim{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.vd{position:absolute;inset:0;background:rgba(0,0,0,.62);color:#ff0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1}
+.spn{flex:1;min-width:0}
+.spn .r{width:100%}
+span.fk{display:flex;align-items:center;justify-content:center}
+.fk:disabled{opacity:.5}
+.cc{visibility:hidden}
+.tt.rev .cc{visibility:visible}
+.tstrap{position:absolute;left:0;right:0;top:0;z-index:8;background:#000;padding:4px 0 2px;cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  .blink{animation:none!important}
+  .crawl .mv{animation:none!important}
+  .crawl .vp{overflow-x:auto}
+  .static{display:none!important}
+}
+</style>
+<div class="app">
+  <div class="crt">
+    <div class="track" id="d3-track">
+      <section class="ch cv" aria-label="Channel 969, ABG One">
+        <img class="bg" src="img/leeches.jpg" alt="Riccardo and Emma Leech together, lit like a late-night advert">
+        <div class="shade"></div>
+        <div class="ident fr" aria-hidden="true">969<small>BETTANY GLOBAL</small></div>
+        <div class="stack">
+          <span class="st sY t1">A. Bettany Global</span>
+          <h1 class="st sM t2 fr" id="d3-pivot">Operation Sex Sells</h1>
+          <p class="tag" id="d3-tag"></p>
+          <p class="vo" aria-hidden="true"><span id="d3-vo"></span></p>
+          <ul class="sr" id="d3-man"></ul>
+          <button type="button" class="call" id="d3-cta" aria-label="Text now on 69696: ask the agent"><span class="st sR blink">Text now</span><span class="num fr">69696</span></button>
+          <p class="hint">Or surf sideways. CH &#9650; for tonight&rsquo;s feature</p>
+        </div>
+        <div class="crawl"><span class="lab">Newsline</span><div class="vp"><div class="mv" id="d3-news"></div></div></div>
+      </section>
+      <section class="ch ft" id="d3-ft" aria-label="Channel 970, Premiere: The Risers">
+        <video class="vid" id="d3-vid" muted playsinline loop preload="none" poster="img/glow-up-poster.jpg" src="vid/glow-up.mp4" aria-label="Riccardo and Emma Leech go from kitchen to ballroom in nine seconds"></video>
+        <div class="shade"></div>
+        <div class="bugs"><span class="live"><i class="blink"></i>Live</span><p class="prem">Tonight&rsquo;s premium presentation<b class="fr">The Risers</b></p></div>
+        <button type="button" class="vtap" id="d3-play" aria-label="Play tonight's feature"><span class="vlab">&#9658; PLAY</span></button>
+        <p class="vcr" id="d3-vcr" hidden>PLAY &#9658;</p>
+        <div class="lows" id="d3-lows"></div>
+        <div class="brk" id="d3-brk" hidden><p class="b1 fr">969</p><p class="st sY b2">Back after these messages</p><p class="b3" id="d3-brkn"></p></div>
+      </section>
+      <section class="ch ln" aria-label="Channel 971, The Lines">
+        <div class="hs wh" id="d3-deck"></div>
+        <div class="dnav"><button type="button" id="d3-lp" aria-label="Previous line">&lsaquo;</button><span id="d3-lc" aria-live="polite">01/12</span><button type="button" id="d3-ln" aria-label="Next line">&rsaquo;</button></div>
+        <div class="crawl small"><span class="lab">Small print</span><div class="vp"><div class="mv" id="d3-small"></div></div></div>
+      </section>
+      <section class="ch pc" aria-label="Channel 972, Price Crash"><div class="pv" id="d3-pc"></div></section>
+      <section class="ch tp" aria-label="Channel 973, Bettanytext page 302, Division of Labour"><div class="pv"><div class="tt ttf" id="d3-t302"></div><div class="fast ttf" id="d3-f302"></div></div><div class="tstrap ttf" id="d3-strap" hidden></div></section>
+      <section class="ch tp" aria-label="Channel 974, Bettanytext page 169, Text the Studio"><div class="pv" id="d3-pv169"><div class="tt ttf" id="d3-t169"></div><div class="fast ttf" id="d3-f169"></div></div></section>
+      <section class="ch tp" aria-label="Channel 975, Bettanytext page 888, The Party"><div class="pv"><div class="tt ttf" id="d3-t888"></div><div class="fast ttf" id="d3-f888"></div></div></section>
+    </div>
+    <div class="fx scan"></div><div class="fx vig"></div><div class="fx glass"></div>
+    <canvas class="static" id="d3-static" width="90" height="160" hidden aria-hidden="true"></canvas>
+    <div class="osd" id="d3-osd" aria-hidden="true"><b id="d3-osdn">969</b><span id="d3-osdt">ABG One</span></div>
+  </div>
+  <div class="remote">
+    <button type="button" class="rb" id="d3-dn" aria-label="Channel down">CH &#9660;</button>
+    <div class="led" aria-live="polite"><b id="d3-ledn">969</b><span id="d3-ledt">ABG One</span></div>
+    <button type="button" class="rb tx" id="d3-tx" aria-label="Text 69696: Agentic Come-merce">TEXT 69696</button>
+    <button type="button" class="rb" id="d3-up" aria-label="Channel up">CH &#9650;</button>
+  </div>
+  <p class="sr" id="d3-live" aria-live="polite"></p>
+</div>
+<script>
+var A = ABG, dead = false;
+function $(s) { return root.querySelector(s); }
+var RM = false;
+try { RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+var timers = [], ivs = [];
+function T(f, ms) { var id = setTimeout(function () { var k = timers.indexOf(id); if (k >= 0) timers.splice(k, 1); if (!dead) f(); }, ms); timers.push(id); return id; }
+function I(f, ms) { var id = setInterval(function () { if (!dead) f(); }, ms); ivs.push(id); return id; }
+function X(id) { if (id != null) { clearTimeout(id); clearInterval(id); } }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+/* Teletext had no curly quotes: straighten them so the grid stays true */
+function tx(s) { return String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/…/g, "...").replace(/[–—]/g, "-"); }
+function pad(s, n) { s = String(s); while (s.length < n) s += " "; return s.slice(0, n); }
+function lp(s, n) { s = String(s); while (s.length < n) s = " " + s; return s; }
+function p2(n) { return ("0" + n).slice(-2); }
+function up(s) { return String(s).toUpperCase(); }
+function S(c, t) { return '<span class="' + c + '">' + esc(t) + "</span>"; }
+function R(h, c, id) { return '<div class="r' + (c ? " " + c : "") + '"' + (id ? ' id="' + id + '"' : "") + ">" + (h || "") + "</div>"; }
+function wrap(t, w) {
+  t = String(t).replace(/\[[^\]]*\]/g, function (m) { return m.replace(/ /g, " "); });
+  var out = [], line = "";
+  t.split(" ").forEach(function (wd) {
+    if (!wd) return;
+    while (wd.length > w) { if (line) { out.push(line); line = ""; } out.push(wd.slice(0, w)); wd = wd.slice(w); }
+    if (!wd) return;
+    if (!line) line = wd; else if ((line + " " + wd).length <= w) line += " " + wd; else { out.push(line); line = wd; }
+  });
+  if (line) out.push(line);
+  return out.map(function (l) { return l.replace(/ /g, " "); });
+}
+/* person copy on a Teletext page: wrapped to the grid, redactions and HR notes kept */
+function L(t, w, c, ind) { var p = pad("", ind == null ? 1 : ind); return wrap(tx(t), w || 38).map(function (l) { return R(p + '<span class="' + c + '">' + A.html(l) + "</span>"); }).join(""); }
+function D(t, c, row) { return wrap(tx(t), 38).map(function (l) { return R(S(c, " " + l), "dh" + (row ? " " + row : "")); }).join(""); }
+function say(t) { var l = $("#d3-live"); l.textContent = ""; T(function () { l.textContent = t; }, 60); }
+
+/* ---------- the set: channels, static, on-screen display ---------- */
+var track = $("#d3-track"), crt = $(".crt"), chans = [].slice.call(root.querySelectorAll(".ch"));
+var CH = [["969", "ABG One"], ["970", "Premiere"], ["971", "The Lines"], ["972", "Price Crash"], ["973", "Text P302"], ["974", "Text P169"], ["975", "Text P888"]];
+var PAGES = { 4: 302, 5: 169, 6: 888 }, AGENT = 5;
+var cur = 0;
+function W() { return track.clientWidth || 1; }
+function go(i) { var n = chans.length; i = ((i % n) + n) % n; track.scrollLeft = i * W(); if (i !== cur) changed(i); }
+track.addEventListener("scroll", function () { var i = Math.round(track.scrollLeft / W()); if (i !== cur && i >= 0 && i < chans.length) changed(i); }, { passive: true });
+
+var cv = $("#d3-static"), cx = null, img = null, burstT = null;
+try { cx = cv.getContext("2d"); img = cx.createImageData(90, 160); } catch (e) { cx = null; }
+function noise() {
+  var d = img.data, band = Math.random() * 160 | 0;
+  for (var k = 0, px = 0; k < d.length; k += 4, px++) {
+    var y = (px / 90) | 0, v = Math.random() * 255 | 0;
+    if (Math.abs(y - band) < 9) v = v * 0.35 | 0;
+    d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+}
+function burst() {
+  if (RM || !cx) return;
+  X(burstT); var f = 0; cv.hidden = false;
+  (function step() { noise(); if (++f < 5) burstT = T(step, 30); else burstT = T(function () { cv.hidden = true; }, 30); })();
+}
+var osdT = null;
+function osd(i) {
+  $("#d3-osdn").textContent = CH[i][0]; $("#d3-osdt").textContent = CH[i][1];
+  $("#d3-osd").hidden = false; X(osdT); osdT = T(function () { $("#d3-osd").hidden = true; }, 2600);
+}
+function changed(i) {
+  var p = cur; cur = i;
+  if (p === 1) stopVid();
+  if (p === 2) hang();
+  if (PAGES[p]) unreveal();
+  burst(); osd(i);
+  $("#d3-ledn").textContent = CH[i][0]; $("#d3-ledt").textContent = CH[i][1];
+  $("#d3-tx").hidden = i === AGENT;
+  if (PAGES[i]) reveal(chans[i], PAGES[i]);
+}
+$("#d3-dn").addEventListener("click", function () { go(cur - 1); });
+$("#d3-up").addEventListener("click", function () { go(cur + 1); });
+$("#d3-tx").addEventListener("click", function () { goAgent(""); });
+$("#d3-cta").addEventListener("click", function () { goAgent("sex sells"); });
+osdT = T(function () { $("#d3-osd").hidden = true; }, 3200);
+
+/* ---------- 969: cover ---------- */
+$("#d3-pivot").textContent = A.brand.pivot;
+$("#d3-tag").textContent = A.brand.taglines[0];
+var man = A.brand.manifesto, mi = 0, vo = $("#d3-vo");
+vo.textContent = man[0];
+$("#d3-man").innerHTML = man.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+I(function () { if (cur !== 0) return; mi = (mi + 1) % man.length; vo.textContent = man[mi]; }, 3600);
+function crawl(el, items) {
+  var h = items.map(function (t) { return esc(t) + "<i>&#9632;</i>"; }).join("");
+  el.innerHTML = "<span>" + h + '</span><span aria-hidden="true">' + h + "</span>";
+}
+function runCrawl(el) {
+  if (RM) return;
+  var half = el.scrollWidth / 2; if (!half) return;
+  el.style.animation = "none"; void el.offsetWidth;
+  el.style.animation = "cr " + (half / 40).toFixed(1) + "s steps(" + Math.max(1, Math.round(half / 4)) + ") infinite";
+}
+var newsEl = $("#d3-news"), smallEl = $("#d3-small");
+crawl(newsEl, A.ticker);
+crawl(smallEl, ["Calls cost £1.50 a minute.", "Aaron receives 3p.", "Bill payer’s permission required.", "Bill payer is Katrina.", "Katrina says it’s not going in."]);
+
+/* ---------- 970: tonight's feature ---------- */
+var vid = $("#d3-vid"), ft = $("#d3-ft"), brk = $("#d3-brk"), vcr = $("#d3-vcr"), lastT = 0, inBreak = false, brkT = null, vcrT = null;
+try { vid.muted = true; } catch (e) {}
+var ric = A.member("riccardo"), emm = A.member("emma"), c0 = A.org.couples[0];
+$("#d3-lows").innerHTML = [ric, emm].map(function (m) {
+  return '<div class="lt"><span class="st sY nm">' + esc(m.name) + '</span><span class="rl">' + esc(m.role) + " &middot; <em>" + esc(m.tag) + "</em></span></div>";
+}).join("") + '<p class="cpl"><span><b>' + esc(up(c0.name)) + ".</b> " + esc(c0.note) + "</span></p>" +
+  '<button type="button" class="st sM tnow" id="d3-rcta">Text now<small>69696</small></button>';
+$("#d3-rcta").setAttribute("aria-label", "Text 69696 about " + ric.short + " and " + emm.short);
+$("#d3-rcta").addEventListener("click", function () { goAgent(ric.short + " and " + emm.short); });
+$("#d3-brkn").textContent = A.org.couplesLine;
+function playVid() { try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} }
+function stopVid() { X(brkT); inBreak = false; brk.hidden = true; try { vid.pause(); } catch (e) {} }
+$("#d3-play").addEventListener("click", function () {
+  if (inBreak) { X(brkT); inBreak = false; brk.hidden = true; playVid(); return; }
+  if (vid.paused) playVid(); else vid.pause();
+});
+vid.addEventListener("play", function () {
+  ft.classList.add("on"); $("#d3-play").setAttribute("aria-label", "Pause tonight's feature");
+  vcr.hidden = false; X(vcrT); vcrT = T(function () { vcr.hidden = true; }, 2000);
+});
+vid.addEventListener("pause", function () {
+  if (inBreak) return;
+  ft.classList.remove("on"); vcr.hidden = true; $("#d3-play").setAttribute("aria-label", "Play tonight's feature");
+});
+vid.addEventListener("timeupdate", function () {
+  var t = vid.currentTime;
+  if (t + 0.3 < lastT && !inBreak) {
+    inBreak = true; brk.hidden = false; try { vid.pause(); } catch (e) {}
+    brkT = T(function () { inBreak = false; brk.hidden = true; if (cur === 1) playVid(); else { ft.classList.remove("on"); } }, 2600);
+  }
+  lastT = t;
+});
+
+/* ---------- 971: the lines ---------- */
+var deck = $("#d3-deck"), lnIdx = 0, call = null;
+function money(p) { return "£" + p.toFixed(2); }
+function mmss(s) { return p2(Math.floor(s / 60)) + ":" + p2(s % 60); }
+function idleMeter(m) { return m.pete ? "LINE CLOSED BY HR" : "LINES OPEN ALL NIGHT"; }
+A.team.forEach(function (m, i) {
+  var a = document.createElement("article");
+  a.className = "ad" + (m.pete ? " pete" : "");
+  a.setAttribute("aria-label", "Line " + (i + 1) + " of 12: " + m.name);
+  var nf = Math.min(13.5, 86 / (m.phone.number.length * 0.5)), h = "";
+  if (m.pete) h += '<p class="disc">This line has been disconnected</p><div class="slab"><img src="' + m.img + '" alt="Portrait of ' + esc(m.name) + ', behind a viewer discretion slate"><div class="slate"><b>Viewer discretion is advised</b><span>Look. Don’t touch.</span></div></div>';
+  else h += '<img class="pt" src="' + m.img + '" alt="Portrait of ' + esc(m.name) + '">';
+  h += '<div class="shade"></div><div class="low">' +
+    '<p class="pitch">' + A.html(m.phone.pitch) + '</p><p class="subs" aria-live="polite"><span></span></p>' +
+    '<div class="ltr"><span class="st sY nm">' + esc(m.name) + '</span><span class="rl">' + esc(m.role) + " &middot; <em>" + esc(m.tag) + "</em></span></div>" +
+    '<div class="cn"><button type="button" class="st sM tnow">Text now<small>69696</small></button><small>£1.50/MSG</small></div>' +
+    '<p class="num fr" style="font-size:' + nf.toFixed(2) + 'cqw">' + A.html(m.phone.number) + "</p>" +
+    '<div class="ctl"><button type="button" class="stay" aria-pressed="false">' + (m.pete ? "Stay on the line anyway" : "Stay on the line") + '</button><span class="meter">' + idleMeter(m) + "</span></div></div>";
+  a.innerHTML = h; deck.appendChild(a);
+  a.querySelector(".tnow").addEventListener("click", function () { goAgent("what about " + m.short); });
+  a.querySelector(".tnow").setAttribute("aria-label", "Text 69696 about " + m.short);
+  a.querySelector(".stay").addEventListener("click", function () { if (call && call.ad === a && !call.done) hang(); else dial(a, m); });
+});
+function hang() {
+  if (!call) return;
+  var c = call; call = null; X(c.t); X(c.iv);
+  var a = c.ad, b = a.querySelector(".stay");
+  a.classList.remove("oncall"); b.setAttribute("aria-pressed", "false");
+  b.textContent = c.m.pete ? "Stay on the line anyway" : "Stay on the line";
+  a.querySelector(".meter").textContent = c.spent ? "LAST CALL " + c.spent : idleMeter(c.m);
+}
+function dial(a, m) {
+  hang();
+  var c = call = { ad: a, m: m, k: 0, t0: Date.now(), done: false, spent: "" };
+  var b = a.querySelector(".stay"), sub = a.querySelector(".subs span"), met = a.querySelector(".meter");
+  a.classList.add("oncall"); b.setAttribute("aria-pressed", "true"); b.textContent = "Hang up";
+  function meter() { var s = Math.floor((Date.now() - c.t0) / 1000); c.spent = money(s * 0.025); met.textContent = "ON THE LINE " + mmss(s) + "  " + c.spent; }
+  meter(); c.iv = I(meter, 500);
+  (function next() {
+    if (call !== c) return;
+    if (c.k < m.lines.length) { var l = m.lines[c.k++]; sub.innerHTML = A.html(l); c.t = T(next, RM ? 5600 : 2400 + l.length * 48); }
+    else {
+      X(c.iv); meter(); c.done = true;
+      sub.innerHTML = '<span class="hr">[CALL ENDED. ' + esc(c.spent) + ". BILL PAYER: KATRINA. IT’S NOT GOING IN.]</span>";
+      b.textContent = "Call again"; b.setAttribute("aria-pressed", "false");
+    }
+  })();
+}
+function stepDeck(hs, d) {
+  var w = hs.clientWidth || 1, n = hs.children.length, i = Math.round(hs.scrollLeft / w) + d;
+  i = ((i % n) + n) % n; hs.scrollLeft = i * w;
+}
+deck.addEventListener("scroll", function () {
+  var i = Math.round(deck.scrollLeft / (deck.clientWidth || 1));
+  if (i !== lnIdx) { lnIdx = i; $("#d3-lc").textContent = p2(i + 1) + "/12"; if (call) hang(); }
+}, { passive: true });
+$("#d3-lp").addEventListener("click", function () { stepDeck(deck, -1); });
+$("#d3-ln").addEventListener("click", function () { stepDeck(deck, 1); });
+
+/* ---------- 972: price crash ---------- */
+var dig = A.stats[A.stats.length - 1];
+$("#d3-pc").innerHTML = '<div class="pch"><span class="st sR">Live &middot; ' + esc(dig.l) + ": " + esc(dig.n) + '</span><h2 class="fr">Price crash</h2><p>Everything must go. Most of it already has.</p></div>' +
+  A.prices.map(function (p) {
+    return '<div class="pi"><div><p class="nm">' + esc(p.item) + '</p><p class="nt">' + esc(p.note) + '</p></div><div class="px"><span class="was"><small>2023</small><s>' + esc(p.y2023) + '</s></span><span class="was"><small>2025</small><s>' + esc(p.y2025) + '</s></span><span class="now">' + esc(p.now) + "</span></div></div>";
+  }).join("") + '<button type="button" class="pcf" id="d3-order"><b>Text now 69696</b>To order. Katrina approves all orders. She has approved none.</button>';
+$("#d3-order").addEventListener("click", function () { goAgent("can you do it cheaper"); });
+/* ---------- BETTANYTEXT: shared page furniture ---------- */
+function hdr(p) {
+  return '<div class="r hdr">' + S("w", "P" + p) + " " + S("y", "BETTANYTEXT") + ' <span class="w roll">' + p + "</span> " + S("c dt", "Sun 29 Nov") + " " + S("y clk", "00:00/00") + "</div>";
+}
+var FONT = { T: ["111", "010", "010", "010", "010"], A: ["010", "101", "111", "101", "101"], B: ["110", "101", "110", "101", "110"], L: ["100", "100", "100", "100", "111"], E: ["111", "100", "110", "100", "111"], X: ["101", "101", "010", "101", "101"], P: ["110", "101", "110", "100", "100"], R: ["110", "101", "110", "101", "101"], Y: ["101", "101", "010", "010", "010"] };
+/* block-graphic header: 80 x 12 sixels = 40 columns x 4 rows */
+function mos(word, fg, bg) {
+  var r = '<rect width="80" height="12" fill="' + bg + '"/>', x = 3, k, i, j;
+  for (k = 0; k < word.length; k++) {
+    var g = FONT[word.charAt(k)];
+    for (i = 0; i < 5; i++) for (j = 0; j < 3; j++) if (g[i].charAt(j) === "1") r += '<rect x="' + (x + j * 3) + '" y="' + (1 + i * 2) + '" width="3" height="2" fill="' + fg + '"/>';
+    x += 12;
+  }
+  var cols = ["#fff", "#ff0", "#0ff", "#0f0"], sx = x + 1;
+  for (i = 0; i < 4; i++) if (78 - sx - i * 3 > 0) r += '<rect x="' + (sx + i * 3) + '" y="' + (1 + i * 3) + '" width="' + (78 - sx - i * 3) + '" height="2" fill="' + cols[i] + '"/>';
+  return '<div class="mos" aria-hidden="true"><svg viewBox="0 0 80 12" preserveAspectRatio="none" shape-rendering="crispEdges">' + r + "</svg></div>";
+}
+function fast(el, keys) {
+  keys.forEach(function (k) {
+    var b;
+    if (k[1]) { b = document.createElement("button"); b.type = "button"; b.addEventListener("click", k[1]); }
+    else { b = document.createElement("span"); b.setAttribute("aria-live", "polite"); }
+    b.className = "fk"; b.textContent = k[0]; if (k[2]) b.id = k[2];
+    el.appendChild(b);
+  });
+}
+function ctr(s) { return pad("", Math.max(0, Math.floor((40 - s.length) / 2))) + s; }
+function fx(a, b, c) { return R(S(c, lp(up(a), 17)) + S("w", "  v  ") + S(c, pad(up(b), 18))); }
+
+/* ---------- P302: Dan's fantasy league ---------- */
+var TABLE = ["riccardo", "emma", "lisa", "aaron", "james", "sam", "katrina", "hayley", "neil", "angelique", "dan", "pete"];
+var STAT = { riccardo: [50, 14, 0, 96, "WWWWW"], emma: ["?", 23, 0, 95, "WWWWW"], lisa: [60, 11, 412, 81, "NNNNN"], aaron: [45, 2, 0, 64, "LDLLW"], james: [40, 9, 3, 61, "WWLWD"], sam: [50, 8, 0, 58, "WDWWW"], hayley: [38, 5, 2, 44, "WWWWL"], neil: [0, 0, 0, 12, "LLLLL"], angelique: [9, 3, 0, 22, "DDDDD"] };
+var SPECIAL = { katrina: ["c", " HOLDS PURSE. BUDGET: £0"], dan: ["g", " PLAYER-MANAGER. 4 HRS/WK"], pete: ["e", " SERVING TOUCHLINE BAN"] };
+var ORDER = ["angelique", "hayley", "neil", "dan", "sam", "james", "aaron", "katrina", "pete", "lisa", "emma", "riccardo"];
+var BOT = { angelique: "MEDIT.APP", hayley: "CHATBOT", neil: "HIS AGENT", dan: "CHECKBOX", sam: "PROMPT", james: "DOCUSIGN", aaron: "FOG TIMER" };
+var WAGE = { riccardo: 1400, emma: 1250, aaron: 2000, lisa: 1600, neil: 1500, angelique: 650, hayley: 1300, james: 1350, sam: 650, katrina: 1800, dan: 1100, pete: 0 };
+var gone = {}, wage = {}, deals = 0, news = [];
+function money0(v) { var s = v.toFixed(v % 1 ? 2 : 0).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return "£" + s.join("."); }
+function bill() { var t = 0; for (var k in wage) t += wage[k]; return t; }
+function humans() { var n = 12; for (var k in gone) n--; return n; }
+function tableRows() {
+  return TABLE.map(function (id, i) {
+    var m = A.member(id), s = STAT[id], sp = SPECIAL[id];
+    var mk = i < 2 ? S("g", "█") : (i === 8 || i === 9) ? S("e", "█") : " ";
+    var pos = S("w", lp(i < 10 ? String(i + 1) : "--", 2));
+    if (gone[id]) return R(mk + pos + " " + S("m", pad(BOT[id], 10)) + S("c", lp(0, 4) + lp(0, 4) + lp(0, 4) + lp(0, 4) + " -----"));
+    var nm = S(m.riser ? "y" : "w", pad(up(m.short), 10));
+    if (sp) return R(mk + pos + " " + nm + S(sp[0], sp[1]));
+    return R(mk + pos + " " + nm + S("w", lp(s[0], 4) + lp(s[1], 4) + lp(s[2], 4)) + S("y", lp(s[3], 4)) + S("g", " " + s[4]));
+  }).join("");
+}
+var dan = A.member("dan"), rv = A.org.rivalry, rA = A.member(rv.ids[1]), rB = A.member(rv.ids[0]);
+var t302 = $("#d3-t302");
+t302.innerHTML = hdr(302) + mos("TABLE", "#ff0", "#00f") +
+  R(S("y", " DIVISION OF LABOUR"), "dh") +
+  R(S("c", " DAN'S FANTASY LEAGUE") + S("w", "     SEASON 26/27")) +
+  R(S("g", " GAFFER: ") + S("w", "D. DAWSON. ") + S("y", up(tx(dan.tag)))) +
+  R("") +
+  R(S("y", pad("  # PLAYER     HRS   W  NO PTS FORM", 40)), "Bu") +
+  '<div id="d3-tab"></div>' +
+  R("") +
+  R(" " + S("g", "█") + S("w", " PROMOTION   ") + S("e", "█") + S("w", " RELEGATION")) +
+  L("HRS hours worked a week. W power struggles won. NO times said no. PTS awarded by the gaffer.", 38, "c") +
+  '<div id="d3-cmp"></div>' +
+  R("") +
+  '<div class="r dh Br" id="d3-tw"></div>' +
+  '<div id="d3-wg"></div>' +
+  R("") +
+  '<div class="r2"> <button type="button" class="tb By k" id="d3-deal"> TRANSFER DEADLINE DAY </button> <button type="button" class="tb Bg k" id="d3-rst"> RESET </button></div>' +
+  R("") +
+  L(A.org.restructure, 38, "w") +
+  R("") +
+  R(S("c", " TRANSFER NEWS")) + '<div id="d3-tn"></div>' +
+  R("") +
+  R(S("c", " FIXTURES"), "dh") +
+  R(S("w", " ROUND 26: ") + S("y", "THE CHRISTMAS PARTY")) +
+  L(A.org.couplesLine, 38, "m") +
+  R("") +
+  A.org.couples.map(function (c) {
+    var a = A.member(c.ids[0]), b = A.member(c.ids[1]);
+    return fx(a.short, b.short, "y") + R(S("c", ctr(up(c.name)))) + L(c.note, 38, "w") + R("");
+  }).join("") +
+  R(S("y", " THE DERBY: LEECH v LEECH"), "dh Br") +
+  fx(rA.short, rB.short, "y") +
+  R(S("c", lp("30 YRS ON PERCH", 17) + "     " + pad("SIGNED BY AARON", 18))) +
+  L(rv.note, 38, "w") +
+  R("") +
+  R(S("y", " FULL-TIME. QUESTIONS FOR THE GAFFER?")) +
+  '<div class="r2"> <button type="button" class="tb Bm w" id="d3-t302x"> TEXT NOW 69696: THE ORG CHART </button></div>' +
+  R("");
+fast($("#d3-f302"), [["< PREV", function () { go(cur - 1); }], ["NEXT >", function () { go(cur + 1); }], ["DEAL", function () { deal(); }], ["TEXT 69696", function () { goAgent(""); }]]);
+$("#d3-t302x").addEventListener("click", function () { goAgent("the org chart"); });
+var dealBtn = $("#d3-deal");
+function draw302() {
+  var h = humans();
+  $("#d3-tab").innerHTML = tableRows();
+  $("#d3-cmp").innerHTML = L("Compiled by " + (gone.dan ? "a checkbox" : "D. Dawson") + ". During work hours.", 38, "m");
+  $("#d3-tw").innerHTML = S("y", deals >= ORDER.length ? " TRANSFER WINDOW: SHUT" : " TRANSFER WINDOW: OPEN");
+  $("#d3-wg").innerHTML =
+    R(S("w", " SQUAD ") + S("y", lp(h, 2)) + S("w", " HUMANS   WAGES ") + S(deals ? "e" : "y", money0(bill()) + "/DAY")) +
+    R(S("w", " TRANSFER BUDGET ") + S("y", "£0") + S("c", " (SET BY K. DAWSON)"));
+  $("#d3-tn").innerHTML = news.length ? news.map(function (t, i) { return L(t, 38, i ? "c" : "w") + (i < news.length - 1 ? R("") : ""); }).join("") : R(S("w", " NO DEALS. THE PHONES ARE QUIET."));
+  dealBtn.disabled = deals >= ORDER.length;
+  dealBtn.textContent = deals >= ORDER.length ? " WINDOW SHUT " : " TRANSFER DEADLINE DAY ";
+}
+function reset302() { gone = {}; deals = 0; news = []; for (var k in WAGE) wage[k] = WAGE[k]; strap.hidden = true; draw302(); }
+var strap = $("#d3-strap"), strapT = null;
+function fire(t) {
+  strap.innerHTML = '<div class="tt">' + R(S("y" + (RM ? "" : " blink"), " BREAKING NEWS"), "dh Br") + wrap(tx(t), 38).map(function (l) { return R(" " + S("w", l), "Bu"); }).join("") + R("", "Bu") + "</div>";
+  strap.hidden = false; X(strapT); strapT = T(function () { strap.hidden = true; }, 5600);
+  say(t);
+}
+strap.addEventListener("click", function () { strap.hidden = true; });
+function deal() {
+  if (deals >= ORDER.length) return;
+  var id = ORDER[deals++], m = A.member(id), rep = m.replacedBy, t;
+  if (BOT[id]) {
+    gone[id] = 1; wage[id] = 0;
+    t = /^Already/.test(rep) ? "DONE DEAL: " + m.short + ". " + rep : "DONE DEAL: " + m.short + " replaced by " + rep.charAt(0).toLowerCase() + rep.slice(1);
+    t += " Fee: undisclosed (£0)";
+  } else {
+    var now = m.sticker.now, cash = now.charAt(0) === "£";
+    if (cash) wage[id] = parseFloat(now.slice(1)); else if (now === "FREE") wage[id] = 0;
+    t = "NO DEAL: " + m.short + ". " + rep + " " + (cash ? "Wage cut to " + now + " a day." : "Wage: " + now.toLowerCase() + ".");
+  }
+  news.unshift(t); draw302(); fire(t);
+}
+dealBtn.addEventListener("click", deal);
+$("#d3-rst").addEventListener("click", reset302);
+reset302();
+
+/* ---------- P169: text the studio ---------- */
+var ag = A.brand.agent, t169 = $("#d3-t169"), pv169 = $("#d3-pv169");
+t169.innerHTML = hdr(169) + mos("TEXT", "#fff", "#f0f") +
+  R(S("y", " TEXT YOUR DESIRE TO 69696"), "dh") +
+  R(S("c", " Powered by ") + S("w", ag.name)) +
+  '<div class="r2 inrow" id="d3-inrow">' + S("m", " > ") + '<input id="d3-text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="80" aria-label="Text your desire to 69696" placeholder="type anything. it will be made filthy"><button type="button" class="tb send" id="d3-send"> SEND </button></div>' +
+  '<div class="chips" id="d3-chips" aria-label="Example texts"></div>' +
+  '<div id="d3-steps"></div><div id="d3-reply"></div>';
+var inp = $("#d3-text"), stepsEl = $("#d3-steps"), replyEl = $("#d3-reply"), roll169 = t169.querySelector(".roll"), tok = 0, spinIv = null, spIdx = 0;
+var chips = $("#d3-chips");
+ag.prompts.forEach(function (p, i) {
+  var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+  b.innerHTML = "<b>" + (i + 1) + "</b> " + esc(p);
+  b.addEventListener("click", function () { inp.value = p; search(p); });
+  chips.appendChild(b);
+});
+function rowH() { var r = t169.querySelector(".r"); return r ? r.offsetHeight : 20; }
+function srow(found) { return R(S("w", " P169 ") + S(found ? "g" : "y", found ? "FOUND. 12 SUB-PAGES" : "SEARCHING ") + '<span class="c" id="d3-ctr">' + (found ? "" : "100") + "</span>", "", "d3-srow"); }
+function stepRow(t) { return wrap(tx(t), 36).map(function (l, j) { return R(S("m", j ? "   " : " > ") + S("g", l)); }).join(""); }
+function you(v) { return R(S("c", " YOU: ") + S("w", pad(tx(v), 33))); }
+function sp(m, i) {
+  var nm = '<div class="r dh">' + S(m.pete ? "e" : (m.riser ? "y" : "w"), up(m.name)) + "</div>";
+  var role = wrap(tx(m.role), 28).map(function (l) { return R(S("c", l)); }).join("");
+  var pic = '<div class="timw"><img class="tim" src="' + m.img + '" alt="' + esc(m.name) + '">' + (m.pete ? '<span class="vd">VIEWER<br>DISCRETION</span>' : "") + "</div>";
+  return '<div class="sp" role="group" aria-label="Sub-page ' + (i + 1) + " of 12: " + esc(m.name) + '">' +
+    R(S("c", " 69696 REPLY") + S("w", lp((i + 1) + "/12", 27) + " ")) +
+    '<div class="sph">' + pic + '<div class="spn">' + nm + role + "</div></div>" + R("") +
+    m.lines.map(function (l, j) { return L(l, 38, ["w", "g", "c"][j]) + R(""); }).join("") + "</div>";
+}
+function setSub(i) { spIdx = i; var f = $("#d3-fk169"); if (f) f.textContent = (i + 1) + "/12"; }
+function renderReply(r) {
+  replyEl.innerHTML = L(r.intro, 38, "y") +
+    R(S("c", " SUB-PAGES") + S("w", "  SWIPE, OR PRESS RED/GREEN")) +
+    '<div class="sub hs" id="d3-sub">' + r.members.map(sp).join("") + "</div>" +
+    L(r.outro, 38, "m") +
+    R(S("w", " BASKET  WAS ") + S("e", r.basket.was) + S("w", "  NOW ") + S("g", r.basket.now));
+  var sb = $("#d3-sub");
+  sb.addEventListener("scroll", function () { var i = Math.round(sb.scrollLeft / (sb.clientWidth || 1)); if (i !== spIdx) setSub(i); }, { passive: true });
+  setSub(0);
+}
+function search(v) {
+  var my = ++tok, r = A.respond(v), k = 0;
+  X(spinIv);
+  stepsEl.innerHTML = you(v) + srow(false); replyEl.innerHTML = "";
+  var ctrEl = $("#d3-ctr"), n = 100;
+  spinIv = I(function () { n = n >= 899 ? 100 : n + 1; ctrEl.textContent = n; roll169.textContent = n; }, RM ? 300 : 40);
+  toInput();
+  (function step() {
+    if (my !== tok) return;
+    if (k < r.steps.length) { stepsEl.insertAdjacentHTML("beforeend", stepRow(r.steps[k++])); T(step, 350 + Math.random() * 150); return; }
+    X(spinIv); roll169.textContent = "169";
+    stepsEl.innerHTML = you(v) + srow(true);
+    renderReply(r); say(r.intro); toInput();
+  })();
+}
+function send() { var v = inp.value.trim(); if (!v) { inp.focus({ preventScroll: true }); return; } search(v); }
+$("#d3-send").addEventListener("click", send);
+inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
+function toInput() { pv169.scrollTop = Math.max(0, $("#d3-inrow").offsetTop - rowH() * 2); }
+function newText() {
+  inp.value = ""; toInput();
+  try { inp.focus({ preventScroll: true }); } catch (e) {}
+}
+/* every call to action on 969 ends up here */
+function goAgent(text) {
+  text = String(text == null ? "" : text).trim();
+  if (dead) return;
+  go(AGENT); unreveal(); toInput();
+  if (text) { inp.value = text; search(text); }
+}
+function subStep(d) { var sb = $("#d3-sub"); if (sb) stepDeck(sb, d); }
+fast($("#d3-f169"), [["< PREV", function () { subStep(-1); }], ["NEXT >", function () { subStep(1); }], ["NEW TEXT", newText], ["TEXT 69696", function () { if (inp.value.trim()) send(); else toInput(); }]]);
+(function () {
+  var v = ag.prompts[0], r = A.respond(v);
+  stepsEl.innerHTML = you(v) + srow(true);
+  renderReply(r);
+})();
+
+/* ---------- P888: the party ---------- */
+var P = A.party, nr = A.org.couples[4], t888 = $("#d3-t888");
+t888.innerHTML = hdr(888) + mos("PARTY", "#fff", "#f00") +
+  R(S("y", " " + up(P.title)), "dh") +
+  R(S("c", " " + up(P.date)) + S("w", "   ON 969 AND BETTANYTEXT")) +
+  L("Dress: " + P.dress, 38, "w") +
+  R("") +
+  R(S("y", pad(" TONIGHT", 40)), "Bu") +
+  P.agenda.map(function (a) {
+    var flag = /Vision/.test(a.e) ? " (R)" : "";
+    return R(" " + S("y", a.t) + " " + S("c", up(tx(a.e))) + S("g", flag)) + L(a.n, 32, "w", 7);
+  }).join("") +
+  R(" " + S("y", "01:00") + " " + S("c", "CLOSEDOWN")) +
+  L("Please remember to switch off your set.", 32, "w", 7) +
+  R("") +
+  R(S("m", " WHAT HAPPENED AFTER 21:00")) +
+  R(S("w", " PRESS YELLOW TO REVEAL")) +
+  '<div class="cc">' + R(S("y", " NO RECORD.")) + L(nr.note, 38, "w") + "</div>" +
+  R("") +
+  '<div class="r2"> <button type="button" class="tb Bm w" id="d3-t888x"> TEXT NOW 69696: THE PARTY </button></div>' +
+  R("");
+fast($("#d3-f888"), [["< PREV", function () { go(cur - 1); }], ["NEXT >", function () { go(cur + 1); }], ["REVEAL", function () { t888.classList.toggle("rev"); }], ["TEXT 69696", function () { goAgent(""); }]]);
+$("#d3-t888x").addEventListener("click", function () { goAgent("the Christmas party"); });
+
+/* ---------- Teletext page loading: counter spins, rows arrive ---------- */
+var revIv = null, rollIv = null, revEls = null;
+function unreveal() {
+  X(revIv); X(rollIv); revIv = rollIv = null;
+  if (revEls) revEls.els.forEach(function (e) { e.style.visibility = ""; });
+  if (revEls) revEls.roll.textContent = revEls.p;
+  revEls = null;
+}
+function reveal(sec, p) {
+  unreveal(); if (RM) return;
+  var tt = sec.querySelector(".tt"), rl = tt.querySelector(".roll");
+  var els = [].slice.call(tt.querySelectorAll(".r,.mos,.r2,.chips,.timw")).filter(function (e) { return !e.classList.contains("hdr"); });
+  els.forEach(function (e) { e.style.visibility = "hidden"; });
+  revEls = { els: els, roll: rl, p: p };
+  var n = p - 18, k = 0;
+  rollIv = I(function () {
+    rl.textContent = ++n;
+    if (n < p) return;
+    X(rollIv); rollIv = null;
+    revIv = I(function () {
+      for (var j = 0; j < 2 && k < els.length; j++) els[k++].style.visibility = "";
+      if (k >= els.length || k > 44) unreveal();
+    }, 22);
+  }, 24);
+}
+
+/* ---------- clock ---------- */
+var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function tick() {
+  var d = new Date(), ds = DAYS[d.getDay()] + " " + p2(d.getDate()) + " " + MON[d.getMonth()], ts = p2(d.getHours()) + ":" + p2(d.getMinutes()) + "/" + p2(d.getSeconds());
+  [].forEach.call(root.querySelectorAll(".dt"), function (e) { e.textContent = ds; });
+  [].forEach.call(root.querySelectorAll(".clk"), function (e) { e.textContent = ts; });
+}
+tick(); I(tick, 1000);
+
+/* ---------- wheel, keys, resize, fonts ---------- */
+var app = $(".app"), wl = 0;
+function canV(el, dy) { return dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0; }
+function onWheel(e) {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+  var t = e.target, dy = e.deltaY;
+  var hs = t.closest ? t.closest(".wh") : null, pv = t.closest ? t.closest(".pv") : null;
+  if (pv && canV(pv, dy)) return;
+  e.preventDefault();
+  if (Date.now() < wl) return;
+  wl = Date.now() + 550;
+  if (hs) {
+    var w = hs.clientWidth || 1, i = Math.round(hs.scrollLeft / w) + (dy > 0 ? 1 : -1);
+    if (i >= 0 && i < hs.children.length) { hs.scrollLeft = i * w; return; }
+  }
+  go(cur + (dy > 0 ? 1 : -1));
+}
+app.addEventListener("wheel", onWheel, { passive: false });
+function onKey(e) {
+  if (dead || !host.isConnected || e.defaultPrevented) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  var t = e.composedPath ? e.composedPath()[0] : e.target;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  if (t && t.closest && t.closest("input,textarea,select,[contenteditable]")) return;
+  var d = e.key === "ArrowRight" ? 1 : -1, hs = t && t.closest && root.contains(t) ? t.closest(".hs") : null;
+  e.preventDefault();
+  if (hs) stepDeck(hs, d); else go(cur + d);
+}
+document.addEventListener("keydown", onKey);
+function resync() {
+  track.scrollLeft = cur * W();
+  deck.scrollLeft = lnIdx * (deck.clientWidth || 1);
+  var sb = $("#d3-sub"); if (sb) sb.scrollLeft = spIdx * (sb.clientWidth || 1);
+}
+var ro = null;
+try { ro = new ResizeObserver(resync); ro.observe(track); } catch (e) { ro = null; }
+function measure() {
+  var s = document.createElement("span");
+  s.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;font-family:VT323,"Courier New",ui-monospace,monospace;font-size:100px;line-height:1';
+  s.textContent = "0000000000"; crt.appendChild(s);
+  var a = s.getBoundingClientRect().width / 1000; s.remove();
+  if (a > 0.25 && a < 0.9) crt.style.setProperty("--adv", a.toFixed(4));
+  resync();
+}
+measure(); runCrawl(newsEl); runCrawl(smallEl);
+try {
+  var fl = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('20px "VT323"'), document.fonts.load('15px "Anton"'), document.fonts.load('700 15px "Archivo Narrow"')]) : null;
+  if (fl) fl.then(function () { if (dead) return; measure(); runCrawl(newsEl); runCrawl(smallEl); }, function () {});
+} catch (e) {}
+
+return {
+  destroy: function () {
+    dead = true;
+    timers.forEach(clearTimeout); ivs.forEach(clearInterval); timers = []; ivs = [];
+    document.removeEventListener("keydown", onKey);
+    app.removeEventListener("wheel", onWheel);
+    if (ro) ro.disconnect();
+    try { vid.pause(); } catch (e) {}
+  },
+  goAgent: goAgent
+};
+</script>

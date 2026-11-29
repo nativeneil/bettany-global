@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A. Bettany Global | Sex sells. Nothing else does.</title>
+<meta name="description" content="AI took the thinking. We kept the thighs. A parody.">
+<meta name="theme-color" content="#0B090C">
+<link rel="icon" href="/logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bettanyglobal.netlify.app/">
+<meta property="og:title" content="A. Bettany Global">
+<meta property="og:description" content="Artificial intelligence. Genuine desperation.">
+<meta property="og:image" content="https://bettanyglobal.netlify.app/share-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--FONTS-->
+<style>
+/* The shell is nearly invisible: one thin strip, one stage, and a chooser that asks how you would like to be sold to. */
+:root{ --ink:#F4EEE6; --mute:#9C948C; --night:#0B090C; --line:#2A2529; --hot:#FF2E6E; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--ink);font:14px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.site{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}
+.strip{flex:none;width:100%;max-width:430px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:var(--night);border-bottom:1px solid var(--line)}
+.brand{font-family:"Bodoni Moda","Didot","Times New Roman",serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.mood{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:12px;font-weight:500;white-space:nowrap;min-width:0}
+.mood b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.mood i{width:7px;height:7px;border-radius:50%;background:var(--hot);flex:none}
+.mood:hover{border-color:var(--mute)}
+.stagewrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start}
+#stage{position:relative;width:100%;max-width:430px;height:100%;max-height:900px;overflow:hidden;background:#000;isolation:isolate}
+.dir-host{position:absolute;inset:0;display:block}
+@media (min-width:700px){
+  body{background:radial-gradient(120% 90% at 50% 0%,#241018 0%,var(--night) 60%)}
+  .site{padding-block:18px}
+  .strip{border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
+  #stage{border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;box-shadow:0 40px 80px -40px #000}
+}
+
+/* chooser */
+.pick{position:fixed;inset:0;z-index:50;background:var(--night);display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top,0px)) 0 max(14px,env(safe-area-inset-bottom,0px));overflow:hidden}
+.pick-head{padding:0 22px;max-width:560px;width:100%;margin:0 auto}
+.pick-k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.pick-h{font-family:"Bodoni Moda","Didot","Times New Roman",serif;font-weight:400;font-size:clamp(30px,8.4vw,46px);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.pick-h em{font-style:italic;color:var(--hot)}
+.pick-s{margin:10px 0 0;color:var(--mute);max-width:36ch}
+.rail{flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 22px 10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(74vw,300px);max-height:520px;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;border-radius:18px;padding:18px;overflow:hidden;transition:transform .25s ease}
+.card:active{transform:scale(.98)}
+.card .for{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.card .nm{display:block;margin:auto 0;padding:14px 0}
+.card .how{font-size:15px;font-weight:500;line-height:1.3}
+.card .go{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.c1{background:radial-gradient(120% 80% at 50% 0%,#5A1020,#0B0908 75%);color:#EFE6DA}
+.c1 .nm{font-family:"Bodoni Moda","Didot",serif;font-size:38px;line-height:1;letter-spacing:.12em;text-transform:uppercase}
+.c1 .nm small{display:block;font-size:11px;letter-spacing:.4em;color:#C9A45C;margin-top:10px;font-family:"Jost",system-ui,sans-serif}
+.c2{background:linear-gradient(160deg,#FF3B2F,#7A1239 60%,#170A13);color:#FFF4EC}
+.c2 .nm{font-family:"Unbounded","Arial Black",sans-serif;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.03em;text-transform:lowercase}
+.c2 .nm small{display:block;text-transform:none;font:500 12px "DM Sans",sans-serif;letter-spacing:0;margin-top:10px;color:#FFC2D1}
+.c3{background:#000;color:#fff;font-family:"VT323","Courier New",monospace}
+.c3 .for,.c3 .how,.c3 .go{font-family:inherit;font-size:19px;letter-spacing:0;text-transform:none;opacity:1}
+.c3 .for{color:#0ff}.c3 .how{color:#ff0}.c3 .go{color:#0f0;border:0}
+.c3 .nm{font-size:64px;line-height:.8;color:#ff0;background:#00f;padding:14px 10px;margin:auto -18px}
+.c3 .nm small{display:block;font-size:22px;color:#fff;margin-top:8px}
+.c4{background:#FFE500;color:#111}
+.c4 .nm{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-size:50px;line-height:.9;text-transform:uppercase;transform:rotate(-3deg)}
+.c4 .nm small{display:inline-block;font-size:15px;background:#E4002B;color:#fff;padding:4px 8px;margin-top:10px;letter-spacing:.04em}
+.c5{background:linear-gradient(180deg,#07080F,#1A0B1E);color:#FFD9EA}
+.c5 .nm{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:44px;line-height:.92;letter-spacing:.04em;color:#FFE3F0;text-shadow:0 0 6px #FF2E88,0 0 18px #FF2E88,0 0 40px #FF2E88}
+.c5 .nm small{display:block;font-family:"Yellowtail",cursive;font-size:26px;letter-spacing:0;color:#D9F8FF;text-shadow:0 0 6px #5CE1FF,0 0 18px #5CE1FF;margin-top:6px;text-transform:none}
+.pick-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 22px 0;max-width:560px;width:100%;margin:0 auto}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.lucky{background:transparent;border:1px solid var(--line);border-radius:999px;height:36px;padding:0 14px;font-size:13px;font-weight:500}
+.lucky:hover{border-color:var(--mute)}
+.closep{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px;line-height:1}
+.said{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--night);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;max-width:min(88vw,360px);text-align:center}
+@media (min-width:700px){ .rail{justify-content:safe center} .card{width:230px} }
+@media (prefers-reduced-motion:reduce){ .card{transition:none} }
+</style>
+</head>
+<body>
+<div class="site">
+  <header class="strip">
+    <span class="brand">A. Bettany Global</span>
+    <button type="button" class="mood" id="mood" aria-haspopup="dialog"><i></i><span>Mood:</span> <b id="moodname">choose</b></button>
+  </header>
+  <div class="stagewrap"><main id="stage"></main></div>
+</div>
+
+<div class="pick" id="pick" role="dialog" aria-modal="true" aria-labelledby="pickh" hidden>
+  <button type="button" class="closep" id="closep" aria-label="Close" hidden>×</button>
+  <div class="pick-head">
+    <p class="pick-k">A. Bettany Global · Operation Sex Sells</p>
+    <h1 class="pick-h" id="pickh">How would you like to be <em>sold to</em>?</h1>
+    <p class="pick-s">Same twelve people. Same agent. Five ways to lose your dignity. Swipe.</p>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="pick-foot">
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <button type="button" class="lucky" id="lucky">Let the agent decide</button>
+  </div>
+</div>
+<div class="said" id="said" role="status" hidden></div>
+
+<!--TEMPLATES-->
+
+<script>
+/*DATA*/
+</script>
+<script>
+(function(){
+  var M = {};
+  /*MOUNTS*/
+  var WORLDS = [
+    {id:"d1", slug:"maison",   name:"Maison Bettany", sub:"Maison de Parfum", forWho:"For people who say “aesthetic”", how:"Expensively. In French. Every colleague is a fragrance."},
+    {id:"d2", slug:"smoulder", name:"smoulder", sub:"Where agencies meet budgets", forWho:"For people who are “not looking for anything serious”", how:"On an app. Swipe right to retain, left to replace with AI."},
+    {id:"d3", slug:"ch969",    name:"969", sub:"Channel 969 · after midnight", forWho:"For people who are still up", how:"On late-night telly. Calls cost £1.50 a minute."},
+    {id:"d4", slug:"reduced",  name:"Reduced to clear", sub:"Everything must go", forWho:"For people who check the yellow stickers first", how:"Cheaply. The staff are short dated and priced to go."},
+    {id:"d5", slug:"soho",     name:"Financial Models", sub:"Upstairs", forWho:"For people who should have gone home", how:"Down a neon street in the rain. With sound."}
+  ];
+  var LUCKY = ["The agent has chosen for you. It did not ask.", "Chosen by an agent. The agent has since been replaced.", "The Large Longing Model thinks this is your type.", "Katrina chose the cheapest one. They are all the cheapest one."];
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $("stage"), pick = $("pick"), rail = $("rail"), dots = $("dots"), said = $("said");
+  var current = null, live = null, host = null, saidT = 0;
+
+  function store(v){ try{ if(v===undefined) return localStorage.getItem("abg-world"); localStorage.setItem("abg-world", v); }catch(e){ return null; } }
+  function bySlug(s){ for(var i=0;i<WORLDS.length;i++) if(WORLDS[i].slug===s || WORLDS[i].id===s) return WORLDS[i]; return null; }
+  function say(t){ said.textContent=t; said.hidden=false; clearTimeout(saidT); saidT=setTimeout(function(){ said.hidden=true; }, 3200); }
+
+  function go(w, quiet){
+    if(!w || !M[w.id]) return;
+    closePick();
+    if(current===w.id) return;
+    try{ if(live && live.destroy) live.destroy(); }catch(e){}
+    if(host) host.remove();
+    current=w.id; live=null;
+    host=document.createElement("div"); host.className="dir-host";
+    var root=host.attachShadow({mode:"open"});
+    root.appendChild($("tpl-"+w.id).content.cloneNode(true));
+    stage.appendChild(host);
+    try{ live=M[w.id](root, window.ABG, host) || null; }catch(e){ console.error(w.id, e); }
+    $("moodname").textContent = w.id==="d3" ? "Channel 969" : (w.id==="d5" ? "Financial Models Upstairs" : w.name.charAt(0).toUpperCase()+w.name.slice(1));
+    store(w.slug);
+    if(!quiet){ try{ history.replaceState(null,"","#"+w.slug); }catch(e){} }
+  }
+
+  function openPick(){
+    pick.hidden=false; $("closep").hidden = !current;
+    var i = 0; WORLDS.forEach(function(w,k){ if(w.id===current) i=k; });
+    var c = rail.children[i]; if(c) rail.scrollLeft = c.offsetLeft - (rail.clientWidth - c.offsetWidth)/2;
+    mark();
+    var f = rail.children[i]; if(f) try{ f.focus({preventScroll:true}); }catch(e){}
+  }
+  function closePick(){ pick.hidden=true; }
+  function mark(){
+    var mid = rail.scrollLeft + rail.clientWidth/2, best=0, d=1e9;
+    for(var k=0;k<rail.children.length;k++){ var c=rail.children[k], x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(x<d){ d=x; best=k; } }
+    for(var j=0;j<dots.children.length;j++) dots.children[j].className = j===best ? "on" : "";
+  }
+
+  WORLDS.forEach(function(w, i){
+    var b=document.createElement("button"); b.type="button"; b.className="card c"+(i+1);
+    b.innerHTML='<span class="for"></span><span class="nm"></span><span><span class="how"></span><br><span class="go">Go in</span></span>';
+    b.querySelector(".for").textContent=w.forWho;
+    var nm=b.querySelector(".nm"); nm.textContent=w.name; var sm=document.createElement("small"); sm.textContent=w.sub; nm.appendChild(sm);
+    b.querySelector(".how").textContent=w.how;
+    b.addEventListener("click", function(){ go(w); });
+    rail.appendChild(b); dots.appendChild(document.createElement("i"));
+  });
+  rail.addEventListener("scroll", function(){ requestAnimationFrame(mark); }, {passive:true});
+  rail.addEventListener("wheel", function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ rail.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+  $("mood").addEventListener("click", openPick);
+  $("closep").addEventListener("click", closePick);
+  $("lucky").addEventListener("click", function(){
+    var others = WORLDS.filter(function(w){ return w.id!==current; });
+    go(others[Math.floor(Math.random()*others.length)]);
+    say(LUCKY[Math.floor(Math.random()*LUCKY.length)]);
+  });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !pick.hidden && current) closePick(); });
+  window.addEventListener("hashchange", function(){ var w=bySlug((location.hash||"").slice(1)); if(w) go(w, true); });
+
+  var first = bySlug((location.hash||"").slice(1)) || bySlug(store());
+  if(first) go(first, true); else { go(WORLDS[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
+})();
+</script>
+</body>
+</html>
