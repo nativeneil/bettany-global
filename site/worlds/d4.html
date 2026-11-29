@@ -432,6 +432,142 @@ ol,ul{padding:0;list-style:none}
 .bye{margin:22px 16px 0;text-align:center}
 .bye b{display:block;font:400 24px/1 var(--fp);text-transform:uppercase}
 .bye p{font-size:14px;color:#3E4448;margin-top:6px}
+.map .c i{display:none;font-style:normal}
+.app img{-webkit-user-drag:none}
+.dragging{scroll-snap-type:none!important;scroll-behavior:auto!important;-webkit-user-select:none;user-select:none;cursor:grabbing!important}
+
+/* ===== Wide stages. Phone (under 700) is the base above and does not change.
+   768: content in a 720 column; two-column panels; shelf shows ~3 packs; planogram shelves beside the bays.
+   1440: content capped at 1240 and centred, background full bleed; entrance is a poster beside the price;
+   shelf shows ~4 packs; planogram shows all twelve beside the Substitute control; kiosk left, receipts right. */
+@container (min-width: 700px) {
+  .map{height:40px}
+  .aisles{top:40px}
+  .map .c i{display:inline;font:700 12px/1 var(--fs);letter-spacing:.06em;text-transform:uppercase;margin-left:8px;color:inherit}
+  .aisle{padding-left:max(24px, calc((100% - 1240px) / 2));padding-right:max(24px, calc((100% - 1240px) / 2))}
+  .aisle>*{margin-left:0;margin-right:0}
+  .aisle>.cta.blk{width:100%;margin-left:0;margin-right:0}
+  .aisle>.sign{padding-left:0;padding-right:0}
+  .aisle::after{grid-column:1/-1}
+  .tannoy span{font-size:13px}
+  .pk-desc,.pk-info p.hint,.esl-l span,.mb p,.mb-h p,.lvl .note,.ctl-f,.slip,.sc-d,.p-note,.pg-t small,.bye p,.ob p,.kpi span,.tw-s,.k-v{font-size:15px}
+  .mgr li{font-size:16px}
+
+  /* 1 entrance: poster on the left, live price, button and price board on the right */
+  .a1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:28px;align-content:start}
+  .a1>.sign{grid-column:1/-1}
+  .a1 .hero{grid-column:1;grid-row:2 / span 3;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(440px,62cqh);padding:28px 26px 26px}
+  .a1 .hero h1{font-size:clamp(56px,7.4cqw,116px)}
+  .a1 .hero p{font-size:clamp(17px,1.6cqw,22px)}
+  .a1 .esl{grid-column:2;grid-row:2}
+  .a1 .again{grid-column:2;grid-row:3}
+  .a1 .board{grid-column:2;grid-row:4}
+  .a1 .pivot{grid-column:1;grid-row:5}
+  .a1 .mgr{grid-column:2;grid-row:5;align-self:start}
+  .a1 .mgr ol{max-width:62ch}
+  .a1 .perf{grid-column:1/-1;grid-row:6}
+  .perf-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+  /* 2 new in: words on the left, the screen and the twin pack framed on the right */
+  .a2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:32px;align-content:start}
+  .a2>.sign{grid-column:1/-1;grid-row:1}
+  .a2 .p-k{grid-column:1;grid-row:2;text-align:left;margin-top:32px}
+  .a2 .p-h{grid-column:1;grid-row:3;text-align:left;font-size:clamp(28px,3.6cqw,48px)}
+  .a2 .p-note{grid-column:1;grid-row:4;text-align:left;max-width:52ch}
+  .a2 .cta{grid-column:1;grid-row:5;align-self:start}
+  .a2 .p-grid{grid-column:2;grid-row:2 / span 5;max-width:680px;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+  .scr{aspect-ratio:auto;height:clamp(260px,62cqh,520px)}
+  .tw-win{aspect-ratio:auto;height:clamp(200px,34cqh,340px)}
+
+  /* 3 reduced shelf: three packs across, a fourth peeking */
+  .a3 .bay{margin-top:14px}
+  .prod{flex-basis:clamp(230px,calc((100% - 48px) / 3.3),300px)}
+
+  /* 4 planogram: control across the top, shelves beside the bays, rivals beside the multibuys */
+  .a4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-content:start}
+  .a4>.sign,.a4 .pg-t,.a4 .ctl,.a4 .also,.a4 .cta{grid-column:1/-1}
+  .a4 .gon{grid-column:1}
+  .a4 .bays{grid-column:2;align-self:start;margin-top:14px}
+  .a4 .lvl{grid-column:1;align-self:start}
+  .a4 .multi{grid-column:2;margin-top:18px}
+  .pg-t small,.ctl-f{max-width:68ch}
+
+  /* 5 self-checkout: kiosk on top, receipts hang in a row underneath */
+  .a5 .kiosk{max-width:720px}
+  .a5 .tray{margin-top:18px}
+  .a5 .tray-h,.a5 .slot{margin-left:0;margin-right:0}
+  .rc{flex-basis:300px}
+  .tray.one .rc{flex-basis:100%;max-width:860px}
+  .tray.one .rc-in{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);column-gap:22px;align-items:start}
+  .tray.one .rc-in>*{grid-column:2}
+  .tray.one .rc-in>.rc-hd,.tray.one .rc-in>.bc,.tray.one .rc-in>.bcn{grid-column:1/-1}
+  .tray.one .loy{grid-column:1;grid-row:2 / span 8;grid-template-columns:1fr;margin-top:12px}
+  .tray.one .loy img{width:100%;height:auto;aspect-ratio:1/1}
+  .tray.one .stamp{top:auto;right:auto;left:20px;bottom:auto;grid-row:2;grid-column:1;position:relative;justify-self:start;margin-top:20px}
+
+  /* 6 notices: one notice board, centred */
+  .a6 .nb{max-width:900px;margin-left:auto;margin-right:auto;width:100%}
+  .a6 .sc-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a6 .sc-l li{border-bottom:1px solid #EEF0F1}
+}
+
+@container (min-width: 1100px) {
+  .bar{padding-bottom:0}
+  .aisles,.fade{bottom:48px}
+  .perf-g{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .prod{flex-basis:clamp(230px,calc((100% - 64px) / 4.3),300px)}
+
+  .a4{grid-template-columns:minmax(260px,300px) minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  .a4 .pg-t{grid-column:1;grid-row:2}
+  .a4 .ctl{grid-column:1;grid-row:3;position:relative;top:auto;margin-top:14px;box-shadow:none;border:1px solid var(--g)}
+  .a4 .ctl-r{grid-template-columns:1fr 1fr}
+  .a4 .subb,.a4 .rst{grid-column:1/-1}
+  .a4 .rst{order:3}
+  .a4 .also{grid-column:1;grid-row:4}
+  .a4 .cta{grid-column:1;grid-row:5;align-self:start}
+  .a4 .gon{grid-column:2;grid-row:2 / span 5;align-self:start;padding:0 12px}
+  .a4 .bays{grid-column:3;grid-row:2 / span 5;margin-top:14px}
+  .a4 .lvl{grid-column:1 / span 2;grid-row:7;max-width:760px}
+  .a4 .multi{grid-column:3;grid-row:7}
+  .a4 .shf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end;padding:10px 0;border-bottom:6px solid #B4BBBF}
+  .a4 .shf:last-child{border-bottom:0}
+  .a4 .shf .it{padding-bottom:0}
+  .a4 .edge{margin:0;padding:0;background:none;border:0}
+
+  .a5{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);column-gap:24px;align-content:start}
+  .a5>.sign{grid-column:1/-1}
+  .a5 .kiosk{grid-column:1;margin-top:12px}
+  .a5 .tray{grid-column:2;margin-top:12px;min-width:0}
+}
+
+/* phone landscape and other short stages: keep the first screen useful */
+@container (max-height: 420px) {
+  .map{height:28px}
+  .aisles{top:28px}
+  .map .c i{display:none}
+  .sign{padding-top:6px}
+  .st span{display:none}
+  .pk-win{aspect-ratio:16/9}
+  .ctl,.a4 .ctl{position:relative;top:auto}
+  .scr{height:clamp(200px,70cqh,320px)}
+  .tw-win{height:clamp(160px,40cqh,240px)}
+  .a1 .hero{min-height:0}
+}
+
+@media (hover: hover) {
+  .cta:hover,.pk-cta:hover{box-shadow:inset 0 0 0 3px var(--y)}
+  .cta.gd:hover,.riser .pk-cta:hover{box-shadow:inset 0 0 0 3px #111}
+  .rb:hover:not(:disabled),.ghost:hover,.rst:hover,.snd:hover,.k-tl button:hover:not(:disabled){background:var(--y);border-color:#111}
+  .scan:hover:not(:disabled),.bkt:hover{background:#FFF07A}
+  .bar>button:hover:not(:disabled){background:#363B3F}
+  .subb:hover:not(:disabled){background:#B8001F}
+  .wc:hover:not(:disabled) i{box-shadow:0 0 0 3px #111}
+  .mini:hover .mi-a{border-color:#111;box-shadow:0 0 0 2px #111}
+  .stk:hover{transform:rotate(1deg) translateY(-2px)}
+  .prod.peeled .stk:hover{transform:rotate(-6deg) translate(-3px,-11px)}
+  .pk-play:hover,.scr-play:hover i{background:#111}
+  .deck,.who,.k-tl{cursor:grab}
+}
 
 @media (prefers-reduced-motion: reduce){
   .app *,.app *::before,.app *::after{animation:none!important;transition:none!important}
@@ -647,9 +783,9 @@ var SIGNS = [
   ["Customer notices", "Christmas party · Closing"]
 ];
 var sc = $("#d4-aisles"), panels = $$(".aisle"), map = $("#d4-map"), prog = $("#d4-prog"), fade = $("#d4-fade");
-map.insertAdjacentHTML("afterbegin", SIGNS.map(function (s, i) { return '<span class="c">' + (i + 1) + "</span>"; }).join(""));
+map.insertAdjacentHTML("afterbegin", SIGNS.map(function (s, i) { return '<span class="c">' + (i + 1) + "<i>" + s[0] + "</i></span>"; }).join(""));
 panels.forEach(function (p, i) {
-  p.classList.add("vy");
+  p.classList.add("vy", "a" + (i + 1));
   p.querySelector(".sign").innerHTML = '<div class="plate"><span class="sn" aria-hidden="true">' + (i + 1) + '</span><h2 class="st"><b>' + SIGNS[i][0] + "</b><span>" + SIGNS[i][1] + "</span></h2></div>";
 });
 var bar = $(".bar"), A5I = panels.indexOf($("#d4-a5"));
@@ -747,6 +883,45 @@ A.addEventListener("keydown", function (e) {
   if (hx && canX(hx, d)) { hx._go(d); return; }
   goA(aIdx() + d);
 });
+
+/* mouse: click-and-drag scrolls the sideways scrollers. A 6px threshold keeps clicks working; a drag swallows its click. */
+var drag = null, swallow = false;
+A.addEventListener("pointerdown", function (e) {
+  if (e.pointerType !== "mouse" || e.button !== 0) return;
+  var path = e.composedPath ? e.composedPath() : [], el = null;
+  for (var i = 0; i < path.length; i++) {
+    var x = path[i];
+    if (!x.classList) continue;
+    if (x.tagName === "INPUT" || x.tagName === "VIDEO") return;
+    if ((x === sc || x.classList.contains("hx") || x.classList.contains("hz")) && x.scrollWidth > x.clientWidth + 2) { el = x; break; }
+  }
+  if (el) drag = { el: el, x: e.clientX, s: el.scrollLeft, id: e.pointerId, on: false };
+});
+A.addEventListener("pointermove", function (e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  var dx = e.clientX - drag.x;
+  if (!drag.on) {
+    if (Math.abs(dx) < 6) return;
+    drag.on = true; drag.el.classList.add("dragging");
+    try { A.setPointerCapture(e.pointerId); } catch (er) {}
+  }
+  drag.el.scrollLeft = drag.s - dx;
+});
+function endDrag(e) {
+  if (!drag) return;
+  var d = drag; drag = null;
+  if (!d.on) return;
+  d.el.classList.remove("dragging");
+  try { A.releasePointerCapture(d.id); } catch (er) {}
+  swallow = true; later(function () { swallow = false; }, 60);
+  var dx = (e.clientX || d.x) - d.x;
+  if (d.el === sc) goA(Math.round(d.s / Math.max(1, sc.clientWidth)) + (dx < -40 ? 1 : dx > 40 ? -1 : 0));
+  else if (d.el._go) d.el._go(0);
+}
+A.addEventListener("pointerup", endDrag);
+A.addEventListener("pointercancel", endDrag);
+A.addEventListener("click", function (e) { if (swallow) { swallow = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+A.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
 /* tannoy */
 var tan = $("#d4-tan"), tt = $("#d4-tt"), ti = 0;
@@ -935,7 +1110,7 @@ subB.addEventListener("click", function () {
   else { el.classList.add("sub"); onShelf--; saved += num(m.sticker.was); }
   subN++;
   stats();
-  fn.textContent = subN === ORDER.length ? "Five humans left. One on top, one actually on top, one quietly on top of that. One holds the money. One may look but not touch." : FOOT[subN - 1];
+  fn.textContent = subN === ORDER.length ? "Five humans left. One on top, one actually on top, one just helping out. One holds the money. One may look but not touch." : FOOT[subN - 1];
   killSlip();
   slip = document.createElement("button");
   slip.type = "button"; slip.className = "slip in";

@@ -365,6 +365,114 @@
 .i-f{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7E5C61;margin-top:18px;line-height:1.6}
 .coda{font-family:var(--serif);font-style:italic;font-size:15px;color:#A79C90;text-align:center;margin-top:24px}
 
+
+/* phone and tablet: the pyramid wrappers vanish, so the Reformulate bar stays sticky down the whole plate */
+.py-top,.py-a,.py-b{display:contents}
+/* Phone landscape and short stages: the Reformulate bar stops sticking so the list keeps room. */
+@container (max-height:420px){
+  .form{position:relative;top:auto}
+  .film{--fh:min(max(calc(100cqh - 150px),200px),640px)}
+}
+/* 700px and up (tablet portrait, phone landscape, laptop). Content sits inside about 1240px; the velvet runs full bleed.
+   390: unchanged.  768: framed spreads, two-column film and invitation, tiers in pairs, two accords visible.
+   1440: as 768 plus a two-column cover, pyramid beside three tier columns, Le Nez composer beside a row of three accords. */
+@container (min-width:700px){
+  .plate{--gut:max(32px,calc((100cqw - 1240px) / 2))}
+  .pin{padding-left:var(--gut);padding-right:var(--gut)}
+  .top{padding-left:max(16px,calc((100cqw - 1320px) / 2 + 16px));padding-right:max(4px,calc((100cqw - 1320px) / 2))}
+  .prog{left:max(16px,calc((100cqw - 1320px) / 2 + 16px));right:max(16px,calc((100cqw - 1320px) / 2 + 16px))}
+  .lede{font-size:18px;max-width:34em}
+  .lg-n{font-size:min(13.5cqw,8.5cqh,96px)}
+  .vo{max-width:420px}
+  .vo-l{font-size:17px}
+  .tag{font-size:22px}
+  /* film plate: the film framed on the left, the end frame and credits on the right */
+  .ris{display:grid;grid-template-columns:auto minmax(0,460px);column-gap:clamp(40px,6cqw,96px);justify-content:center;align-items:center;text-align:left;min-height:100%}
+  .film{--fh:min(max(calc(100cqh - 150px),200px),640px);margin:14px 0 0}
+  .ef{justify-content:flex-start;margin-top:0}
+  .trio{margin:18px 0 0}
+  .trio dd,.press{font-size:16px}
+  .press{margin:20px 0 0}
+  .ris .cta-end{margin:28px 0 0}
+  /* fragrance plates: a spread. The portrait is framed (never past 390 by 520) on the left; the words on the right. */
+  .frag{--fh:min(calc(100cqh - 132px),520px);--fw:min(calc(var(--fh) * .75),42cqw);--gap:clamp(32px,6cqw,96px);--colw:min(calc(min(100cqw - 2 * var(--gut),1200px) - var(--fw) - var(--gap)),560px);display:grid;grid-template-columns:var(--fw) minmax(0,var(--colw));column-gap:var(--gap);justify-content:center;align-content:center;align-items:center;padding:60px var(--gut) 28px;background:radial-gradient(60% 70% at 32% 45%,rgba(94,18,32,.6),rgba(11,9,8,0) 70%),#0B0908}
+  .frag .shade{display:none}
+  .photo{position:relative;left:auto;right:auto;top:auto;height:auto;width:var(--fw);aspect-ratio:3/4;grid-area:1/1;outline:1px solid rgba(201,164,92,.55);outline-offset:8px;box-shadow:0 40px 60px -30px rgba(0,0,0,.9)}
+  .photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 85% at 50% 35%,rgba(11,9,8,0) 50%,rgba(11,9,8,.6) 100%)}
+  .case{position:relative;left:auto;right:auto;top:auto;bottom:auto;grid-area:1/1;width:var(--fw);aspect-ratio:3/4;overflow:visible}
+  .wine-b{position:relative;top:auto;right:auto;grid-area:1/1;align-self:start;justify-self:end;margin:12px}
+  .fx{position:relative;left:auto;right:auto;top:auto;bottom:auto;grid-area:1/2;padding:0;height:min(calc(100cqh - 104px),600px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+  .fx::-webkit-scrollbar{display:none}
+  .mist{flex:1 0 auto;min-height:90px;overflow:visible}
+  .m-line,.wc-t{max-width:32em}
+  .fname{font-size:min(calc(var(--colw) / (var(--n) * .9)),72px,9cqh)}
+  .notes dd,.p-note{font-size:15px}
+  .nose-r{font-size:13px}
+  /* pyramid: tiers in pairs on tablet, the rest below inside a readable width */
+  .tier ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .form{margin:0 calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
+  .t-d,.cof-note,.lvl-n,.pr-s,.tr-n,.st-t,.pl-n,.sec-l{font-size:15px}
+  .f-b{font-size:16px}
+  .back{max-width:720px}
+  .cofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:32px}
+  .lvl{max-width:640px;margin-left:auto;margin-right:auto}
+  /* le nez: wider rows, two accords visible */
+  .who-row,.chips,.cards{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
+  .cards{scroll-padding:0 var(--gut)}
+  .card{flex-basis:calc((100% - 12px) / 2)}
+  .cards.solo .card{flex-basis:100%;flex-direction:row}
+  .cards.solo .c-ph{flex:0 0 min(40%,360px);height:auto;aspect-ratio:3/4;align-self:flex-start}
+  .intro,.o-t{max-width:36em}
+  .paper.tf{max-width:640px;margin-left:auto;margin-right:auto}
+  /* invitation: one wide card, the programme beside the header */
+  .inv{max-width:980px;margin:14px auto 0;padding:clamp(30px,4cqw,56px)}
+  .eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a b" "c b";column-gap:clamp(28px,4cqw,64px);align-items:start}
+  .iv-a{grid-area:a}.iv-c{grid-area:c}
+  .prog-l{grid-area:b;margin-top:0}
+  .i-v{font-size:16px}
+}
+/* Wide or short-and-wide: the cover becomes two columns, the logo on the left and the voice-over on the right. */
+@container (min-width:1100px) or ((min-width:700px) and (max-height:520px)){
+  .cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"logo vo" "tag vo" "fm cta";column-gap:clamp(40px,7cqw,120px);row-gap:18px;max-width:1120px;margin:0 auto;align-content:center;justify-items:center}
+  .logo{grid-area:logo;align-self:end}
+  .tag{grid-area:tag;align-self:start}
+  .formerly{grid-area:fm;align-self:start}
+  .vo{grid-area:vo;justify-self:stretch;max-width:460px;text-align:left;border-left:1px solid rgba(201,164,92,.5);padding-left:clamp(24px,4cqw,56px);align-self:center}
+  .cta{grid-area:cta;justify-self:start;margin-left:clamp(24px,4cqw,56px)}
+  .lg-n{font-size:clamp(36px,min(7cqw,12cqh),96px)}
+}
+@container (min-width:1100px){
+  /* pyramid: the pyramid and its control on the left, the twelve in three tier columns on the right */
+  .py-top{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);column-gap:56px;align-items:start}
+  .py-a,.py-b{display:block}
+  .py-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+  .pyr{width:70%}
+  .form{position:relative;top:auto;margin:8px 0 0;padding:12px 16px;border:1px solid rgba(201,164,92,.3)}
+  .tier{margin-top:0}
+  .tier ul{display:block}
+  .pr{grid-template-columns:44px minmax(0,1fr);row-gap:6px}
+  .pr-tag{grid-column:2;justify-self:start}
+  /* le nez: the composer on the left, the reply on the right with three accords in a row */
+  .nz-top{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);column-gap:56px;align-items:start}
+  .nz-b .echo{margin-top:6px}
+  .who-row,.chips{flex-wrap:wrap;overflow:visible;margin:8px 0 0;padding:0;touch-action:auto}
+  .cards{margin:14px 0 0;padding:4px 0 8px;scroll-padding:0}
+  .card{flex-basis:calc((100% - 24px) / 3)}
+}
+@media (hover:hover){
+  .deck,.cards,.who-row,.chips{cursor:grab}
+  .deck.dragging,.cards.dragging,.who-row.dragging,.chips.dragging{cursor:grabbing}
+  .deck button,.deck input{cursor:pointer}
+  .deck input{cursor:text}
+  .arr:not(:disabled):hover,.cnav button:hover{opacity:.7}
+  .agent-b:hover span,.chips .chip:hover{border-color:#C9A45C!important}
+  .spray:hover,.reset:not(:disabled):hover{background:rgba(201,164,92,.14)}
+  .reform:not(:disabled):hover{background:#D9B76E}
+  .ask-p:hover,.cta:hover,.send:not(:disabled):hover{color:#C9A45C}
+  .wc:hover img,.wc:hover .wc-all{border-color:#C9A45C}
+  .wine-b:hover,.ring:hover{border-color:#C9A45C}
+}
+.dragging{scroll-snap-type:none!important;-webkit-user-select:none;user-select:none}
 @container (max-height:660px){
   .lg-c{display:none}
   .nr .btl{transform:scale(.78);transform-origin:100% 100%;margin-top:-25px}
@@ -421,7 +529,7 @@ function add(ch, markup) { if (START[ch] == null) START[ch] = html.length; html.
 /* I. cover */
 add(0, '<section class="plate cover seen" aria-label="Maison Bettany">' +
   '<div class="velvet"></div><div class="grain"></div><div class="pin"><div class="cov">' +
-  '<div class="logo"><p class="lg-a">A.</p><h1 class="lg-n">BETTANY</h1><p class="lg-m">Maison de Parfum</p><p class="lg-c">Londres · Slough · Reading</p></div>' +
+  '<div class="logo"><p class="lg-a">A.</p><h1 class="lg-n">BETTANY</h1><p class="lg-m">Maison de Parfum</p><p class="lg-c">Hanley · Burslem · Longton</p></div>' +
   '<p class="tag">' + esc(A.brand.taglines[2]) + "</p>" +
   '<div class="vo"><p class="vo-k">Voice-over · low, unhurried</p>' +
   A.brand.manifesto.map(function (l, i, a) { return '<p class="vo-l' + (i === a.length - 1 ? " last" : "") + (reduce ? " lit" : "") + '">' + esc(l) + "</p>"; }).join("") + "</div>" +
@@ -433,19 +541,19 @@ add(0, '<section class="plate cover seen" aria-label="Maison Bettany">' +
 (function () {
   var r = A.member("riccardo"), e = A.member("emma"), t = A.testimonials[2];
   add(1, '<section class="plate risers" aria-label="The faces of the house: Rich and Emma Leech">' +
-    '<div class="velvet"></div><div class="grain"></div><div class="pin"><div class="ris">' +
+    '<div class="velvet"></div><div class="grain"></div><div class="pin"><div class="ris"><div class="ris-film">' +
     '<p class="kick">Les Visages de la Maison</p>' +
     '<div class="film"><video class="vid" muted playsinline loop preload="none" poster="' + A.media.glowUpPoster + '" src="' + A.media.glowUp + '" aria-label="Campaign film. Rich and Emma Leech go from kitchen to ballroom in nine seconds."></video>' +
     '<p class="film-b" aria-hidden="true">Le film · 0:09</p>' +
-    '<button type="button" class="play" aria-label="Play the campaign film"><span class="ring" aria-hidden="true"><i></i></span><span class="play-l">Play the film</span></button></div>' +
-    '<div class="ef"><div class="duo">' + bottle(r, "SILENT PARTNER") + bottle(e, "SILENT PARTNER") + "</div>" +
+    '<button type="button" class="play" aria-label="Play the campaign film"><span class="ring" aria-hidden="true"><i></i></span><span class="play-l">Play the film</span></button></div></div>' +
+    '<div class="ris-txt"><div class="ef"><div class="duo">' + bottle(r, "SILENT PARTNER") + bottle(e, "SILENT PARTNER") + "</div>" +
     '<div class="ef-t"><h2 class="ef-n">SILENT<br>PARTNER</h2><p class="ef-k">pour Deux</p><p class="vol">Eau de Parfum · 2 × 50 ml</p></div></div>' +
     '<p class="cred"><span class="cred-n">Riccardo “Rich” Leech <i>&amp;</i> ' + esc(e.name) + '</span><span class="cred-s">The faces of the house. Married.</span></p>' +
     '<p class="press" style="margin-top:14px">He is the top note. She is the base. The base holds everything together, and lets the top note think otherwise.</p>' +
     '<dl class="trio"><div><dt>Top</dt><dd>Him, first. A roll-neck at full volume</dd></div><div><dt>Heart</dt><dd>A plan he thinks was his</dd></div><div><dt>Base</dt><dd>Her. Long after he has left the room</dd></div></dl>' +
     '<blockquote class="press">“' + esc(t.q) + "”<cite>" + esc(t.by) + "</cite></blockquote>" +
     '<button type="button" class="cta cta-end" data-agent="Rich and Emma">Ask Le Nez about Rich and Emma</button>' +
-    "</div></div>" + MORE + "</section>");
+    "</div></div></div>" + MORE + "</section>");
 })();
 
 /* III. the collection: one plate per person */
@@ -502,30 +610,30 @@ var TIERS = [
   var O = A.org, rv = O.rivalry, r1 = A.member(rv.ids[0]), r2 = A.member(rv.ids[1]);
   add(3, '<section class="plate pyramid" aria-label="La Pyramide: the org chart as an olfactory pyramid">' +
     '<div class="velvet"></div><div class="grain"></div><div class="pin">' +
-    '<p class="kick">La Pyramide Olfactive</p><h2 class="h2">The Pyramid</h2><p class="lede">The house, listed by rate of evaporation.</p>' +
+    '<div class="py-top"><div class="py-a"><p class="kick">La Pyramide Olfactive</p><h2 class="h2">The Pyramid</h2><p class="lede">The house, listed by rate of evaporation.</p>' +
     '<div class="pyr" aria-hidden="true"><i class="band b1"></i><i class="band b2"></i><i class="band b3"></i>' +
     '<span class="pl l1">Top</span><span class="pl l2">Heart</span><span class="pl l3">Base</span>' +
     '<span class="ps" style="top:23%;right:63%">Tête</span><span class="ps" style="top:51%;right:79%">Cœur</span><span class="ps" style="top:85%;right:97%">Fond</span>' +
     '<span class="ps r" style="top:23%;left:63%">15 min</span><span class="ps r" style="top:51%;left:79%">4 hours</span><span class="ps r" style="top:85%;left:97%">Forever</span></div>' +
     '<div class="form"><div class="f-row"><div class="f-claim"><p class="f-k">Natural</p><p class="f-n">12 of 12</p><p class="f-p">100% natural</p></div>' +
     '<div class="f-btns"><button type="button" class="reform">Reformulate</button><button type="button" class="reset" aria-label="Reset to the original formula">Reset</button></div></div>' +
-    '<p class="f-b" aria-live="polite"></p></div>' +
+    '<p class="f-b" aria-live="polite"></p></div></div><div class="py-b">' +
     TIERS.map(function (t) {
       return '<div class="tier"><div class="t-h"><h3 class="t-k">' + t.k + '</h3><span class="t-f">' + t.f + '</span></div><p class="t-s">' + t.s + '</p><p class="t-d">' + t.d + "</p><ul>" +
         t.ids.map(function (id) {
           var m = A.member(id);
           return '<li class="pr" data-id="' + id + '"><img src="' + m.img + '" alt="' + esc(m.name) + '" width="44" height="44" loading="lazy" decoding="async"><div><p class="pr-n">' + esc(m.name) + '</p><p class="pr-r">' + esc(m.role) + '</p><p class="pr-s"></p></div><span class="pr-tag">Natural</span></li>';
         }).join("") + "</ul></div>";
-    }).join("") +
+    }).join("") + "</div></div>" +
     '<div class="back" aria-label="Back label"><div class="bk-top"><p class="bk-h">Ingrédients</p><p class="bk-c">100% natural</p></div><p class="bk-i"></p>' +
     '<p class="bk-x">Fixatives: ' + O.extras.map(esc).join(" · ") + ". Keep away from heat, flame and procurement. Do not spray near HR.</p>" +
     '<p class="bk-r"><span>Vaporisateur · Natural spray</span><span>Lot ABG-26-Q4</span></p></div>' +
     '<p class="sec">Coffrets Duo</p><p class="sec-l">' + esc(O.couplesLine) + "</p>" +
-    O.couples.map(function (c) {
+    '<div class="cofs">' + O.couples.map(function (c) {
       var a = A.member(c.ids[0]), b = A.member(c.ids[1]);
       return '<div class="cof"><div class="cof-box" aria-hidden="true"><div class="cav">' + bottle(a) + '</div><div class="cav">' + bottle(b) + "</div></div>" +
         '<div class="cof-tx"><p class="cof-k">Coffret · 2 × 50 ml</p><p class="cof-n">' + esc(c.name) + '</p><p class="cof-p">' + esc(a.short) + " &amp; " + esc(b.short) + '</p><p class="cof-note">' + esc(c.note) + "</p></div></div>";
-    }).join("") +
+    }).join("") + "</div>" +
     '<p class="sec">' + esc(rv.name) + '</p><div class="lvl"><div class="lvl-row">' +
     "<figure>" + bottle(r1) + "<figcaption>" + esc(r1.short) + "<br>" + esc(r1.frag.name) + "</figcaption></figure>" +
     '<div class="warn"><span class="tri" aria-hidden="true">!</span><p>Must not be<br>stored together</p></div>' +
@@ -540,7 +648,7 @@ var TIERS = [
   var ag = A.brand.agent;
   add(4, '<section class="plate nez" aria-label="Le Nez, the house AI nose">' +
     '<div class="velvet"></div><div class="grain"></div><div class="pin">' +
-    '<h2 class="h2">Le Nez</h2>' +
+    '<div class="nz-top"><div class="nz-a"><h2 class="h2">Le Nez</h2>' +
     '<p class="lede">The house’s artificial nose. Tell it what you desire, and choose who answers.</p>' +
     '<p class="tech">Technology by <b>' + esc(ag.name) + "</b> · " + esc(ag.model) + "</p>" +
     '<div class="ask"><label class="sr" for="d1-desire">Your desire</label><input id="d1-desire" type="text" autocomplete="off" enterkeyhint="send" maxlength="90" placeholder="' + esc(ag.placeholder) + '">' +
@@ -550,10 +658,10 @@ var TIERS = [
     T.map(function (m) { return '<button type="button" class="wc' + (m.pete ? " pete" : "") + '" data-who="' + m.id + '" aria-pressed="false" aria-label="' + esc(m.short) + ' answers"><img src="' + m.img + '" alt="" width="50" height="50" loading="lazy" decoding="async"><span class="wc-n">' + esc(m.short) + "</span></button>"; }).join("") +
     "</div></div>" +
     '<div class="chips" aria-label="Suggested desires">' + ag.prompts.map(function (p) { return '<button type="button" class="chip" data-q="' + esc(p) + '">' + esc(p) + "</button>"; }).join("") + "</div>" +
-    '<p class="echo" aria-live="polite"></p><ol class="still" aria-label="Distillation" hidden></ol>' +
+    '</div><div class="nz-b"><p class="echo" aria-live="polite"></p><ol class="still" aria-label="Distillation" hidden></ol>' +
     '<div class="out"><p class="intro"></p><div class="cards" tabindex="0" aria-label="The reply. Swipe sideways."></div>' +
     '<div class="cnav"><button type="button" class="cp" aria-label="Previous accord"><i></i></button><span class="cc"></span><button type="button" class="cn" aria-label="Next accord"><i></i></button></div>' +
-    '<div class="outro"><p class="o-t"></p><p class="basket"><span class="k">Your composition</span><span><s></s><b></b></span></p></div></div>' +
+    '<div class="outro"><p class="o-t"></p><p class="basket"><span class="k">Your composition</span><span><s></s><b></b></span></p></div></div></div></div>' +
     tarifHTML() +
     '<p class="strap">' + esc(ag.strap) + "</p>" +
     "</div>" + MORE + "</section>");
@@ -565,15 +673,15 @@ var TIERS = [
   add(5, '<section class="plate invite" aria-label="Invitation to ' + esc(P.title) + '">' +
     '<div class="velvet"></div><div class="grain"></div><div class="pin">' +
     '<p class="kick">L’Invitation</p>' +
-    '<div class="paper inv"><div class="eng">' +
+    '<div class="paper inv"><div class="eng"><div class="iv-a">' +
     '<p class="i-h">Maison Bettany</p><p class="i-r">requests the pleasure of your company<br>at the launch of</p>' +
     '<p class="i-n">RIEN</p><p class="i-k">Eau de Rien</p>' +
     '<p class="i-x">A fragrance that does not exist, for a budget that does not either.</p>' +
-    '<div class="rule"></div><p class="i-d">' + esc(P.title) + " · " + esc(P.date) + "</p>" +
+    '<div class="rule"></div><p class="i-d">' + esc(P.title) + " · " + esc(P.date) + "</p></div>" +
     '<ol class="prog-l">' + P.agenda.map(function (a) { return '<li><span class="pl-t">' + esc(a.t) + '</span><span><span class="pl-e">' + esc(a.e) + '</span><span class="pl-n">' + esc(a.n) + "</span></span></li>"; }).join("") + "</ol>" +
-    '<div class="rule"></div><p class="i-lab">Dress</p><p class="i-v">' + esc(P.dress) + "</p>" +
+    '<div class="iv-c"><div class="rule"></div><p class="i-lab">Dress</p><p class="i-v">' + esc(P.dress) + "</p>" +
     '<p class="i-lab" style="margin-top:14px">R.S.V.P.</p><p class="i-v">To Lisa, in writing, with three quotes from approved suppliers.</p>' +
-    '<p class="i-f">No samples will be given.<br>Printed on recycled pitch decks.</p>' +
+    '<p class="i-f">No samples will be given.<br>Printed on recycled pitch decks.</p></div>' +
     "</div></div>" +
     '<button type="button" class="cta cta-end" data-agent="the Christmas party">Ask Le Nez about the party</button>' +
     '<p class="coda">' + esc(A.brand.taglines[0]) + "</p>" +
@@ -664,7 +772,7 @@ deck.addEventListener("wheel", function (e) {
       var max = el.scrollWidth - el.clientWidth;
       if ((dy > 0 && el.scrollLeft < max - 1) || (dy < 0 && el.scrollLeft > 1)) { e.preventDefault(); el.scrollLeft += dy; return; }
     }
-    if ((cl.contains("pin") || cl.contains("mist")) && el.scrollHeight > el.clientHeight + 1) {
+    if ((cl.contains("pin") || cl.contains("mist") || cl.contains("fx")) && el.scrollHeight > el.clientHeight + 1) {
       if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return;
     }
   }
@@ -675,6 +783,36 @@ deck.addEventListener("wheel", function (e) {
   if (now < wLock || Math.abs(wAcc) < 40) return;
   wLock = now + 700; go(cur + (wAcc > 0 ? 1 : -1)); wAcc = 0;
 }, { passive: false });
+
+/* mouse drag on the sideways scrollers: mouse only, a 6px threshold so clicks still work */
+function dragScroll(el, inner, onEnd) {
+  var id = null, sx = 0, sl = 0, moved = false, eat = false;
+  el.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    if (e.target.closest("input,video") || (inner && e.target.closest(inner))) return;
+    id = e.pointerId; sx = e.clientX; sl = el.scrollLeft; moved = false;
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (e.pointerId !== id) return;
+    var dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 6) { moved = true; el.classList.add("dragging"); try { el.setPointerCapture(id); } catch (x) {} }
+    if (moved) el.scrollLeft = sl - dx;
+  });
+  function end(e) {
+    if (e.pointerId !== id) return;
+    id = null;
+    if (!moved) return;
+    eat = true; moved = false;
+    el.classList.remove("dragging");
+    if (onEnd) onEnd(e.clientX - sx);
+  }
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+  el.addEventListener("click", function (e) { if (eat) { eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
+}
+var dragFrom = 0;
+deck.addEventListener("pointerdown", function () { dragFrom = cur; });
+dragScroll(deck, ".cards,.who-row,.chips", function (dx) { go(Math.abs(dx) > 60 ? dragFrom + (dx < 0 ? 1 : -1) : dragFrom); });
 
 /* spray */
 var sprayN = {};
@@ -823,6 +961,7 @@ cards.addEventListener("scroll", function () {
 q(".cp").addEventListener("click", function () { cardGo(cardI - 1); });
 q(".cn").addEventListener("click", function () { cardGo(cardI + 1); });
 sendB.addEventListener("click", function () { compose(input.value); });
+dragScroll(cards); dragScroll(whoRow); dragScroll(q(".chips"));
 input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); compose(input.value); } });
 fill(A.respond(A.brand.agent.prompts[0]));
 
