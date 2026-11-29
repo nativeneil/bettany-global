@@ -994,7 +994,10 @@ function setCurrent(n) {
   plS.textContent = el.getAttribute('data-alley') ? 'W1 · On the way' : 'W1 · Stop ' + (seg + 1) + ' of 6';
   segEls.forEach(function (s, i) { s.classList.toggle('on', i === seg); s.setAttribute('aria-current', i === seg ? 'true' : 'false'); });
   map.setAttribute('aria-label', 'Stop ' + (seg + 1) + ' of 6');
+  var wasClub = app.classList.contains('atclub');
   app.classList.toggle('atclub', seg === 4);
+  /* the Doorman tag shows or hides here, which resizes the map: measure it again so the marker stays true */
+  if (wasClub !== (seg === 4)) { mapW = map.clientWidth; lastSL = -1; dirty = true; }
   if (wineBlk && el !== wineBlk) pauseWine();
   snaps.forEach(function (b, k) { b.classList.toggle('live', Math.abs(k - n) <= 1); });
   if (seg !== curSeg) {

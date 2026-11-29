@@ -9,7 +9,7 @@ How it works:
 - Optional tags go in square brackets at the start of a line: `- [party, christmas] ...`. If the visitor's message contains one of the tags, that line is preferred. Lines with no tags are used when nothing matches, so the agent always has something to say.
 - Each person says three lines per reply. More lines here means less repetition.
 - `████` shows as a black redaction bar. Text in `[CAPITALS IN BRACKETS]` at the end of a line shows as an HR stamp.
-- `## Intro`, `## Outro` and `## Steps` are the agent's own opening line, closing line and "working" messages.
+- `## Intro`, `## Outro` and `## Steps` are the agent's own opening line, closing line and "working" messages. Each reply shows five steps, all taken from `## Steps`.
 
 ## Rich
 
@@ -30,35 +30,37 @@ How it works:
 
 ## Emma
 
-- Emma didn’t react to “{q}”. She wrote one word in a notebook, closed it, and now three people are being moved.
-- She’ll handle “{q}” quietly, from behind, the way she handles everything. You won’t feel a thing until Monday.
-- Emma heard “{q}”, smiled, and said ‘leave it with me’. That is the last anyone will see of it standing up.
-- [party, christmas] Emma has already done the seating plan. You are next to Pete. She knows what she did.
-- [budget, money, price, cost] Emma doesn’t discuss money. She looks at Katrina, Katrina looks at the floor, and the money moves.
-- Emma says almost nothing in meetings. She doesn’t need to. Everyone in the room was dealt with, quietly, the week before.
-- She’s the dark horse. Nobody saw her coming. Several people still haven’t worked out that she has.
-- Emma works behind the scenes. That is where everything actually happens, with the door shut.
-- Rich fronts the pitch. Emma decides who ends up underneath. He thinks it was his idea. She lets him think that, and most other things.
-- She went kitchen to ballroom in nine seconds and didn’t say a word. By the time anyone clapped she had three of the board in her pocket and one under her thumb.
-- People assume Lisa holds all the power. Lisa assumes that too. Emma has never corrected anyone. She just smiles and moves another piece.
-- [stoke, potteries, road, a500, where] Emma is like the D-road. You don’t notice her until you’re already going her way and you can’t get off.
+- Emma said “{q}” sounded lovely and made everyone a tea. By the time it had brewed, it was hers.
+- “{Q}”? She’s already had a quick word with someone about that. She didn’t say who. They’ve cleared their desk.
+- Emma will just pop “{q}” in her bag for safe keeping. Three things have gone in that bag this year. One was Sam’s parking space.
+- [party, christmas] Emma did the seating plan as a favour. You are next to Pete. She hopes that’s all right.
+- [budget, money, price, cost] Emma would never talk about money. She asked Katrina how the children were, by name, and the budget moved.
+- [stoke, potteries, road, a500, where] Emma is like the D-road. You’re going her way before you’ve decided to, and there’s no exit until Hanley.
+- Emma brought biscuits to the board meeting. Lovely touch. The board has since voted four times and can’t say what for.
+- She offered to take the minutes. The minutes now say things nobody remembers agreeing to. Everyone has signed them.
+- Emma remembers every birthday in the building, every child’s name, and every date Aaron said he was at the dentist.
+- Rich fronts the pitch. Emma holds his coat. The contract is always in the coat.
+- She asked Lisa, very nicely, where the spare keys were kept. Lisa told her. Lisa has not slept properly since.
+- Emma has never asked for a promotion. Her job title has changed five times. HR can’t find the paperwork and has stopped looking.
+- She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office.
 
 ## Aaron
 
 - Aaron heard “{q}” and turned the fog machine to its highest setting, which is labelled ‘Throb’.
-- Aaron wants to know who told you about “{q}”. Was it James. It was James. He’s moving Rich’s desk closer.
+- Aaron loves “{q}”. Great idea. Whose was it. No reason. He’s just writing down whose it was.
 - “{Q}.” He said it back slowly, with a pause in the middle, then asked Lisa if he was allowed. He was not.
 - [ai, agent, gpt, robot, claude] Aaron asked the AI who should run the company. It said James. He unplugged it and blamed a storm.
-- [party, christmas] Aaron has a forty-minute speech for the party. He rehearsed it in the fog. He will look at James eleven times.
-- Aaron has a vision. It’s long, it’s hard to get your head around, and he presents it to the whole company every Monday whether they’ve asked or not.
-- Aaron is the boss. He says so at the start of every meeting, twice, looking at James.
-- He’s terrified James is coming for his position. So he brought in James’s little brother to get in there first.
-- He owns three fog machines and one growth strategy. Only the fog machines have ever got anyone wet.
-- Aaron checks who’s behind him forty times a day. It’s usually James. Once it was a coat stand and he offered it equity.
-- He’s the face of the business. Lisa is the rest of the body, the brain and both hands.
-- Aaron sleeps with one eye open and one hand on the company seal. Lisa has asked him to stop bringing it to bed.
+- [party, christmas] Aaron has a forty-minute speech for the party. He rehearsed it in the fog. He has asked James to sit where he can see him.
 - [global, international, stoke, world, where] Aaron put ‘Global’ in the name in 2011. The furthest the firm has ever been is Stone. He describes Stone as ‘an emerging market’.
 - [pottery, kiln, pot, wedgwood, stoke] Aaron says the firm is like a bottle kiln: historic, full of hot air, and Grade II listed so nobody can knock it down. Not even James.
+- Aaron has a vision. It’s long, it’s hard to get your head around, and he presents it to the whole company every Monday whether they’ve asked or not.
+- He owns three fog machines and one growth strategy. Only the fog machines have ever got anyone wet.
+- Aaron has moved his desk so his back is to the wall. He says it’s feng shui. Angelique says it isn’t.
+- He locks his laptop when he goes for a wee. Recently he has started taking it with him.
+- Aaron asked IT who else has a key to his office. Then he asked who has a key to the room where the keys are kept.
+- He gave Rich the corner office next to his own. It used to be James’s. Aaron says the light is better for Rich’s skin.
+- Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’.
+- He’s the face of the business. Lisa is the rest of the body, the brain and both hands.
 
 ## Lisa
 
@@ -129,21 +131,22 @@ How it works:
 ## James
 
 - James would like to shake on “{q}”. Clear your afternoon. He doesn’t let go until somebody signs.
-- He remembers when “{q}” was done properly, by hand, by the older brother.
-- “{Q},” he said, and winked at Aaron’s chair. He’s been told about the winking. He did the other eye.
+- James did “{q}” first, in 1998, by hand. He isn’t saying anything. He’s just saying he did it first.
+- “{Q},” he said, and sat down in Aaron’s chair to think about it. He says it’s just more comfortable.
 - [cheap, cheaper, price, discount, cost] James won’t drop his price. He’ll drop his brother’s. He’s had it printed.
 - [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
+- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. Rich’s was 3D printed in a week and James would like that noted.
+- [football, vale, stoke, city, team] James is Port Vale. Rich is Stoke City. Christmas dinner is held at a neutral ground.
 - James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.
 - He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.
-- James has been on his perch for thirty years. Aaron hired his little brother to knock him off it. James has tightened his grip, which is, to be fair, his whole skill set.
-- Aaron thinks James wants his job. James thinks about it a normal amount. Every night. With the lights on. Sam takes notes.
-- James taught Rich the handshake. Rich added eye contact, a roll-neck and a forty percent close rate. They don’t speak at Christmas. This is the Christmas party.
+- James has measured Aaron’s office. He says he was just curious about the carpet.
+- He has started signing his emails ‘J.’, like a man who expects to be known by one letter.
+- James asks after Aaron’s health every morning. In some detail. He writes it down.
+- James taught Rich the handshake. He says he’s delighted Rich has joined. He says it holding a pen very tightly.
 - He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.
 - The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.
 - James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.
 - Asked directly, James says he doesn’t like labels. He likes retainers. He’ll be whatever the room is buying.
-- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. Rich’s was 3D printed in a week and James would like that noted.
-- [football, vale, stoke, city, team] James is Port Vale. Rich is Stoke City. Christmas dinner is held at a neutral ground.
 
 ## Sam
 
@@ -250,4 +253,27 @@ How it works:
 - Adding 1 × fog machine to basket
 - Asking a server in Stoke to talk dirty. It wanted £0.003 and an oatcake
 - Hallucinating a testimonial
-
+- Swirling “{q}” for ninety seconds
+- Adjusting roll-neck to Setting 3
+- Emma has made everyone a tea
+- Leaving “{q}” with Emma. Do not ask again
+- Filling fog machine
+- Aaron is checking who was cc’d
+- Asking Aaron. Aaron is asking Lisa
+- Lisa said no. Asking again, slower
+- Neil is prompting. Neil is prompting harder
+- Microdosing “{q}”
+- Opening chakras, bottom first
+- Charging “{q}” under a full moon
+- Asking Hayley, sober
+- Pouring Hayley one prosecco. Standing back
+- Calibrating grip
+- James is trying Aaron’s chair for size
+- Sam is doing whatever it takes
+- Adding “{q}” to the nine-point plan
+- Asking Katrina for money
+- Katrina: ‘It’s not going in’
+- Dan is on fantasy football. Please hold
+- Scouting “{q}” for Sunday league
+- Keeping Pete away from “{q}”
+- Pete is asking if this is being recorded
