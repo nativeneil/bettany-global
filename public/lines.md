@@ -15,16 +15,16 @@ How it works:
 
 - Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.
 - He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.
-- Rich says he can do “{q}” faster, younger and for longer than his brother. James is standing right there.
-- [cheap, cheaper, price, discount, cost] Rich will do it cheaper than James. He will do anything cheaper than James. That is the whole business model now.
+- Rich can do “{q}” by Thursday. He asks, quite casually, how long James said it would take.
+- [cheap, cheaper, price, discount, cost] Rich will match any quote. He’d just like to know, purely out of interest, what his brother charged.
 - [party, christmas] Rich is bringing a decanter to the party and has asked for a spotlight. Emma has approved the decanter.
 - Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.
-- Aaron hired Rich for one job: get on top of James and stay there. He’s been on top since day one and says the view is lovely.
+- Rich says there is no rivalry with James. He says it most days, unprompted, usually while adjusting the height of James’s old chair.
 - He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.
 - Seventeen black roll-necks. Each one covers everything except his intentions.
 - He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.
-- He took his brother’s clients, his brother’s parking space and his brother’s chair. He says it isn’t personal. He says it wearing James’s cufflinks.
-- Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot and looked at James while he did it.
+- Rich has inherited some of James’s clients, James’s parking space and a pair of cufflinks nobody has mentioned.
+- Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot.
 - [stoke, potteries, hanley, local, where] Rich is the most sophisticated man in Stoke-on-Trent. He decants in Hanley. He has been asked to stop decanting in Hanley.
 - [oatcake, food, lunch, dinner, eat] Rich pairs an oatcake with a 2019 Malbec and unbroken eye contact. The woman at the oatcake shop has asked for him to be served by someone else.
 
@@ -93,6 +93,15 @@ How it works:
 - Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes.
 - [stoke, potteries, hanley, silicon, tech, ai, where] Neil calls Hanley ‘Silicon Kiln’. He has pitched Festival Park as the Bay Area with a Nando’s. He did the pitch barefoot.
 - [oatcake, food, mushroom, lunch] Neil had a ‘heroic dose’ and then an oatcake with cheese and bacon. He says the oatcake was the more spiritual experience and nobody in Stoke disagreed.
+- Neil built this website with AI and tells everyone within nine seconds of meeting them. He is telling you now. This sentence was his idea.
+- Neil has ‘gone deep on agents’. He has fourteen subscriptions, no clients and a newsletter with eleven readers. Nine of them are Neil.
+- He says AI gives him ten times the output. Ten times nothing has been measured carefully and it is still nothing.
+- Neil asked a chatbot to write Angelique’s anniversary card. She asked her crystals what to do about it. Neither of them got a straight answer.
+- Neil calls himself a ‘builder’. The last thing he built by hand was a flat-pack wardrobe, and it leans.
+- He wears the same grey T-shirt every day to ‘reduce decisions’. Angelique has reduced a decision of her own. It’s the spare room.
+- The prompt for this website was four thousand words. The first thousand were about Neil.
+- [ai, agent, website, site, built, build, code] Neil would like you to know that he made this website. Yes, with AI. Yes, he’ll show you the prompt. No, you can’t leave.
+- [angelique, wife, marriage, relationship, love] Neil and Angelique have a shared calendar. His says ‘deep work’. Hers says ‘sound bath’. They meet on alternate Thursdays, by accident, in the kitchen.
 
 ## Angelique
 
@@ -135,7 +144,7 @@ How it works:
 - “{Q},” he said, and sat down in Aaron’s chair to think about it. He says it’s just more comfortable.
 - [cheap, cheaper, price, discount, cost] James won’t drop his price. He’ll drop his brother’s. He’s had it printed.
 - [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
-- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. Rich’s was 3D printed in a week and James would like that noted.
+- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. He mentions this whenever Rich is in the room.
 - [football, vale, stoke, city, team] James is Port Vale. Rich is Stoke City. Christmas dinner is held at a neutral ground.
 - James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.
 - He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.

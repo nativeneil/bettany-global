@@ -32,22 +32,22 @@ window.ABG = (function () {
   /* order matters: the two risers first, Pete last */
   var team = [
     {
-      id: "riccardo", partner: "emma", name: "Riccardo Leech", short: "Rich", img: "img/riccardo.jpg", alt: "img/riccardo-wine.jpg",
+      id: "riccardo", bloke: true, partner: "emma", name: "Riccardo Leech", short: "Rich", img: "img/riccardo.jpg", alt: "img/riccardo-wine.jpg",
       role: "Chief Disruption Officer", was: "James’s little brother. Liked wine.", arche: "The Disruptor", riser: true,
       tag: "Move fast and smoulder.",
       lines: [
         "Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.",
-        "Aaron hired Rich for one job: get on top of James and stay there. He’s been on top since day one and says the view is lovely.",
+        "Rich says there is no rivalry with James. He says it most days, unprompted, usually while adjusting the height of James’s old chair.",
         "He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.",
         "Seventeen black roll-necks. Each one covers everything except his intentions.",
         "He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.",
-        "He took his brother’s clients, his brother’s parking space and his brother’s chair. He says it isn’t personal. He says it wearing James’s cufflinks.",
-        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot and looked at James while he did it."
+        "Rich has inherited some of James’s clients, James’s parking space and a pair of cufflinks nobody has mentioned.",
+        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot."
       ],
       tpl: [
         "Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.",
         "He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.",
-        "Rich says he can do “{q}” faster, younger and for longer than his brother. James is standing right there."
+        "Rich can do “{q}” by Thursday. He asks, quite casually, how long James said it would take."
       ],
       steps: ["Swirling “{q}” for ninety seconds", "Adjusting roll-neck to Setting 3"],
       frag: { name: "DISRUPT", kind: "pour Homme", notes: ["Malbec, uncorked in a meeting", "Black merino", "His brother’s dignity"] },
@@ -84,7 +84,7 @@ window.ABG = (function () {
       replacedBy: "Cannot be automated. The model tried. It now reports to her."
     },
     {
-      id: "aaron", partner: "lisa", name: "Aaron Bettany", short: "Aaron", img: "img/aaron.jpg",
+      id: "aaron", bloke: true, partner: "lisa", name: "Aaron Bettany", short: "Aaron", img: "img/aaron.jpg",
       role: "Founder, CEO & The Boss (ask Lisa)", was: "Founder & CEO", arche: "The Boss",
       tag: "Who else has seen this?",
       lines: [
@@ -136,10 +136,17 @@ window.ABG = (function () {
       replacedBy: "Nothing. We tried. The agent said yes to everything and we lost £90k by lunch."
     },
     {
-      id: "neil", partner: "angelique", name: "Neil Taylor", short: "Neil", img: "img/neil.jpg",
+      id: "neil", bloke: true, partner: "angelique", name: "Neil Taylor", short: "Neil", img: "img/neil.jpg",
       role: "Head of Strategy & Chief AI Evangelist", was: "Head of Strategy. Used to read books.", arche: "The Believer",
       tag: "We are so early.",
       lines: [
+        "Neil built this website with AI and tells everyone within nine seconds of meeting them. He is telling you now. This sentence was his idea.",
+        "Neil has ‘gone deep on agents’. He has fourteen subscriptions, no clients and a newsletter with eleven readers. Nine of them are Neil.",
+        "He says AI gives him ten times the output. Ten times nothing has been measured carefully and it is still nothing.",
+        "Neil asked a chatbot to write Angelique’s anniversary card. She asked her crystals what to do about it. Neither of them got a straight answer.",
+        "Neil calls himself a ‘builder’. The last thing he built by hand was a flat-pack wardrobe, and it leans.",
+        "He wears the same grey T-shirt every day to ‘reduce decisions’. Angelique has reduced a decision of her own. It’s the spare room.",
+        "The prompt for this website was four thousand words. The first thousand were about Neil.",
         "Neil is fully AI-pilled. He swallowed it in San Francisco, with something else, and came back saying he’d seen the future and it was vibrating.",
         "He microdoses before every client meeting. It’s the only thing at this firm that gets smaller when it’s supposed to.",
         "Neil says the agents can go all night. He has twelve running under his desk. Angelique says that’s eleven more than she’s ever seen him manage.",
@@ -213,7 +220,7 @@ window.ABG = (function () {
       replacedBy: "A chatbot that is sensible at all hours. Clients say it’s not the same."
     },
     {
-      id: "james", partner: "sam", name: "James Leech", short: "James", img: "img/james.jpg",
+      id: "james", bloke: true, partner: "sam", name: "James Leech", short: "James", img: "img/james.jpg",
       role: "Senior Partnerships & Artisanal Handshakes", was: "Next in line, he assumed", arche: "The Classic",
       tag: "Delighted for Rich. Honestly.",
       lines: [
@@ -294,7 +301,7 @@ window.ABG = (function () {
       replacedBy: "Nothing. The agent asked her for the budget to replace her. It’s not going in."
     },
     {
-      id: "dan", partner: "katrina", name: "Dan Dawson", short: "Dan", img: "img/dan.jpg",
+      id: "dan", bloke: true, partner: "katrina", name: "Dan Dawson", short: "Dan", img: "img/dan.jpg",
       role: "Head of Compliance (weekdays, barely). Gaffer (Sundays).", was: "Head of Compliance", arche: "The Gaffer",
       tag: "Could have made it.",
       lines: [
@@ -320,7 +327,7 @@ window.ABG = (function () {
       replacedBy: "A checkbox that says ‘I have read the terms’. It does more hours."
     },
     {
-      id: "pete", partner: "hayley", name: "Pete Nicholls", short: "Pete", img: "img/pete.jpg",
+      id: "pete", bloke: true, partner: "hayley", name: "Pete Nicholls", short: "Pete", img: "img/pete.jpg",
       role: "Non-Executive Ambassador", was: "An executive. Those were the days.", arche: "The Dinosaur", pete: true,
       tag: "Is this being recorded?",
       lines: [
@@ -355,7 +362,7 @@ window.ABG = (function () {
   var org = {
     title: "Who’s on top",
     tiers: [
-      { label: "On top", note: "Hired to knock his brother off the perch. Enjoying it.", ids: ["riccardo"] },
+      { label: "On top", note: "New in. Has his brother’s old parking space. Hasn’t mentioned it.", ids: ["riccardo"] },
       { label: "Actually on top", note: "The real power. Lets Aaron keep the title.", ids: ["lisa"] },
       { label: "Just helping out", note: "Has the spare keys, the minutes and three of the board.", ids: ["emma"] },
       { label: "Thinks he’s on top", note: "The boss. Sits with his back to the wall.", ids: ["aaron"] },
@@ -371,12 +378,12 @@ window.ABG = (function () {
     couples: [
       { ids: ["riccardo", "emma"], name: "The Risers", note: "He’s the front. She holds his coat. Aaron thinks he hired one disruptor. He hired two, and the contract is in the coat." },
       { ids: ["aaron", "lisa"], name: "The Founders", note: "He has the title. She has the power. He has been told he can keep the title." },
-      { ids: ["neil", "angelique"], name: "The Aligned", note: "He’s on mushrooms for the future of AI. She’s on mushrooms for the moon. Technically the only couple here on the same page." },
+      { ids: ["neil", "angelique"], name: "The Believers", note: "He thinks AI will save him. She thinks the moon will. They have agreed not to ask each other any follow-up questions." },
       { ids: ["james", "sam"], name: "The Succession", note: "He’s on the perch. She’s holding the perch, the ladder and a nine-point plan. Sunday lunch with the other Leeches is tense." },
       { ids: ["pete", "hayley"], name: "No Record", note: "He lives in fear that somebody wrote it down. She can’t remember last night at all. Between them, one clean record." },
       { ids: ["dan", "katrina"], name: "The Transfer Budget", note: "She controls the money. He wants a new striker. It’s not going in." }
     ],
-    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. James sat on his perch for thirty years. Aaron hired Rich to knock him off it. One has the grip, one has the roll-neck. HR has removed the letter openers." },
+    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. They say there is no rivalry. They say it at the same time, slightly too loudly. HR has removed the letter openers." },
     extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)", "One oatcake (shared)"],
     restructure: "Press to restructure. Each press replaces one more human with whatever AI can do the job. Stop when you feel something."
   };
@@ -412,7 +419,7 @@ window.ABG = (function () {
     "PETE ASKS IF THIS TICKER IS BEING RECORDED",
     "PETE’S LEGAL FEES OVERTAKE REVENUE. BARRISTER NAMED EMPLOYEE OF THE MONTH",
     "EMMA BRINGS IN BISCUITS. BOARD VOTES UNANIMOUSLY. NOBODY KNOWS WHAT FOR",
-    "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES SAW",
+    "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES ‘DELIGHTED’",
     "COME… TO STOKE"
   ];
 
@@ -575,8 +582,10 @@ window.ABG = (function () {
     var solo = who ? member(who) : null;
     var cast = solo ? [solo] : named(raw);
     if (!cast.length) cast = team;
-    var per = cast.length === 1 ? 5 : 3;
+    /* In a group reply the men get three lines and the women two: the owner asked for more jokes at the men's expense. */
+    var solo1 = cast.length === 1;
     var members = cast.map(function (m) {
+      var per = solo1 ? 5 : (m.bloke ? 3 : 2);
       var list = (B.people[m.id] && B.people[m.id].length) ? B.people[m.id] : builtIn().people[m.id];
       var picked = choose(list, raw, per, m.id);
       var hasQ = function (x) { return x.l.t.indexOf("{q}") >= 0 || x.l.t.indexOf("{Q}") >= 0; };
@@ -609,16 +618,42 @@ window.ABG = (function () {
     };
   }
 
-  /* Resolves when lines.md has loaded, or after 1.5 seconds, or at once if it cannot be fetched. */
+  /* ---- Last year's party lives in /party.md: photos, captions and stories, editable without code. ----
+     It stays empty (and every world hides the section) until the file lists at least one photo. */
+  var lastYear = { title: "Last year", heading: "The 2025 Christmas party", intro: "", photos: [], stories: [] };
+
+  function parseParty(md) {
+    var out = { title: "", heading: "", intro: [], photos: [], stories: [] }, sec = "";
+    String(md).split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim(), h = line.match(/^##\s+(.+)$/), it = line.match(/^[-*]\s+(.+)$/);
+      if (h) { sec = h[1].trim().toLowerCase(); return; }
+      if (/^photos?/.test(sec) && it) {
+        var parts = it[1].split("|").map(function (x) { return x.trim(); });
+        if (/\.(jpe?g|png|webp|gif|avif)$/i.test(parts[0])) out.photos.push({ src: parts[0].replace(/^\/+/, ""), caption: parts[1] || "", who: parts[2] || "" });
+      } else if (/^stor/.test(sec) && it) out.stories.push(it[1]);
+      else if (/^heading/.test(sec) && line) out.heading = line;
+      else if (/^intro/.test(sec) && line && !it) out.intro.push(line);
+    });
+    return out;
+  }
+
+  function loadText(url) {
+    try { return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }); }
+    catch (e) { return Promise.resolve(""); }
+  }
+
+  /* Resolves when lines.md and party.md have loaded, or after 1.5 seconds, or at once if they cannot be fetched. */
   var ready = new Promise(function (done) {
     var t = setTimeout(done, 1500);
-    try {
-      fetch("lines.md", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (md) {
-        var b = parseLines(md);
-        if (Object.keys(b.people).length) bank = b;
-        clearTimeout(t); done();
-      }).catch(function () { clearTimeout(t); done(); });
-    } catch (e) { clearTimeout(t); done(); }
+    Promise.all([loadText("lines.md"), loadText("party.md")]).then(function (r) {
+      var b = parseLines(r[0]);
+      if (Object.keys(b.people).length) bank = b;
+      var p = parseParty(r[1]);
+      if (p.heading) lastYear.heading = p.heading;
+      lastYear.intro = p.intro.join(" ");
+      lastYear.photos = p.photos; lastYear.stories = p.stories;
+      clearTimeout(t); done();
+    });
   });
 
   /* Safe HTML for any line: escapes, then marks redactions and HR interjections for styling. */
@@ -634,6 +669,6 @@ window.ABG = (function () {
     brand: brand, team: team, org: org, prices: prices, ticker: ticker, stats: stats,
     testimonials: testimonials, party: party, agentSteps: agentSteps,
     media: { leeches: "img/leeches.jpg", glowUp: "vid/glow-up.mp4", glowUpPoster: "img/glow-up-poster.jpg", wine: "vid/wine.mp4", winePoster: "img/riccardo.jpg" },
-    respond: respond, keyword: keyword, html: html, member: member, ready: ready, parseLines: parseLines
+    respond: respond, keyword: keyword, html: html, member: member, ready: ready, parseLines: parseLines, lastYear: lastYear, parseParty: parseParty
   };
 })();
