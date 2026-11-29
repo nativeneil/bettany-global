@@ -305,27 +305,32 @@ window.ABG = (function () {
     {
       id: "dan", bloke: true, partner: "katrina", name: "Dan Dawson", short: "Dan", img: "img/dan.jpg",
       role: "Head of Compliance (weekdays, barely). Gaffer (Sundays).", was: "Head of Compliance", arche: "The Gaffer",
-      tag: "Could have made it.",
+      tag: "We go again.",
       lines: [
-        "Dan had trials. He’ll talk you through his best tackle, at length, whether or not you asked to see it.",
+        "Dan is a football manager. He manages a Sunday league side, a fantasy team and, on paper, Compliance. Only two of those get a team talk.",
+        "He has four thousand hours on Football Manager and a Level 1 coaching badge that lapsed in 2016. He calls this ‘a body of work’.",
+        "Every time Port Vale or Stoke sack a manager, Dan applies. He has nineteen rejection letters. He has framed the one that used his first name.",
+        "Dan’s whole philosophy is to keep it tight at the back and get bodies in the box. He has said this at two funerals and a christening.",
         "He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.",
-        "Dan wants to be a manager. Not here. A proper one, on a touchline, in a long coat, shouting at men in shorts.",
-        "He has tried to sign half the client list for his Sunday league side. He told a CMO he’d like to see him up front, then deep in the second half.",
-        "Dan plays a high line and gets caught out at the back. That is also his appraisal.",
+        "Dan runs appraisals as post-match press conferences. He takes three questions, blames the referee and says the lads gave him everything.",
+        "He stands on a touchline every Sunday in a long coat telling grown men to get tighter. Katrina won’t fund the coat. He bought it anyway and it’s the best he’s ever felt.",
+        "Dan has asked for the office to play a 4-4-2. Lisa has explained that it is an office. He has moved Pete out wide where he can’t hurt anyone.",
+        "He tried to sign half the client list for his Sunday side. He told a CMO he’d like to see him up front, then deep in the second half.",
+        "Dan presses high and gets caught out at the back. That is also his appraisal.",
         "He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.",
-        "Every Sunday he stands on a touchline telling grown men to get tighter. Katrina won’t fund the long coat."
+        "Dan gave the half-time team talk at his own wedding. Katrina made two substitutions and they went on to win."
       ],
       tpl: [
-        "Dan thinks “{q}” has a good engine and could do a job for him out wide on Sunday. Bring shin pads.",
-        "He’d have signed “{q}” in the January window, but Katrina wouldn’t release the funds. She never releases the funds.",
-        "“{Q}”? Dan hasn’t read it. He has fantasy football open and a hamstring he wants you to feel."
+        "Dan has looked at “{q}” and wants to play it in a back three. He’s drawn it on the whiteboard. The whiteboard was for the audit.",
+        "Dan would have signed “{q}” in January, but Katrina wouldn’t release the funds. He has told the press he’s working with the squad he’s got.",
+        "“{Q}”? Dan hasn’t read it. He’s got fantasy football open and a tactics board he wants you to look at. Just look at it. Tell him it’s a back three."
       ],
-      steps: ["Dan is on fantasy football. Please hold", "Scouting “{q}” for Sunday league"],
-      frag: { name: "GAFFER", kind: "Eau de Touchline", notes: ["Deep Heat", "A half-time orange", "What could have been"] },
-      bio: { prompt: "Before we meet, you should know", answer: "I had trials. Can you play left back?" },
-      phone: { number: "0898 TOUCHLINE", pitch: "“I could have made it, you know. Stay on the line. I’ll talk you through the trial. All ninety minutes.”" },
+      steps: ["Dan is on fantasy football. Please hold", "Dan is drawing “{q}” on the tactics board"],
+      frag: { name: "GAFFER", kind: "Eau de Touchline", notes: ["Deep Heat", "A half-time orange", "Nineteen rejection letters"] },
+      bio: { prompt: "Before we meet, you should know", answer: "I’m a manager. Not here. Can you play left back?" },
+      phone: { number: "0898 TOUCHLINE", pitch: "“Stay on the line. I’ll talk you through the formation. All ninety minutes. Then we’ll take questions.”" },
       sticker: { was: "£1,100 a day", now: "£4.47", note: "Barely used. Still in original packaging." },
-      sign: "TRIALS TONIGHT · BRING BOOTS",
+      sign: "TEAM TALK TONIGHT · BRING BOOTS",
       replacedBy: "A checkbox that says ‘I have read the terms’. It does more hours."
     },
     {
@@ -371,7 +376,7 @@ window.ABG = (function () {
       { label: "On the way up, they’ll tell you", note: "James has a plan to be CEO. It’s confidential. Sam has ordered the nameplate.", ids: ["james", "sam"] },
       { label: "On top of the money", note: "It’s not going in.", ids: ["katrina"] },
       { label: "On something", note: "One for the singularity. One for the moon.", ids: ["neil", "angelique"] },
-      { label: "On the touchline", note: "Four hours a week. Could have made it.", ids: ["dan"] },
+      { label: "On the touchline", note: "Four hours a week. Manages three teams. One of them is work.", ids: ["dan"] },
       { label: "On the table", note: "After 9pm only. No memory of the climb.", ids: ["hayley"] },
       { label: "On thin ice since 2017", note: "Non-executive. Look, don’t touch.", ids: ["pete"] }
     ],
@@ -453,7 +458,7 @@ window.ABG = (function () {
       { t: "19:00", e: "Aaron’s Vision 2027", n: "Forty minutes. Fog. He has asked for the seat facing the door." },
       { t: "20:00", e: "Dinner", n: "Rich pairs each course with eye contact. James, between you and me, reads out the bonus pool." },
       { t: "21:00", e: "Hayley’s first drink", n: "Stand back. This is the last thing she will remember." },
-      { t: "21:30", e: "Awards", n: "Dan gives a half-time team talk. Nobody asked." },
+      { t: "21:30", e: "Awards", n: "Dan gives a half-time team talk and names an unchanged side. Nobody asked." },
       { t: "22:00", e: "Neil explains AGI", n: "Ninety minutes. He isn’t drunk. That’s the worrying part." },
       { t: "23:00", e: "Slow dancing", n: "Pete on the decks, in a cordoned area. 1987 only. No phones." },
       { t: "23:30", e: "The bar tab arrives", n: "Katrina: it’s not going in." },

@@ -199,22 +199,29 @@ How it works:
 
 ## Dan
 
-- Dan thinks “{q}” has a good engine and could do a job for him out wide on Sunday. Bring shin pads.
-- He’d have signed “{q}” in the January window, but Katrina wouldn’t release the funds. She never releases the funds.
-- “{Q}”? Dan hasn’t read it. He has fantasy football open and a hamstring he wants you to feel.
+- Dan has looked at “{q}” and wants to play it in a back three. He’s drawn it on the whiteboard. The whiteboard was for the audit.
+- Dan would have signed “{q}” in January, but Katrina wouldn’t release the funds. He has told the press he’s working with the squad he’s got.
+- “{Q}”? Dan hasn’t read it. He’s got fantasy football open and a tactics board he wants you to look at. Just look at it. Tell him it’s a back three.
 - [budget, money, cost] Dan has a budget. It’s £104 million and it’s for a fantasy midfield. He’s over it.
 - [party, christmas] Dan is treating the party as pre-season. Light jog at six, team talk at nine, and he wants to see who’s hungry.
-- Dan had trials. He’ll talk you through his best tackle, at length, whether or not you asked to see it.
-- He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.
-- Dan wants to be a manager. Not here. A proper one, on a touchline, in a long coat, shouting at men in shorts.
-- He has tried to sign half the client list for his Sunday league side. He told a CMO he’d like to see him up front, then deep in the second half.
-- Dan plays a high line and gets caught out at the back. That is also his appraisal.
-- He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.
-- Every Sunday he stands on a touchline telling grown men to get tighter. Katrina won’t fund the long coat.
 - [legal, lawyer, pete, compliance] Dan is Head of Compliance. Pete’s file is the only one he has ever opened. He closed it again and went back to fantasy football.
-- [football, stoke, city, vale, trial, team, match] Dan had a trial at Port Vale. Port Vale have no record of it. Stoke City have a record of it and would rather not discuss it.
 - [bet, bet365, gamble, odds, fantasy, football, stoke] Dan lives a mile from bet365 and has made them a great deal of money. He calls this ‘supporting local business’. Katrina calls it clause one of the prenup.
 - [wet, cold, rain, tuesday, night, stoke] Dan asks every new starter the same thing: can they do it on a wet Tuesday night in Stoke. Most of them just wanted to know where the kitchen is.
+- [football, stoke, city, vale, manager, job, sack, team, match] Stoke sacked a manager on a Tuesday. By Wednesday Dan had sent a forty-page dossier, a headshot and a line-up. They’ve asked him to stop coming to the ground in the coat.
+- [tactics, formation, strategy, plan, position] Dan’s answer to any strategy question is ‘get it wide, get it in the box’. To be fair it’s a clearer plan than Neil’s.
+- [team, staff, people, hire, recruit, sign] Dan scouts every new starter. He doesn’t ask about experience. He asks if they’ve got a left foot and whether they mind the cold.
+- Dan is a football manager. He manages a Sunday league side, a fantasy team and, on paper, Compliance. Only two of those get a team talk.
+- He has four thousand hours on Football Manager and a Level 1 coaching badge that lapsed in 2016. He calls this ‘a body of work’.
+- Every time Port Vale or Stoke sack a manager, Dan applies. He has nineteen rejection letters. He has framed the one that used his first name.
+- Dan’s whole philosophy is to keep it tight at the back and get bodies in the box. He has said this at two funerals and a christening.
+- He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.
+- Dan runs appraisals as post-match press conferences. He takes three questions, blames the referee and says the lads gave him everything.
+- He stands on a touchline every Sunday in a long coat telling grown men to get tighter. Katrina won’t fund the coat. He bought it anyway and it’s the best he’s ever felt.
+- Dan has asked for the office to play a 4-4-2. Lisa has explained that it is an office. He has moved Pete out wide where he can’t hurt anyone.
+- He tried to sign half the client list for his Sunday side. He told a CMO he’d like to see him up front, then deep in the second half.
+- Dan presses high and gets caught out at the back. That is also his appraisal.
+- He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.
+- Dan gave the half-time team talk at his own wedding. Katrina made two substitutions and they went on to win.
 
 ## Pete
 
@@ -288,6 +295,6 @@ How it works:
 - Asking Katrina for money
 - Katrina: ‘It’s not going in’
 - Dan is on fantasy football. Please hold
-- Scouting “{q}” for Sunday league
+- Dan is drawing “{q}” on the tactics board
 - Keeping Pete away from “{q}”
 - Pete is asking if this is being recorded
