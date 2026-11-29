@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   ShieldCheck,
   Zap,
@@ -416,7 +416,21 @@ const STRATEGY_CONTENT = {
 };
 
 function App() {
+  return <MotionConfig reducedMotion="user"><BettanySite /></MotionConfig>;
+}
+
+function BettanySite() {
   const [currentView, setCurrentView] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLButtonElement>(null);
+  const navigate = (view: string) => {
+    if (mobileMenuOpen && mobileMenuRef.current?.getClientRects().length) {
+      mobileMenuRef.current.focus({ preventScroll: true });
+    }
+    setCurrentView(view);
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
   const [pivoted, setPivoted] = useState(false);
   const [synergy, setSynergy] = useState(85);
   const retrograde = true; // Always in retrograde for maximum drama
@@ -465,7 +479,7 @@ function App() {
   }, [sharePrice]);
 
   useEffect(() => {
-    copilotEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    copilotEndRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [copilotMessages]);
 
   const handleCopilotSubmit = () => {
@@ -492,21 +506,27 @@ function App() {
       </div>
 
       {/* Navigation */}
-      <nav style={{ padding: '0.8rem 2rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, background: chaosMode ? 'rgba(197, 160, 89, 0.2)' : 'rgba(10, 25, 47, 0.95)', backdropFilter: 'blur(10px)', zIndex: 100 }}>
-        <div
-          onClick={() => setCurrentView('home')}
-          style={{ display: 'flex', alignItems: 'center', gap: '15px', cursor: 'pointer' }}
-        >
-          <img src="/logo.jpg" alt="A. Bettany Global" className={`company-logo ${chaosMode ? 'flicker' : ''}`} />
+      <nav className="site-nav" aria-label="Main navigation" onKeyDown={event => {
+        if (event.key === 'Escape' && mobileMenuOpen) {
+          setMobileMenuOpen(false);
+          mobileMenuRef.current?.focus();
+        }
+      }} style={{ padding: '0.8rem 2rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, background: chaosMode ? 'rgba(197, 160, 89, 0.2)' : 'rgba(10, 25, 47, 0.95)', backdropFilter: 'blur(10px)', zIndex: 100 }}>
+        <button type="button" className="site-brand" aria-label="A. Bettany Global home" onClick={() => navigate('home')}>
+          <img src="/logo.jpg" alt="" className={`company-logo ${chaosMode ? 'flicker' : ''}`} />
           <div>
             <span className="synergy-text" style={{ fontSize: '1.1rem', display: 'block' }}>A. Bettany Global</span>
             <span style={{ fontSize: '0.65rem', color: 'var(--corporate-gold)', letterSpacing: '2px' }}>SULTRY SYNERGY EDITION</span>
           </div>
-        </div>
-        <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.85rem', fontWeight: 600, alignItems: 'center', flexWrap: 'wrap' }}>
+        </button>
+        <button type="button" className="menu-toggle" ref={mobileMenuRef} aria-expanded={mobileMenuOpen}
+          aria-controls="site-navigation-links" onClick={() => setMobileMenuOpen(open => !open)}>
+          {mobileMenuOpen ? 'Close menu' : 'Menu'}
+        </button>
+        <div id="site-navigation-links" className="site-nav-links" data-open={mobileMenuOpen}>
           <button
             type="button"
-            onClick={() => setCurrentView('disruptors')}
+            onClick={() => navigate('disruptors')}
             aria-current={currentView === 'disruptors' ? 'page' : undefined}
             style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'disruptors' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
@@ -515,7 +535,7 @@ function App() {
           </button>
           <button
             type="button"
-            onClick={() => setCurrentView('strategy')}
+            onClick={() => navigate('strategy')}
             aria-current={currentView === 'strategy' ? 'page' : undefined}
             style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'strategy' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
@@ -524,7 +544,7 @@ function App() {
           </button>
           <button
             type="button"
-            onClick={() => setCurrentView('vibes')}
+            onClick={() => navigate('vibes')}
             aria-current={currentView === 'vibes' ? 'page' : undefined}
             style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'vibes' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
@@ -533,7 +553,7 @@ function App() {
           </button>
           <button
             type="button"
-            onClick={() => setCurrentView('party')}
+            onClick={() => navigate('party')}
             aria-current={currentView === 'party' ? 'page' : undefined}
             style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'party' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
@@ -551,7 +571,7 @@ function App() {
       </nav>
 
       {/* Share Price Ticker */}
-      <div style={{ background: 'var(--corporate-blue)', padding: '0.5rem 2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '2rem', fontSize: '0.8rem', borderBottom: '1px solid var(--glass-border)', flexWrap: 'wrap' }}>
+      <div className="site-ticker" style={{ background: 'var(--corporate-blue)', padding: '0.5rem 2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '2rem', fontSize: '0.8rem', borderBottom: '1px solid var(--glass-border)', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ color: 'var(--corporate-gray)' }}>ABG:</span>
           <span style={{ fontWeight: 700, color: shareTrend === 'up' ? '#4ade80' : '#f87171' }}>
@@ -615,7 +635,7 @@ function App() {
                 </p>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2.5rem', flexWrap: 'wrap' }}>
                   <button
-                    onClick={() => setCurrentView('disruptors')}
+                    onClick={() => navigate('disruptors')}
                     style={{ background: 'white', color: 'var(--corporate-navy)', border: 'none', padding: '1rem 2rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
                     <Flame size={18} /> Meet the New Arrivals
@@ -708,7 +728,7 @@ function App() {
 
             {/* Dashboard Section */}
             <section>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '2rem' }}>
                 <div className={`glass-card ${synergy > 100 ? 'shake' : ''}`} style={{ borderColor: synergy > 100 ? '#ff4d4d' : 'var(--glass-border)' }}>
                   <Zap className={synergy > 100 ? 'flicker' : ''} color={synergy > 100 ? '#ff4d4d' : "var(--corporate-gold)"} style={{ marginBottom: '1rem' }} />
                   <h3>{synergy > 100 ? 'SYSTEM OVERHEAT' : 'Real-time Synergy'}</h3>
@@ -787,7 +807,7 @@ function App() {
                 <h2 className="synergy-text" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Our Intimate Service Ecosystem</h2>
                 <p style={{ marginBottom: '0.5rem', fontSize: '1.1rem', fontStyle: 'italic' }}>Whispered strategies. Atmospheric deliverables. Meaningful glances.</p>
                 <p style={{ marginBottom: '3rem', fontSize: '0.75rem', color: 'var(--corporate-gray)' }}>*Allure levels estimated. Dan has not verified these claims.</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '2rem' }}>
                   {SERVICES.map((service, i) => (
                     <motion.div
                       key={i}
@@ -825,6 +845,8 @@ function App() {
                     <div style={{ height: '280px', background: '#1c2e4a', position: 'relative' }}>
                       <img
                         src={member.image}
+                        loading="lazy"
+                        decoding="async"
                         alt={member.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: chaosMode ? 0.4 : 0.8, filter: chaosMode ? 'grayscale(1) contrast(2)' : 'none' }}
                       />
@@ -877,7 +899,7 @@ function App() {
                 <Trophy size={48} color="var(--corporate-gold)" style={{ marginBottom: '1rem' }} />
                 <h2 className="synergy-text" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>2026 Annual Awards</h2>
                 <p style={{ marginBottom: '3rem', color: 'var(--corporate-gray)' }}>Celebrating excellence in persistence, smouldering, and strategic discomfort.</p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '1.5rem' }}>
                   {AWARDS.map((award, i) => (
                     <motion.div
                       key={i}
@@ -906,7 +928,7 @@ function App() {
                   Traditional AI promises transformation. Aaron Intelligence delivers it—slowly, dramatically, and usually over a candlelit dinner.
                 </p>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem', marginBottom: '3rem' }}>
                   <div className="glass-card" style={{ padding: '2rem', background: 'rgba(255,255,255,0.02)', borderColor: 'rgba(255,77,77,0.3)' }}>
                     <h4 style={{ color: '#ff4d4d', marginBottom: '1.5rem', fontSize: '1.2rem' }}>Silicon Valley AI (GPT-5, etc.)</h4>
                     <ul style={{ fontSize: '0.9rem', color: 'var(--corporate-gray)', lineHeight: '2', listStyle: 'none', padding: 0 }}>
@@ -1011,7 +1033,7 @@ function App() {
             </header>
 
             {/* Power Couple Hero - Perfume Ad Style */}
-            <section style={{ padding: '0' }}>
+            <section className="full-bleed-section" style={{ padding: '0' }}>
               <div style={{ position: 'relative', maxWidth: '1400px', margin: '0 auto' }}>
                 <img
                   src="/team/leech/couple_ballroom.jpg"
@@ -1049,9 +1071,11 @@ function App() {
                     transition={{ delay: 0.2 * i }}
                     style={{ padding: 0, overflow: 'hidden', border: '2px solid var(--corporate-gold)' }}
                   >
-                    <div style={{ position: 'relative', height: '350px' }}>
+                    <div className="arrival-photo">
                       <img
                         src={person.image}
+                        loading="lazy"
+                        decoding="async"
                         alt={person.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
                       />
@@ -1152,10 +1176,10 @@ function App() {
             </section>
 
             <div style={{ padding: '2rem', textAlign: 'center' }}>
-              <button onClick={() => setCurrentView('home')} style={{ marginRight: '1rem' }}>
+              <button onClick={() => navigate('home')} style={{ marginRight: '1rem' }}>
                 Return to Base Operations
               </button>
-              <button onClick={() => setCurrentView('party')} style={{ background: 'transparent', border: '2px solid var(--corporate-gold)', color: 'var(--corporate-gold)' }}>
+              <button onClick={() => navigate('party')} style={{ background: 'transparent', border: '2px solid var(--corporate-gold)', color: 'var(--corporate-gold)' }}>
                 View Party Agenda
               </button>
             </div>
@@ -1201,11 +1225,10 @@ function App() {
                   {PARTY_AGENDA.map((item, i) => (
                     <motion.div
                       key={i}
-                      className="glass-card"
+                      className="glass-card agenda-entry"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05 }}
-                      style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '1.5rem', alignItems: 'center', padding: '1.25rem' }}
                     >
                       <div style={{ color: 'var(--corporate-gold)', fontWeight: 800, fontSize: '1.1rem', minWidth: '60px' }}>
                         {item.time}
@@ -1232,7 +1255,7 @@ function App() {
             </section>
 
             <div style={{ padding: '2rem', textAlign: 'center' }}>
-              <button onClick={() => setCurrentView('home')}>
+              <button onClick={() => navigate('home')}>
                 Return to Base Operations
               </button>
             </div>
@@ -1281,7 +1304,7 @@ function App() {
             </div>
 
             <button
-              onClick={() => setCurrentView('home')}
+              onClick={() => navigate('home')}
               style={{ marginTop: '4rem' }}
             >
               Return to Base Operations
@@ -1311,7 +1334,7 @@ function App() {
               <p style={{ fontSize: '0.9rem', color: '#ff4d4d', marginTop: '1rem' }}>"Please stop." — Lisa Bettany, in response</p>
             </div>
             <button
-              onClick={() => setCurrentView('home')}
+              onClick={() => navigate('home')}
               style={{ marginTop: '3rem' }}
             >
               Back to Reality
@@ -1321,7 +1344,7 @@ function App() {
       </AnimatePresence>
 
       {/* AI Copilot Widget */}
-      <div style={{ position: 'fixed', bottom: 'clamp(0.5rem, 4vh, 2rem)', right: 'clamp(0.5rem, 4vw, 2rem)', zIndex: 1000 }}>
+      <div className="chat-anchor">
         {!showCopilot ? (
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -1350,8 +1373,8 @@ function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             className="glass-card"
             style={{
-              width: 'min(350px, calc(100vw - 2 * clamp(0.5rem, 4vw, 2rem)))',
-              maxHeight: 'min(500px, calc(100dvh - 2 * clamp(0.5rem, 4vh, 2rem)))',
+              width: 'min(350px, calc(100vw - var(--edge-inline) - max(var(--edge-inline), env(safe-area-inset-left))))',
+              maxHeight: 'min(500px, calc(100dvh - var(--edge-bottom) - max(0.5rem, env(safe-area-inset-top))))',
               display: 'flex',
               flexDirection: 'column',
               padding: 0,
@@ -1419,7 +1442,7 @@ function App() {
                   borderRadius: '8px',
                   padding: '0.75rem',
                   color: 'var(--corporate-light)',
-                  fontSize: '0.85rem'
+                  fontSize: '1rem'
                 }}
               />
               <button
@@ -1439,6 +1462,7 @@ function App() {
       <AnimatePresence>
         {(synergy < 20 || chaosMode) && (
           <motion.div
+            className="wine-alert"
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 100 }}

@@ -445,35 +445,6 @@ button:hover {
 }
 
 /* Mobile Optimizations */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  section {
-    padding: 4rem 1.5rem;
-  }
-
-  .glass-card {
-    padding: 1.5rem;
-  }
-
-  nav {
-    padding: 0.5rem 1rem !important;
-  }
-
-  .synergy-text {
-    font-size: 1rem !important;
-  }
-
-  .hero-gradient {
-    padding: 6rem 1.5rem !important;
-  }
-
-  nav div[style*="gap: 2rem"] {
-    gap: 1rem !important;
-  }
-}
 .press-release-dialog {
   width: min(800px, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -486,4 +457,198 @@ button:hover {
 
 .press-release-dialog::backdrop {
   background: rgba(0, 0, 0, 0.8);
+}
+
+.site-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.site-brand:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.agenda-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+  padding: 1.25rem;
+}
+
+.arrival-photo {
+  position: relative;
+  height: 350px;
+}
+
+.chat-anchor {
+  --edge-inline: max(clamp(0.5rem, 4vw, 2rem), env(safe-area-inset-right));
+  --edge-bottom: max(clamp(0.5rem, 4vh, 2rem), env(safe-area-inset-bottom));
+  position: fixed;
+  bottom: var(--edge-bottom);
+  right: var(--edge-inline);
+  z-index: 1000;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--corporate-gold-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding: max(0.5rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.5rem max(0.75rem, env(safe-area-inset-left)) !important;
+  }
+
+  .site-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    letter-spacing: 0;
+  }
+
+  .site-brand .synergy-text {
+    font-size: 0.92rem !important;
+    letter-spacing: 0.5px;
+  }
+
+  .menu-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .site-nav-links {
+    display: none;
+    flex: 1 0 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 0.75rem;
+    max-height: 60dvh;
+    overflow: auto;
+  }
+
+  .site-nav-links[data-open="true"] {
+    display: grid;
+  }
+
+  .site-nav-links button {
+    min-height: 44px;
+  }
+
+  .site-nav-links button:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .site-ticker {
+    gap: 0.25rem 0.9rem !important;
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .hero-gradient {
+    padding: clamp(2rem, 10vw, 4rem) 1rem !important;
+  }
+
+  .hero-gradient button {
+    min-height: 44px;
+    max-width: 100%;
+    padding-inline: 1rem !important;
+  }
+
+  section:not(.full-bleed-section) {
+    padding: clamp(2.25rem, 9vw, 4rem) 1rem !important;
+  }
+
+  h1, h2, h3, .glass-card {
+    overflow-wrap: anywhere;
+  }
+
+  h1.synergy-text, h2.synergy-text {
+    font-size: clamp(1.35rem, 6vw, 2.25rem) !important;
+    letter-spacing: 0.5px;
+  }
+
+  .glass-card {
+    padding: 1.25rem;
+  }
+
+  .agenda-entry {
+    gap: 0.35rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arrival-photo {
+    height: clamp(230px, 74vw, 350px);
+  }
+
+  .press-release-dialog {
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .pivoted, .pivot-animation.shake {
+    transform: none;
+  }
+
+  .pivoted {
+    filter: none;
+  }
+
+  .pivoted .hero-gradient, .pivoted .marquee {
+    filter: hue-rotate(180deg);
+  }
+
+  body:has(.pivoted) {
+    max-height: none;
+  }
+
+  .wine-alert {
+    left: 0.75rem !important;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+    max-width: calc(100vw - 1.5rem);
+    padding: 0.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee p {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.75rem;
+    text-overflow: ellipsis;
+  }
 }
