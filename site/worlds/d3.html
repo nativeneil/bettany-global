@@ -820,7 +820,7 @@ function onKey(e) {
   if (dead || !host.isConnected || e.defaultPrevented) return;
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   /* only keys from inside this world, or from the page body: never from site controls outside the Shadow DOM */
-  if (e.target !== host && e.target !== document.body && e.target !== document.documentElement) return;
+  if (e.target !== host && !/^(BODY|HTML)$/.test(e.target.tagName || "")) return;
   var t = e.composedPath ? e.composedPath()[0] : e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
   if (t && t.closest && t.closest("input,textarea,select,[contenteditable]")) return;
