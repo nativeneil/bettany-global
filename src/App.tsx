@@ -394,20 +394,20 @@ const TEAM = [
 const PETE_NICHOLLS = {
   name: 'Pete Nicholls',
   role: 'Non-Executive Ambassador of Unsolicited Charm',
-  officialTitle: 'Brand Ambassador Emeritus & Technical Advisor (Estranged)',
-  tagline: '"I\'m the CTO. Chief TECHNOLOGY Officer. Not Chief Thirst Officer. Please stop asking me to make things sexier."',
+  officialTitle: 'Brand Ambassador Emeritus & Relic of a Different Era',
+  tagline: '"Back in my day, you could say anything at the Christmas party. This AI thing? It\'s just a bloke in India typing fast."',
   image: '/team/pete.png',
-  performanceReview: 'Needs Improvement (At Participating)',
-  sultryTitle: 'The Abstainer',
-  currentLocation: 'The café. Indefinitely.',
-  hrStatus: 'Maintained at professional distance',
+  performanceReview: '⚠️ Under HR Review (Perpetually)',
+  sultryTitle: 'The Dinosaur',
+  currentLocation: 'The café. Or 1987.',
+  hrStatus: 'Multiple interventions. Zero absorption.',
   bullets: [
-    'Was asked to make the website "more seductive." Added a purple gradient. Left for the café.',
-    'Refused point-blank to implement "suggestive loading animations." Server room remains a fog-machine-free zone.',
-    'Currently wearing noise-cancelling headphones to avoid all discussion of "the pivot."',
-    'Has been redesignated as "Non-Executive" after refusing to attend the sultry rebrand photoshoot.',
-    'Maintains technical oversight from a safe distance. Usually The Pig. Sometimes the café. Never the boardroom.',
-    'HR has agreed to "respect his boundaries" which is corporate for "he\'s hiding from Aaron."'
+    'Doesn\'t believe AI is real. "It\'s just a very elaborate fax machine, love. I should know, I supervised the original."',
+    'Pines openly for the 1980s expense-account era: "Four-pint lunches, smoking indoors, secretaries who—" [REMAINDER REDACTED BY HR].',
+    'Every HR intervention slides off him like water off a duck. "They can\'t fire me. I know where the legacy code is buried."',
+    'Still refers to email as "electronic mail" and LinkedIn as "that website with the suits."',
+    'His browser history is blocked by IT. His anecdotes are blocked by Legal. His presence is blocked by most meeting invites.',
+    'Last recorded statement before this bio was drafted: "You young people and your \'consent forms\'..."'
   ]
 };
 
@@ -491,97 +491,293 @@ const SERVICES = [
 ];
 
 // ============================================
-// SEDUCEAI™ - DETERMINISTIC INNUENDO ENGINE
-// 3 lines per team member, Carry On / Lynx taken to eleven
+// SEDUCEAI™ - CHARACTER SELECT INNUENDO ENGINE
+// Pick your team member, get their sauce
 // ============================================
 
-const FAKE_TOOL_CALLS = [
-  "🔧 Consulting fog machine...",
-  "🍷 Analysing wine pairing compatibility...",
-  "👀 Calculating optimal smoulder angle...",
-  "💨 Deploying atmospheric vibes...",
-  "🎭 Measuring cheekbone magnetism index...",
-  "🕯️ Initiating candlelight protocol...",
-  "💋 Processing sultry synergy levels...",
-  "🔥 Gauging roll-neck seduction factor...",
-  "🌙 Checking Mercury's position...",
-  "✨ Consulting Angelique's crystals...",
-  "📊 Running smoulder analytics...",
-  "🎪 Querying Pete's browser history... access denied (thankfully)...",
-  "💎 Calculating statement necklace requirements...",
-  "🎬 Buffering slow-motion entrance sequence...",
-  "🌫️ Locating hidden fog machine (Lisa has moved it again)...",
-  "📮 Intercepting Katrina's latest postcard from Greece...",
-  "🎵 Cueing seductive background music...",
-  "👔 Analysing roll-neck thread count...",
-  "🥂 Cross-referencing wine cellar inventory...",
-  "💫 Aligning Venus energy pathways..."
+interface CharacterData {
+  id: string;
+  name: string;
+  role: string;
+  emoji: string;
+  image: string;
+  tagline: string;
+  toolCalls: string[];
+  lines: string[];
+  isGlitchy?: boolean;
+}
+
+const SEDUCEAI_CHARACTERS: CharacterData[] = [
+  {
+    id: 'aaron',
+    name: 'Aaron Bettany',
+    role: 'CEO & Supreme Commander of Smouldering',
+    emoji: '🔥',
+    image: '/team/aaron.png',
+    tagline: 'The Visionary',
+    toolCalls: [
+      "🔧 Deploying fog machine to maximum tease...",
+      "👀 Initiating dramatic gaze sequence...",
+      "🎬 Buffering slow-motion entrance...",
+      "💨 Wind machine: ENGAGED...",
+      "🕯️ Candlelight protocol: ACTIVE..."
+    ],
+    lines: [
+      "Aaron doesn't just enter rooms—he **penetrates markets** with nothing but a smouldering gaze and a fog machine set to 'full throb.'",
+      "His vision isn't 20/20. It's **rated 18+**, requires mood lighting, and leaves investors feeling... *satisfied*.",
+      "They say he closes deals the same way he takes off his jacket: **slowly, suggestively**, maintaining eye contact the entire time.",
+      "Aaron's boardroom presence has been described as 'overwhelming'—three people have needed a cigarette afterwards, and none of them smoke.",
+      "His management style? **Firm but sensual.** He doesn't give feedback, he *whispers corrections* while standing uncomfortably close."
+    ]
+  },
+  {
+    id: 'lisa',
+    name: 'Lisa Bettany',
+    role: 'COO & Chief of "No"',
+    emoji: '💼',
+    image: '/team/lisa.png',
+    tagline: 'The Restraint',
+    toolCalls: [
+      "📋 Cross-referencing 'Things Lisa Has Forbidden'...",
+      "🚫 Calculating probability of Lisa saying no...",
+      "📂 Locating hidden fog machine (again)...",
+      "⚖️ Measuring Lisa's remaining patience...",
+      "🔒 Engaging damage control protocol..."
+    ],
+    lines: [
+      "Lisa's favourite word is 'No'—delivered with the kind of **firm, commanding authority** that makes interns go weak and executives sit down quickly.",
+      "She runs the company the way she runs meetings: **tight, controlled, and with absolutely no tolerance** for anyone getting too excited.",
+      "They say the only thing **tighter than her spreadsheets** is her grip—on budgets, on timelines, and on Aaron's more *adventurous* impulses.",
+      "Lisa doesn't flirt. She **negotiates consent** for eye contact. HR approves of her methods.",
+      "Her idea of 'letting loose' is using a **slightly bolder font** in her quarterly reports. It drives Aaron wild."
+    ]
+  },
+  {
+    id: 'neil',
+    name: 'Neil Taylor',
+    role: 'Head of Strategy & Professional Lingerer',
+    emoji: '🍷',
+    image: '/team/neil.png',
+    tagline: 'The Lingerer',
+    toolCalls: [
+      "🍷 Selecting appropriate wine for seduction...",
+      "🕐 Calculating optimal lingering duration...",
+      "📞 Checking status of 2014 deal (still foreplay)...",
+      "🌙 Dimming lights for strategic murmuring...",
+      "🍽️ Booking intimate stakeholder encounter..."
+    ],
+    lines: [
+      "Neil's been working the same deal since 2014. At this point it's not a business relationship—it's **foreplay with an unlimited wine budget**.",
+      "He doesn't do meetings. He does **'intimate stakeholder encounters'** where the only thing getting laid is the groundwork for his next three-hour lunch.",
+      "His strategy decks come with a **'viewer discretion advised'** warning, a suggestion to dim the lights, and a recommendation to *loosen your tie*.",
+      "Neil's closing technique involves **lingering eye contact**, a knowing smile, and the phrase 'Let's take this somewhere more... private.' He means the private dining room.",
+      "They say he could sell ice to Eskimos. Mostly because he'd **wine them, dine them**, and whisper sweet margins until they couldn't resist."
+    ]
+  },
+  {
+    id: 'angelique',
+    name: 'Angelique Taylor',
+    role: 'Chief Vibes Officer & Venus Energy Consultant',
+    emoji: '🔮',
+    image: '/team/angelique.png',
+    tagline: 'The Mystic',
+    toolCalls: [
+      "✨ Aligning your Venus energy pathways...",
+      "🔮 Consulting the cosmic pleasure centres...",
+      "💫 Measuring tantric synergy levels...",
+      "🕯️ Initiating sacred sensuality protocol...",
+      "🌙 Channeling the divine feminine..."
+    ],
+    lines: [
+      "Angelique insists you can't achieve peak performance without first **'opening your root chakra'**—and the way she demonstrates it has made three executives request transfers.",
+      "Her wellness workshops promise to **'awaken your kundalini'** through breathwork, eye contact, and an amount of physical proximity HR describes as 'inadvisable.'",
+      "She reads auras the way most people read body language: **hungrily**, leaning in close, and whispering things like 'your energy is *deliciously* blocked.'",
+      "Angelique claims she can sense when someone's about to **'release their tension.'** She's usually right. It's unsettling.",
+      "Her crystal healing sessions have a **100% arousal rate**—of curiosity, she insists. HR has requested she stop using that statistic."
+    ]
+  },
+  {
+    id: 'hayley',
+    name: 'Hayley Nicholls',
+    role: 'Senior Director of Client Experience',
+    emoji: '📋',
+    image: '/team/hayley.png',
+    tagline: 'The Professional',
+    toolCalls: [
+      "📂 Updating the tribunal evidence folder...",
+      "📋 Adding to Color-Coded Spreadsheet of Doom...",
+      "⚠️ Calculating cringe risk assessment...",
+      "🔥 Deploying professional fire extinguisher...",
+      "📧 Composing legally admissible response..."
+    ],
+    lines: [
+      "Hayley doesn't flirt with disaster—she **keeps a detailed log** of every time disaster tried to slide into her DMs, timestamped and legally admissible.",
+      "Her idea of 'getting hot and heavy' is **aggressively updating the risk register** while maintaining unbroken, slightly intimidating eye contact.",
+      "She's the only one in the building whose **'safe word' is 'documented precedent'**—and she's not afraid to use it.",
+      "Hayley's filing system is so **tight** that interns have described it as 'dominant.' She took that as a compliment.",
+      "Her version of 'talking dirty' is **reading out compliance violations** in a low, measured tone. Dan finds it strangely compelling."
+    ]
+  },
+  {
+    id: 'james',
+    name: 'James Leech',
+    role: 'Senior Partnerships & Artisanal Handshake Specialist',
+    emoji: '🤝',
+    image: '/team/james.png',
+    tagline: 'The Classic',
+    toolCalls: [
+      "🤝 Calibrating handshake firmness...",
+      "👔 Selecting vintage cufflinks...",
+      "🍸 Mixing third martini...",
+      "👁️ Raising one eyebrow suggestively...",
+      "💼 Retrieving 1987 business card..."
+    ],
+    lines: [
+      "James has been shaking hands and making eye contact since before it was creepy—now he's been asked to 'dial it back' but **his wrist doesn't have that setting**.",
+      "His networking style is best described as **'vintage seduction'**: three martinis, one raised eyebrow, and a business card that's been in his pocket since 1987.",
+      "He maintains that his handshake has always been **'firm and lingering'**—HR maintains a file on what that means.",
+      "James doesn't do 'quick calls.' He does **'extended liaisons'** over brandy where handshakes last longer than some marriages.",
+      "They asked him to stop winking at clients. He agreed to 'try'—the same way he 'tried' to stop wearing open-collar shirts. He didn't."
+    ]
+  },
+  {
+    id: 'sam',
+    name: 'Sam Leech',
+    role: 'Co-Chief Relevance Officer & Social Media Survivor',
+    emoji: '📱',
+    image: '/team/sam.png',
+    tagline: 'The Witness',
+    toolCalls: [
+      "📱 Drafting suggestive LinkedIn caption...",
+      "😰 Calculating recovery time from last post...",
+      "🏭 Making Slough sound arousing (failing)...",
+      "📸 Screening for accidental innuendo...",
+      "🔥 Managing viral disaster potential..."
+    ],
+    lines: [
+      "Sam's greatest professional achievement was captioning a post **'Come... to Slough'** and only needing one therapy session afterwards.",
+      "He's responsible for making Slough sound sexy. His best effort: **'Slough: We'll take you all the way.'** Marketing said no. HR said absolutely not.",
+      "His LinkedIn tagline reads 'Making Synergy Happen.' What it doesn't say is that he's **accidentally posted thirst traps** of the office three times.",
+      "Sam once wrote **'Our services go deeper than the competition.'** Legal made him change it. The screenshot lives forever in the group chat.",
+      "His content strategy meeting notes are a **minefield of accidental double entendres**. Dan audits them weekly. Dan needs therapy too."
+    ]
+  },
+  {
+    id: 'riccardo',
+    name: 'Riccardo Leech',
+    role: 'Chief Disruption Officer & Sommelier of Seduction',
+    emoji: '🍷',
+    image: '/team/leech/riccardo_pitch.jpg',
+    tagline: 'The Disruptor',
+    toolCalls: [
+      "🍷 Swirling wine seductively...",
+      "👔 Adjusting roll-neck for maximum effect...",
+      "👀 Initiating intense Mediterranean gaze...",
+      "💋 Preparing to whisper in Italian...",
+      "😏 Calculating cheekbone impact..."
+    ],
+    lines: [
+      "Riccardo doesn't drink wine—he **makes love to it with his eyes**, swirls it like he's undressing it, and whispers *'you'll do'* in Italian before taking it to his lips.",
+      "His roll-neck collection isn't a wardrobe choice. It's a commitment to **covering everything except his intentions**—which are always visible.",
+      "He's been described as **'aggressively Mediterranean'** by HR after he insisted on kissing both cheeks during performance reviews. And lingering.",
+      "Riccardo's business cards smell of **sandalwood and poor decisions**. He hands them out like promises. Uncle James is still recovering.",
+      "His wine pairings are legendary: **'This Merlot pairs well with eye contact, dim lighting, and the dissolution of professional boundaries.'**"
+    ]
+  },
+  {
+    id: 'emma',
+    name: 'Emma Leech',
+    role: 'Co-Chief Relevance Officer & Director of Executive Presence',
+    emoji: '✨',
+    image: '/team/leech/emma_ballroom.jpg',
+    tagline: 'The Arrival',
+    toolCalls: [
+      "👗 Coordinating slow-motion entrance...",
+      "💎 Selecting statement necklace for dominance...",
+      "👏 Pausing for applause (mandatory)...",
+      "🎬 Buffering glow-up transformation...",
+      "👀 Locating whoever forgot to clap..."
+    ],
+    lines: [
+      "Emma doesn't enter rooms—she **arrives**, waits for the applause, then makes devastating eye contact with whoever forgot to clap until they feel *personally exposed*.",
+      "Her transformation framework requires every presentation to have a **'big reveal.'** Usually it's just her, standing there, being so present that HR gets nervous.",
+      "She wears **statement necklaces** to meetings because subtlety is for people who haven't perfected the art of making a CFO lose their train of thought mid-sentence.",
+      "Emma's slow-motion entrance has been clocked at **12 seconds of pure psychological dominance**. Riccardo times it. Everyone watches.",
+      "Her idea of 'dressing down' is **slightly smaller diamonds**. It still makes half the room forget what they were saying."
+    ]
+  },
+  {
+    id: 'katrina',
+    name: 'Katrina Dawson',
+    role: 'CFO (Strategic Sabbatical in Greece)',
+    emoji: '🇬🇷',
+    image: '/team/katrina.jpg',
+    tagline: 'The Absent',
+    toolCalls: [
+      "📮 Intercepting latest postcard from Greece...",
+      "🚫 Translating 'NO' from seventeen languages...",
+      "☀️ Measuring disapproval levels (remote)...",
+      "✈️ Calculating safe return distance...",
+      "📉 Blocking budget requests from beach..."
+    ],
+    lines: [
+      "Katrina's postcards from Greece contain three things: sunshine, sea views, and the word **'NO' written so large** it's visible from low orbit. And still somehow arousing in its authority.",
+      "She left the moment she heard 'sensual rebranding' near 'Q4 budget.' **The numbers don't lie. Neither does her tan.** Neither does the restraining order she's considering.",
+      "Even from 2,000 miles away, her budget rejections arrive with **the same devastating firmness**. Aaron says it's 'like being denied by a Greek goddess.' Dan filed that comment.",
+      "Katrina's out-of-office reply is four words: **'No. Absolutely not. Greece.'** People still find it strangely compelling. The confidence. The brevity. *The power.*",
+      "Her spreadsheets were always tight, but now they come with **sun-kissed margins** and a note that says 'I'm watching you from the Aegean. Behave.'"
+    ]
+  },
+  {
+    id: 'dan',
+    name: 'Dan Dawson',
+    role: 'Head of Compliance, Risk & Chief Decency Officer',
+    emoji: '⚖️',
+    image: '/team/dan.png',
+    tagline: 'The Objection',
+    toolCalls: [
+      "📋 Filing formal objection #48...",
+      "🚫 Updating Black List of Prohibited Taglines...",
+      "⚠️ Flagging this conversation for review...",
+      "📂 Adding to 'Things You Cannot Say'...",
+      "🔒 Engaging decency protocols..."
+    ],
+    lines: [
+      "Dan's filed so many objections this quarter that HR's started rating them: **'Full-bodied disapproval with notes of exasperation and a finish of resigned arousal.'**",
+      "His 'Black List of Prohibited Taglines' has its own section now: **'Things You Cannot Say About Roll-Necks.'** It's seventeen pages. He enjoyed writing it.",
+      "Dan's the only person who can say **'That's inappropriate'** in a way that sounds like a threat, a promise, and an invitation all at once. It's confusing. It's effective.",
+      "He reads compliance documentation the way others read **erotica**—slowly, thoroughly, finding violations in places nobody else thought to look. It's his love language.",
+      "His resignation letter is on draft 48. Each version is **longer, more detailed, and strangely more intimate**. He's not leaving. He just enjoys the process."
+    ]
+  },
+  {
+    id: 'pete',
+    name: 'Pete Nicholls',
+    role: 'Non-Executive Ambassador of Unsolicited Charm',
+    emoji: '☕',
+    image: '/team/pete.png',
+    tagline: 'The Dinosaur',
+    isGlitchy: true,
+    toolCalls: [
+      "📠 Connecting to fax machine...",
+      "☎️ Dialling rotary phone...",
+      "🇮🇳 Locating bloke in India who types these...",
+      "💾 Loading from floppy disk...",
+      "📺 Adjusting CRT monitor...",
+      "🚬 Taking cigarette break (indoors)...",
+      "🍺 Expensing fourth pint..."
+    ],
+    lines: [
+      "Look, this 'AI' nonsense—it's just **a bloke in India typing very fast**, isn't it? Don't try to tell me otherwise. I've seen how the sausage is made.",
+      "Back in my day, we didn't need 'consent forms' for the Christmas party. **You just had a few drinks and saw what happened.** HR didn't even exist! Glorious times.",
+      "⚠️ **[HR REDACTION IN PROGRESS]** ...and that's why the secretary— **[CONTENT REMOVED BY LEGAL]** ...but nowadays you can't even— **[FLAGGED FOR REVIEW]**",
+      "These young people and their 'boundaries.' In 1987 I once **[REMAINDER OF ANECDOTE CENSORED BY AUTOMATED DECENCY FILTER]** ...and everyone applauded!",
+      "This website isn't 'artificial intelligence,' love. **It's just a very elaborate fax.** I should know, I built the original system. Well, I supervised. From the pub.",
+      "They say I'm 'out of touch.' I say I'm **vintage**. Like a fine wine. Or those magazines I definitely threw away when Hayley asked.",
+      "⚠️ **[SYSTEM ALERT: PETE.EXE HAS ENCOUNTERED A DECENCY VIOLATION]** ...attempting recovery... ...loading 1980s values... ...ERROR: CANNOT DISPLAY IN MODERN WORKPLACE..."
+    ]
+  }
 ];
-
-const DETERMINISTIC_RESPONSE = `
-**🔥 AARON BETTANY** — *CEO & Supreme Commander of Smouldering*
-• Aaron doesn't just enter rooms—he penetrates markets with nothing but a smouldering gaze and a fog machine set to 'maximum tease.'
-• His vision isn't 20/20. It's rated 18+ and comes with a wind machine for dramatic effect.
-• They say he closes deals the same way he closes his eyes during presentations: slowly, suggestively, and with absolutely no warning.
-
-**💼 LISA BETTANY** — *COO & Chief of "No"*
-• Lisa's favourite word is 'No'—delivered with the kind of firm authority that makes interns weak at the knees and Aaron hide his fog machine receipts.
-• She's spent years perfecting the art of damage control. Mostly controlling the damage to her composure when Aaron suggests 'strategic cuddling' as a team exercise.
-• The only thing tighter than her spreadsheets is her grip on the company's remaining dignity.
-
-**🍷 NEIL TAYLOR** — *Head of Strategy & Professional Lingerer*
-• Neil's been working the same deal since 2014. At this point it's not a business relationship—it's foreplay with a wine list.
-• He doesn't do meetings. He does 'intimate stakeholder encounters' where the only thing getting laid is the groundwork for another expensive lunch.
-• His strategy decks come with a 'viewer discretion advised' warning and a suggestion to dim the lights.
-
-**🔮 ANGELIQUE TAYLOR** — *Chief Vibes Officer & Venus Energy Consultant*
-• Angelique insists you can't achieve peak performance without first 'opening your root chakra'—which HR has asked her to stop saying in meetings.
-• Her wellness workshops promise to 'awaken your inner goddess.' Attendance is voluntary. Awkward silence is guaranteed.
-• She reads auras the way most people read emails: too often, too intensely, and with far too much commentary on what you're 'radiating.'
-
-**📋 HAYLEY NICHOLLS** — *Senior Director of Client Experience & Fire Prevention*
-• Hayley doesn't flirt with disaster—she maintains a legally admissible record of every time disaster tried to flirt with the company.
-• Her idea of 'getting hot and heavy' is aggressively updating the risk register while maintaining unbroken eye contact.
-• She's the only one in the building whose 'safe word' is 'documented precedent.'
-
-**🤝 JAMES LEECH** — *Senior Partnerships & Artisanal Handshake Specialist*
-• James has been shaking hands and making eye contact since before it was creepy—now he's been asked to 'dial it back' but his wrist doesn't have that setting.
-• His networking style is best described as 'vintage seduction': three martinis, one raised eyebrow, and a business card that's been in his pocket since 1987.
-• He maintains that his handshake has always been 'firm and lingering'—HR maintains a file on what that means.
-
-**📱 SAM LEECH** — *Co-Chief Relevance Officer & Social Media Survivor*
-• Sam's greatest professional achievement was captioning a post 'Come... to Slough' and only crying for twenty minutes afterwards.
-• He's responsible for making Slough sound sexy. So far he's achieved 'mildly concerning' and considers that a win.
-• His LinkedIn tagline reads 'Making Synergy Happen.' His actual job is making sure nobody screenshots the wrong thing.
-
-**🍷 RICCARDO LEECH** — *Chief Disruption Officer & Sommelier of Seduction*
-• Riccardo doesn't drink wine—he makes love to it with his eyes before swirling it slowly and whispering 'you'll do' in Italian.
-• His roll-neck collection isn't a wardrobe choice. It's a commitment to covering everything except his intentions.
-• He's been described as 'aggressively Mediterranean' by HR after he insisted on kissing both cheeks during performance reviews.
-
-**✨ EMMA LEECH** — *Co-Chief Relevance Officer & Director of Executive Presence*
-• Emma doesn't enter rooms—she arrives, waits for applause, and then makes direct eye contact with whoever forgot to clap.
-• Her transformation framework requires every presentation to have a 'big reveal.' Usually it's just her, standing there, being devastating.
-• She wears statement necklaces to meetings because subtlety is for people who haven't mastered the slow-motion entrance.
-
-**🇬🇷 KATRINA DAWSON** — *CFO (Strategic Sabbatical in Greece)*
-• Katrina's postcards from Greece contain three things: sunshine, sea views, and the word 'NO' written so large it's visible from space.
-• She left for sabbatical the moment she heard 'sensual rebranding' in the same sentence as 'Q4 budget.' The numbers don't lie. Neither does her travel agent.
-• Her financial forecasts come with a warning: 'Contents may cause Aaron to gaze thoughtfully out the window for extended periods.'
-
-**⚖️ DAN DAWSON** — *Head of Compliance, Risk & Chief Decency Officer*
-• Dan's filed so many objections this quarter that HR's started rating them like wine: 'Full-bodied disapproval with notes of exasperation.'
-• His 'Black List of Prohibited Taglines' has its own section now: 'Things You Cannot Say About Roll-Necks.'
-• He's the only person who can say 'That's inappropriate' in a way that sounds like a threat, a promise, and a legal disclaimer all at once.
-
-**☕ PETE NICHOLLS** — *Non-Executive Ambassador of Unsolicited Charm*
-• Pete was asked to make the website 'sexier.' He added a purple gradient, muttered something about 'legacy spaghetti,' and hasn't been seen near the boardroom since.
-• His idea of 'turning someone on' involves a server reboot and absolutely no eye contact.
-• He now works exclusively from the café, where the only thing expected to perform is the coffee machine—and even that's under pressure.
-
----
-*🔥 LEGAL DISCLAIMER: All innuendo is non-binding. HR has been notified. Dan has filed an objection. Katrina has sent a postcard. The fog machine's location remains classified.*
-`.trim();
 
 // ============================================
 // AWARDS DATA - SULTRY EDITION
@@ -719,11 +915,12 @@ function BettanySite() {
   const [synergy, setSynergy] = useState(85);
   const retrograde = true; // Always in retrograde for maximum drama
   const [chaosMode, setChaosMode] = useState(false);
-  const [copilotMessages, setCopilotMessages] = useState<{type: 'user' | 'bot', text: string}[]>([]);
+  const [copilotMessages, setCopilotMessages] = useState<{type: 'user' | 'bot' | 'glitch', text: string}[]>([]);
   const [copilotInput, setCopilotInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [currentThinkingStep, setCurrentThinkingStep] = useState('');
-  const [hasResponded, setHasResponded] = useState(false);
+  const [selectedCharacter, setSelectedCharacter] = useState<CharacterData | null>(null);
+  const [characterLineIndex, setCharacterLineIndex] = useState(0);
   const [sharePrice, setSharePrice] = useState(generateSharePrice());
   const [shareTrend, setShareTrend] = useState<'up' | 'down'>('up');
   const [currentOrgChart, setCurrentOrgChart] = useState(0);
@@ -765,34 +962,77 @@ function BettanySite() {
     return () => clearInterval(interval);
   }, [sharePrice]);
 
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  
   useEffect(() => {
-    copilotEndRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    // Only scroll within the messages container, not the whole page
+    // Skip scrolling if no messages yet
+    if (copilotMessages.length === 0) return;
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    // Only auto-scroll if user is already near the bottom (within 100px)
+    const isNearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 100;
+    if (isNearBottom) {
+      copilotEndRef.current?.scrollIntoView({ 
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        block: 'nearest'
+      });
+    }
   }, [copilotMessages]);
 
   const handleCopilotSubmit = async () => {
-    if (!copilotInput.trim() || isTyping) return;
+    if (!copilotInput.trim() || isTyping || !selectedCharacter) return;
     
     setCopilotMessages(prev => [...prev, { type: 'user', text: copilotInput }]);
     setCopilotInput('');
     setIsTyping(true);
     
-    // Simulate thinking steps with fake tool calls
-    const numSteps = 4 + Math.floor(Math.random() * 4);
-    const shuffledTools = [...FAKE_TOOL_CALLS].sort(() => Math.random() - 0.5);
+    const char = selectedCharacter;
+    
+    // Simulate thinking steps with character-specific tool calls
+    const numSteps = char.isGlitchy ? 6 + Math.floor(Math.random() * 4) : 3 + Math.floor(Math.random() * 3);
+    const shuffledTools = [...char.toolCalls].sort(() => Math.random() - 0.5);
     
     for (let i = 0; i < numSteps; i++) {
       setCurrentThinkingStep(shuffledTools[i % shuffledTools.length]);
-      await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 400));
+      await new Promise(resolve => setTimeout(resolve, char.isGlitchy ? 400 + Math.random() * 600 : 500 + Math.random() * 400));
     }
     
     setCurrentThinkingStep('');
     
-    // Stream the deterministic response with typing effect
-    const lines = DETERMINISTIC_RESPONSE.split('\n');
+    // Get the next line in cycle
+    const lineIdx = characterLineIndex % char.lines.length;
+    const response = char.lines[lineIdx];
+    setCharacterLineIndex(prev => prev + 1);
+    
+    // For Pete, sometimes add glitch effects
+    if (char.isGlitchy && Math.random() > 0.5) {
+      setCopilotMessages(prev => [...prev, { type: 'glitch', text: '⚠️ **[DECENCY FILTER ENGAGING...]**' }]);
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+    
+    // Stream the response with typing effect
+    const words = response.split(' ');
     let currentText = '';
     
-    for (let i = 0; i < lines.length; i++) {
-      currentText += (i === 0 ? '' : '\n') + lines[i];
+    for (let i = 0; i < words.length; i++) {
+      currentText += (i === 0 ? '' : ' ') + words[i];
+      
+      // For Pete, randomly glitch mid-sentence
+      if (char.isGlitchy && words[i].includes('[') && words[i].includes(']')) {
+        setCopilotMessages(prev => {
+          const newMessages = [...prev];
+          const lastMsg = newMessages[newMessages.length - 1];
+          if (lastMsg && lastMsg.type === 'bot') {
+            lastMsg.text = currentText;
+            return [...newMessages];
+          }
+          return [...newMessages, { type: 'bot', text: currentText }];
+        });
+        await new Promise(resolve => setTimeout(resolve, 200));
+        continue;
+      }
+      
       setCopilotMessages(prev => {
         const newMessages = [...prev];
         const lastMsg = newMessages[newMessages.length - 1];
@@ -802,13 +1042,28 @@ function BettanySite() {
         }
         return [...newMessages, { type: 'bot', text: currentText }];
       });
-      // Faster for empty lines, slower for content
-      const delay = lines[i].trim() === '' ? 50 : 80 + Math.random() * 60;
-      await new Promise(resolve => setTimeout(resolve, delay));
+      await new Promise(resolve => setTimeout(resolve, 30 + Math.random() * 50));
+    }
+    
+    // For Pete, sometimes add aftermath glitch
+    if (char.isGlitchy && Math.random() > 0.6) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      setCopilotMessages(prev => [...prev, { type: 'glitch', text: '⚠️ HR has been automatically notified.' }]);
     }
     
     setIsTyping(false);
-    setHasResponded(true);
+  };
+  
+  const handleSelectCharacter = (char: CharacterData) => {
+    setSelectedCharacter(char);
+    setCharacterLineIndex(0);
+    setCopilotMessages([]);
+  };
+  
+  const handleBackToSelect = () => {
+    setSelectedCharacter(null);
+    setCopilotMessages([]);
+    setCharacterLineIndex(0);
   };
 
   const cycleOrgChart = () => {
@@ -950,14 +1205,14 @@ function BettanySite() {
                   When traditional consulting strategies fail, there's always... this.
                 </p>
 
-                {/* HERO SEDUCEAI COPILOT - THE MAIN EVENT */}
+                {/* HERO SEDUCEAI COPILOT - CHARACTER SELECT */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.2 }}
                   className="glass-card hero-copilot"
                   style={{
-                    maxWidth: '800px',
+                    maxWidth: '900px',
                     margin: '0 auto 2rem',
                     padding: '0',
                     overflow: 'hidden',
@@ -974,167 +1229,292 @@ function BettanySite() {
                     display: 'flex', 
                     alignItems: 'center', 
                     justifyContent: 'space-between',
-                    background: 'rgba(197, 160, 89, 0.1)'
+                    background: selectedCharacter?.isGlitchy ? 'rgba(255, 77, 77, 0.2)' : 'rgba(197, 160, 89, 0.1)',
+                    flexWrap: 'wrap',
+                    gap: '0.5rem'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      {selectedCharacter && (
+                        <button
+                          onClick={handleBackToSelect}
+                          style={{ background: 'transparent', border: 'none', padding: '0.25rem', color: 'var(--corporate-gray)', cursor: 'pointer' }}
+                          title="Back to character select"
+                        >
+                          <ChevronRight size={18} style={{ transform: 'rotate(180deg)' }} />
+                        </button>
+                      )}
                       <div style={{ 
                         width: '36px', 
                         height: '36px', 
                         borderRadius: '50%', 
-                        background: 'linear-gradient(135deg, var(--corporate-gold), #ff4d4d)',
+                        background: selectedCharacter?.isGlitchy ? 'linear-gradient(135deg, #ff4d4d, #ff0000)' : 'linear-gradient(135deg, var(--corporate-gold), #ff4d4d)',
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'center'
+                        justifyContent: 'center',
+                        overflow: 'hidden'
                       }}>
-                        <Bot size={20} color="white" />
+                        {selectedCharacter ? (
+                          <img src={selectedCharacter.image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        ) : (
+                          <Bot size={20} color="white" />
+                        )}
                       </div>
                       <div>
-                        <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--corporate-gold)' }}>
-                          SeduceAI™ 69.0
+                        <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: selectedCharacter?.isGlitchy ? '#ff4d4d' : 'var(--corporate-gold)' }}>
+                          {selectedCharacter ? `${selectedCharacter.emoji} ${selectedCharacter.name}` : 'SeduceAI™ 69.0'}
                         </h2>
                         <p style={{ margin: 0, fontSize: '0.65rem', color: 'var(--corporate-gray)', letterSpacing: '1px' }}>
-                          AGENTIC DESIRE ENGINE • LYNX-ADJACENT TECHNOLOGY
+                          {selectedCharacter ? selectedCharacter.role : 'CHOOSE YOUR FIGHTER • AGENTIC DESIRE ENGINE'}
                         </p>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <span className="badge urgent-blink" style={{ background: '#4ade80', color: 'var(--corporate-navy)', fontSize: '0.6rem', margin: 0 }}>LIVE</span>
-                      <span className="badge" style={{ background: 'rgba(255,77,77,0.2)', color: '#ff4d4d', fontSize: '0.6rem', margin: 0 }}>UNHINGED MODE</span>
+                      {selectedCharacter?.isGlitchy ? (
+                        <span className="badge urgent-blink" style={{ background: '#ff4d4d', color: 'white', fontSize: '0.6rem', margin: 0 }}>⚠️ HR ALERT</span>
+                      ) : (
+                        <span className="badge" style={{ background: 'rgba(255,77,77,0.2)', color: '#ff4d4d', fontSize: '0.6rem', margin: 0 }}>UNHINGED MODE</span>
+                      )}
                     </div>
                   </div>
 
-                  {/* Messages Area */}
-                  <div style={{ 
-                    minHeight: '250px', 
-                    maxHeight: '500px', 
-                    overflowY: 'auto', 
-                    padding: '1rem 1.5rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.75rem'
-                  }}>
-                    {copilotMessages.length === 0 && !hasResponded && (
-                      <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-                        <Flame size={48} color="var(--corporate-gold)" style={{ marginBottom: '1rem', opacity: 0.6 }} />
-                        <p style={{ color: 'var(--corporate-light)', fontSize: '1.1rem', marginBottom: '0.5rem' }}>
-                          Your Agentic Desire Engine awaits.
-                        </p>
-                        <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                          Type literally anything. The response is always the same. And it's unhinged.
-                        </p>
-                        <p style={{ color: '#ff4d4d', fontSize: '0.75rem', fontStyle: 'italic' }}>
-                          ⚠️ Warning: Contains Carry On levels of innuendo. HR has been notified.
-                        </p>
-                      </div>
-                    )}
-                    {copilotMessages.map((msg, i) => (
+                  <AnimatePresence mode="wait">
+                    {!selectedCharacter ? (
+                      /* CHARACTER SELECT GRID */
                       <motion.div
-                        key={i}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                      >
-                        {msg.type === 'user' && (
-                          <div style={{
-                            alignSelf: 'flex-end',
-                            background: 'var(--corporate-gold)',
-                            color: 'var(--corporate-navy)',
-                            padding: '0.75rem 1rem',
-                            borderRadius: '12px 12px 0 12px',
-                            maxWidth: '85%',
-                            marginLeft: 'auto',
-                            fontSize: '0.9rem',
-                            fontWeight: 500
-                          }}>
-                            {msg.text}
-                          </div>
-                        )}
-                        {msg.type === 'bot' && (
-                          <div style={{
-                            background: 'var(--glass)',
-                            border: '1px solid var(--glass-border)',
-                            padding: '1rem 1.25rem',
-                            borderRadius: '12px 12px 12px 0',
-                            maxWidth: '100%',
-                            fontSize: '0.85rem',
-                            lineHeight: 1.7,
-                            whiteSpace: 'pre-wrap'
-                          }}>
-                            {msg.text}
-                          </div>
-                        )}
-                      </motion.div>
-                    ))}
-                    {/* Thinking indicator */}
-                    {isTyping && currentThinkingStep && (
-                      <motion.div
+                        key="select"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          padding: '0.5rem 0.75rem',
-                          background: 'rgba(197, 160, 89, 0.1)',
-                          borderRadius: '20px',
-                          width: 'fit-content',
-                          fontSize: '0.8rem',
-                          color: 'var(--corporate-gold)'
-                        }}
+                        exit={{ opacity: 0 }}
+                        style={{ padding: '1.5rem' }}
                       >
-                        <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
-                        >
-                          <RefreshCw size={14} />
-                        </motion.div>
-                        {currentThinkingStep}
+                        <p style={{ textAlign: 'center', color: 'var(--corporate-light)', marginBottom: '1rem', fontSize: '1rem' }}>
+                          🔥 Choose your team member to engage with:
+                        </p>
+                        <div style={{ 
+                          display: 'grid', 
+                          gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', 
+                          gap: '0.75rem',
+                          marginBottom: '1rem'
+                        }}>
+                          {SEDUCEAI_CHARACTERS.map((char) => (
+                            <motion.button
+                              key={char.id}
+                              onClick={() => handleSelectCharacter(char)}
+                              whileHover={{ scale: 1.05, borderColor: 'var(--corporate-gold)' }}
+                              whileTap={{ scale: 0.98 }}
+                              style={{
+                                background: char.isGlitchy ? 'rgba(255, 77, 77, 0.1)' : 'var(--glass)',
+                                border: char.isGlitchy ? '2px solid rgba(255, 77, 77, 0.5)' : '1px solid var(--glass-border)',
+                                borderRadius: '12px',
+                                padding: '0.75rem 0.5rem',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                gap: '0.5rem',
+                                color: 'var(--corporate-light)',
+                                transition: 'all 0.2s ease'
+                              }}
+                            >
+                              <div style={{
+                                width: '50px',
+                                height: '50px',
+                                borderRadius: '50%',
+                                overflow: 'hidden',
+                                border: char.isGlitchy ? '2px solid #ff4d4d' : '2px solid var(--corporate-gold)',
+                                opacity: char.isGlitchy ? 0.8 : 1,
+                                filter: char.isGlitchy ? 'grayscale(0.3)' : 'none'
+                              }}>
+                                <img 
+                                  src={char.image} 
+                                  alt={char.name}
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                />
+                              </div>
+                              <span style={{ fontSize: '0.75rem', fontWeight: 600, textAlign: 'center' }}>
+                                {char.emoji} {char.name.split(' ')[0]}
+                              </span>
+                              <span style={{ fontSize: '0.6rem', color: 'var(--corporate-gray)', textAlign: 'center' }}>
+                                {char.tagline}
+                              </span>
+                            </motion.button>
+                          ))}
+                        </div>
+                        <p style={{ textAlign: 'center', color: '#ff4d4d', fontSize: '0.75rem', fontStyle: 'italic' }}>
+                          ⚠️ Warning: Contains Carry On levels of innuendo. Partners will see this at the party.
+                        </p>
+                      </motion.div>
+                    ) : (
+                      /* CHAT INTERFACE */
+                      <motion.div
+                        key="chat"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                      >
+                        {/* Messages Area */}
+                        <div 
+                          ref={messagesContainerRef}
+                          role="log"
+                          aria-live="polite"
+                          aria-label={`Chat with ${selectedCharacter.name}`}
+                          style={{ 
+                            minHeight: '200px', 
+                            maxHeight: '350px', 
+                            overflowY: 'auto', 
+                            padding: '1rem 1.5rem',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.75rem'
+                          }}>
+                          {copilotMessages.length === 0 && (
+                            <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+                              <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>{selectedCharacter.emoji}</div>
+                              <p style={{ color: 'var(--corporate-light)', fontSize: '1rem', marginBottom: '0.5rem' }}>
+                                You've selected <strong>{selectedCharacter.name}</strong>
+                              </p>
+                              <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem', fontStyle: 'italic' }}>
+                                "{selectedCharacter.tagline}"
+                              </p>
+                              <p style={{ color: selectedCharacter.isGlitchy ? '#ff4d4d' : 'var(--corporate-gold)', fontSize: '0.75rem', marginTop: '1rem' }}>
+                                {selectedCharacter.isGlitchy ? '⚠️ WARNING: This character may cause HR violations' : 'Type anything to receive their wisdom...'}
+                              </p>
+                            </div>
+                          )}
+                          {copilotMessages.map((msg, i) => (
+                            <motion.div
+                              key={i}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                            >
+                              {msg.type === 'user' && (
+                                <div style={{
+                                  alignSelf: 'flex-end',
+                                  background: 'var(--corporate-gold)',
+                                  color: 'var(--corporate-navy)',
+                                  padding: '0.75rem 1rem',
+                                  borderRadius: '12px 12px 0 12px',
+                                  maxWidth: '85%',
+                                  marginLeft: 'auto',
+                                  fontSize: '0.9rem',
+                                  fontWeight: 500,
+                                  overflowWrap: 'anywhere'
+                                }}>
+                                  {msg.text}
+                                </div>
+                              )}
+                              {msg.type === 'bot' && (
+                                <div style={{
+                                  background: selectedCharacter.isGlitchy ? 'rgba(255, 77, 77, 0.1)' : 'var(--glass)',
+                                  border: selectedCharacter.isGlitchy ? '1px solid rgba(255, 77, 77, 0.3)' : '1px solid var(--glass-border)',
+                                  padding: '1rem 1.25rem',
+                                  borderRadius: '12px 12px 12px 0',
+                                  maxWidth: '100%',
+                                  fontSize: '0.9rem',
+                                  lineHeight: 1.7
+                                }}>
+                                  <span style={{ marginRight: '0.5rem' }}>{selectedCharacter.emoji}</span>
+                                  <span dangerouslySetInnerHTML={{ __html: msg.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>') }} />
+                                </div>
+                              )}
+                              {msg.type === 'glitch' && (
+                                <motion.div
+                                  initial={{ opacity: 0 }}
+                                  animate={{ opacity: [0, 1, 0.5, 1] }}
+                                  style={{
+                                    background: 'rgba(255, 77, 77, 0.2)',
+                                    border: '1px solid #ff4d4d',
+                                    padding: '0.5rem 1rem',
+                                    borderRadius: '8px',
+                                    fontSize: '0.8rem',
+                                    color: '#ff4d4d',
+                                    fontFamily: 'monospace'
+                                  }}
+                                >
+                                  {msg.text}
+                                </motion.div>
+                              )}
+                            </motion.div>
+                          ))}
+                          {/* Thinking indicator with accessible status */}
+                          <div role="status" aria-live="polite" aria-atomic="true">
+                            {isTyping && currentThinkingStep && (
+                              <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '0.5rem',
+                                  padding: '0.5rem 0.75rem',
+                                  background: selectedCharacter.isGlitchy ? 'rgba(255, 77, 77, 0.1)' : 'rgba(197, 160, 89, 0.1)',
+                                  borderRadius: '20px',
+                                  width: 'fit-content',
+                                  fontSize: '0.8rem',
+                                  color: selectedCharacter.isGlitchy ? '#ff4d4d' : 'var(--corporate-gold)'
+                                }}
+                              >
+                                <motion.div
+                                  animate={{ rotate: 360 }}
+                                  transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+                                  aria-hidden="true"
+                                >
+                                  <RefreshCw size={14} />
+                                </motion.div>
+                                <span>{currentThinkingStep}</span>
+                              </motion.div>
+                            )}
+                          </div>
+                          <div ref={copilotEndRef} />
+                        </div>
+
+                        {/* Input Area */}
+                        <div style={{ 
+                          padding: '1rem 1.5rem', 
+                          borderTop: '1px solid var(--glass-border)', 
+                          display: 'flex', 
+                          gap: '0.75rem',
+                          background: 'rgba(0,0,0,0.2)'
+                        }}>
+                          <input
+                            ref={heroInputRef}
+                            type="text"
+                            value={copilotInput}
+                            onChange={e => setCopilotInput(e.target.value)}
+                            onKeyDown={e => e.key === 'Enter' && !isTyping && handleCopilotSubmit()}
+                            disabled={isTyping}
+                            placeholder={selectedCharacter.isGlitchy ? "Type at your own risk..." : `Ask ${selectedCharacter.name.split(' ')[0]} anything...`}
+                            aria-label={`Chat with ${selectedCharacter.name}`}
+                            style={{
+                              flex: 1,
+                              minWidth: 0,
+                              background: 'var(--glass)',
+                              border: '1px solid var(--glass-border)',
+                              borderRadius: '8px',
+                              padding: '0.75rem 1rem',
+                              color: 'var(--corporate-light)',
+                              fontSize: '0.95rem'
+                            }}
+                          />
+                          <button
+                            onClick={() => handleCopilotSubmit()}
+                            disabled={isTyping || !copilotInput.trim()}
+                            style={{ 
+                              padding: '0.75rem 1.25rem', 
+                              display: 'flex', 
+                              alignItems: 'center', 
+                              gap: '0.5rem',
+                              opacity: isTyping || !copilotInput.trim() ? 0.5 : 1,
+                              background: selectedCharacter.isGlitchy ? '#ff4d4d' : 'var(--corporate-gold)'
+                            }}
+                          >
+                            <Send size={16} /> {selectedCharacter.isGlitchy ? 'Risk It' : 'Seduce'}
+                          </button>
+                        </div>
                       </motion.div>
                     )}
-                    <div ref={copilotEndRef} />
-                  </div>
-
-                  {/* Input Area */}
-                  <div style={{ 
-                    padding: '1rem 1.5rem', 
-                    borderTop: '1px solid var(--glass-border)', 
-                    display: 'flex', 
-                    gap: '0.75rem',
-                    background: 'rgba(0,0,0,0.2)'
-                  }}>
-                    <input
-                      ref={heroInputRef}
-                      type="text"
-                      value={copilotInput}
-                      onChange={e => setCopilotInput(e.target.value)}
-                      onKeyDown={e => e.key === 'Enter' && !isTyping && handleCopilotSubmit()}
-                      disabled={isTyping}
-                      placeholder={hasResponded ? "You've seen the truth. It never changes." : "Type anything. Literally anything. Go on."}
-                      aria-label="Chat with SeduceAI"
-                      style={{
-                        flex: 1,
-                        minWidth: 0,
-                        background: 'var(--glass)',
-                        border: '1px solid var(--glass-border)',
-                        borderRadius: '8px',
-                        padding: '0.75rem 1rem',
-                        color: 'var(--corporate-light)',
-                        fontSize: '0.95rem'
-                      }}
-                    />
-                    <button
-                      onClick={() => handleCopilotSubmit()}
-                      disabled={isTyping || !copilotInput.trim()}
-                      style={{ 
-                        padding: '0.75rem 1.25rem', 
-                        display: 'flex', 
-                        alignItems: 'center', 
-                        gap: '0.5rem',
-                        opacity: isTyping || !copilotInput.trim() ? 0.5 : 1
-                      }}
-                    >
-                      <Send size={16} /> Seduce
-                    </button>
-                  </div>
+                  </AnimatePresence>
                 </motion.div>
 
                 {/* CTA Buttons */}
@@ -1957,16 +2337,26 @@ function BettanySite() {
         )}
       </AnimatePresence>
 
-      {/* Quick Access to SeduceAI - Scroll to top */}
+      {/* Quick Access to SeduceAI - Navigate home then scroll */}
       <div className="chat-anchor">
         <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
           type="button"
-          aria-label="Scroll to SeduceAI Copilot"
+          aria-label="Open SeduceAI Copilot"
           onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => heroInputRef.current?.focus(), 500);
+            // Navigate to home view first if not already there
+            if (currentView !== 'home') {
+              setCurrentView('home');
+              // Wait for view transition then scroll and focus
+              setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => heroInputRef.current?.focus(), 400);
+              }, 100);
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setTimeout(() => heroInputRef.current?.focus(), 500);
+            }
           }}
           style={{
             width: '60px',
