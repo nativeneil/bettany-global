@@ -139,23 +139,28 @@ How it works:
 
 ## James
 
-- James would like to shake on “{q}”. Clear your afternoon. He doesn’t let go until somebody signs.
-- James did “{q}” first, in 1998, by hand. He isn’t saying anything. He’s just saying he did it first.
-- “{Q},” he said, and sat down in Aaron’s chair to think about it. He says it’s just more comfortable.
+- Between you and me, James has already told the client about “{q}”. And the other client. And a man at the bar.
+- James would like to shake on “{q}”. Clear your afternoon. While he’s got your hand he’ll tell you what everyone here earns.
+- “{Q}” is strictly confidential, says James, forwarding it. He adds that it will be handled properly ‘once there’s been a change at the top’.
 - [cheap, cheaper, price, discount, cost] James won’t drop his price. He has been asked twice. He shook both people’s hands until they stopped asking.
 - [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
 - [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip.
 - [football, vale, stoke, city, team] The Leeches are a Port Vale and Stoke City family, split down the middle. Christmas dinner is held at a neutral ground.
-- James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.
-- He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.
-- James has measured Aaron’s office. He says he was just curious about the carpet.
-- He has started signing his emails ‘J.’, like a man who expects to be known by one letter.
-- James asks after Aaron’s health every morning. In some detail. He writes it down.
-- James says he’s delighted Rich has joined. He has said so in writing, twice, in two different fonts.
-- He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.
-- The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.
+- [secret, confidential, nda, private, gossip, rumour, tell] James is the only man who can leak a secret he hasn’t been told yet. He guesses, announces it, and is right about half the time.
+- [aaron, boss, ceo, promotion, top, job, lead] Between you and me, James thinks Aaron’s had a good run. He’s told Aaron’s PA, Aaron’s barber and, by accident, Aaron.
+- [budget, money, salary, pay, margin, cost] James will tell you the margin if you ask. He will also tell you if you don’t ask. Katrina has started giving him the wrong numbers on purpose.
+- James starts every sentence with ‘between you and me’. There are usually nine people in the lift.
+- James can’t keep a secret. He has told you the redundancy list, the bank balance and what Aaron’s middle name is, and you only asked where the toilets were.
+- He signs an NDA the way other people sign a birthday card: warmly, and then reads it out to the room.
+- ‘You didn’t hear this from me,’ says James, into a microphone, at the client’s all-hands.
+- James was told the pivot was confidential. By lunch the oatcake shop knew. By two, the oatcake shop had opinions.
+- James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then tells you something he shouldn’t.
+- He has measured Aaron’s office. He says he was just curious about the carpet. Then he told four people the measurements.
+- James has a five-year plan to be CEO. It’s confidential. It’s on the fridge.
+- He asks after Aaron’s health every morning. In some detail. He writes it down. Then, between you and me, he tells everyone.
+- James practises his first speech as CEO in the car. He has also practised it, in confidence, to the whole of Sales.
 - James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.
-- Asked directly, James says he doesn’t like labels. He likes retainers. He’ll be whatever the room is buying.
+- He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. A machine, he points out, would have kept its mouth shut.
 
 ## Sam
 
@@ -276,8 +281,8 @@ How it works:
 - Charging “{q}” under a full moon
 - Asking Hayley, sober
 - Pouring Hayley one prosecco. Standing back
-- Calibrating grip
 - James is trying Aaron’s chair for size
+- James is telling someone, in confidence
 - Sam is doing whatever it takes
 - Adding “{q}” to the nine-point plan
 - Asking Katrina for money
