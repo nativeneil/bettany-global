@@ -427,7 +427,9 @@ function App() {
   const [sharePrice, setSharePrice] = useState(generateSharePrice());
   const [shareTrend, setShareTrend] = useState<'up' | 'down'>('up');
   const [currentOrgChart, setCurrentOrgChart] = useState(0);
-  const [showPressRelease, setShowPressRelease] = useState(false);
+  const pressReleaseRef = useRef<HTMLDialogElement>(null);
+  const pressReleaseTriggerRef = useRef<HTMLButtonElement>(null);
+  const pressReleaseCloseRef = useRef<HTMLButtonElement>(null);
   const [smoulderLevel, setSmoulderLevel] = useState(73);
   const copilotEndRef = useRef<HTMLDivElement>(null);
 
@@ -502,34 +504,42 @@ function App() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.85rem', fontWeight: 600, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span
+          <button
+            type="button"
             onClick={() => setCurrentView('disruptors')}
-            style={{ cursor: 'pointer', color: currentView === 'disruptors' ? 'var(--corporate-gold)' : 'inherit' }}
+            aria-current={currentView === 'disruptors' ? 'page' : undefined}
+            style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'disruptors' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
           >
             🔥 THE ARRIVALS
-          </span>
-          <span
+          </button>
+          <button
+            type="button"
             onClick={() => setCurrentView('strategy')}
-            style={{ cursor: 'pointer', color: currentView === 'strategy' ? 'var(--corporate-gold)' : 'inherit' }}
+            aria-current={currentView === 'strategy' ? 'page' : undefined}
+            style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'strategy' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
           >
             STRATEGY
-          </span>
-          <span
+          </button>
+          <button
+            type="button"
             onClick={() => setCurrentView('vibes')}
-            style={{ cursor: 'pointer', color: currentView === 'vibes' ? 'var(--corporate-gold)' : 'inherit' }}
+            aria-current={currentView === 'vibes' ? 'page' : undefined}
+            style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'vibes' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
           >
             VIBES
-          </span>
-          <span
+          </button>
+          <button
+            type="button"
             onClick={() => setCurrentView('party')}
-            style={{ cursor: 'pointer', color: currentView === 'party' ? 'var(--corporate-gold)' : 'inherit' }}
+            aria-current={currentView === 'party' ? 'page' : undefined}
+            style={{ background: 'transparent', border: 0, padding: 0, font: 'inherit', color: currentView === 'party' ? 'var(--corporate-gold)' : 'inherit' }}
             className="nav-link"
           >
             🎄 PARTY
-          </span>
+          </button>
           <button
             onClick={() => setPivoted(!pivoted)}
             className={chaosMode ? 'urgent-blink' : ''}
@@ -611,7 +621,12 @@ function App() {
                     <Flame size={18} /> Meet the New Arrivals
                   </button>
                   <button
-                    onClick={() => setShowPressRelease(true)}
+                    ref={pressReleaseTriggerRef}
+                    aria-haspopup="dialog"
+                    onClick={() => {
+                      pressReleaseRef.current?.showModal();
+                      pressReleaseCloseRef.current?.focus();
+                    }}
                     style={{ background: 'transparent', color: 'white', border: '2px solid white', padding: '1rem 2rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
                     <Newspaper size={18} /> The Sultry Pivot
@@ -621,69 +636,75 @@ function App() {
             </header>
 
             {/* Press Release Modal */}
-            <AnimatePresence>
-              {showPressRelease && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}
-                  onClick={() => setShowPressRelease(false)}
+            <dialog
+              ref={pressReleaseRef}
+              aria-labelledby="press-release-title"
+              className="glass-card press-release-dialog"
+              onClose={() => pressReleaseTriggerRef.current?.focus()}
+              onClick={event => {
+                if (event.target !== event.currentTarget) return;
+                const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+                if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+                  event.currentTarget.close();
+                }
+              }}
+              onKeyDown={event => {
+                // Close is the only interactive control in this dialog.
+                if (event.key === 'Tab') {
+                  event.preventDefault();
+                  pressReleaseCloseRef.current?.focus();
+                }
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
+                <div className="badge" style={{ background: '#ff4d4d', color: 'white' }}>PRESS RELEASE (DAN HAS OBJECTIONS)</div>
+                <button
+                  ref={pressReleaseCloseRef}
+                  type="button"
+                  aria-label="Close press release"
+                  onClick={() => pressReleaseRef.current?.close()}
+                  style={{ background: 'transparent', color: 'var(--corporate-light)', padding: '0.5rem', flexShrink: 0 }}
                 >
-                  <motion.div
-                    initial={{ scale: 0.8, y: 50 }}
-                    animate={{ scale: 1, y: 0 }}
-                    exit={{ scale: 0.8, y: 50 }}
-                    className="glass-card"
-                    style={{ maxWidth: '800px', maxHeight: '90vh', overflow: 'auto', background: 'var(--corporate-navy)', border: '2px solid var(--corporate-gold)' }}
-                    onClick={e => e.stopPropagation()}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                      <div className="badge" style={{ background: '#ff4d4d', color: 'white' }}>PRESS RELEASE (DAN HAS OBJECTIONS)</div>
-                      <button onClick={() => setShowPressRelease(false)} style={{ background: 'transparent', padding: '0.5rem' }}>
-                        <X size={20} />
-                      </button>
-                    </div>
-                    <h2 className="synergy-text" style={{ fontSize: '1.6rem', marginBottom: '1.5rem' }}>
-                      A. BETTANY GLOBAL ANNOUNCES "OPERATION SULTRY SYNERGY"
-                    </h2>
-                    <p style={{ color: 'var(--corporate-gray)', marginBottom: '1rem', fontSize: '0.9rem' }}>
-                      SLOUGH, UNITED KINGDOM — FOR IMMEDIATE RELEASE (AGAINST DAN'S ADVICE) — 25 December 2026
-                    </p>
-                    <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-                      In what Head of Strategy Neil Taylor described as "desperate times calling for desperately attractive measures," A. Bettany Global Inc. today announced its pivot to <strong style={{ color: 'var(--corporate-gold)' }}>Sultry Synergy</strong>—a bold new strategic direction that Neil himself characterised as "sex sells, but make it consulting."
-                    </p>
-                    <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-                      "The agency space has become cutthroat," explained CEO Aaron Bettany, pausing dramatically mid-sentence while gazing into the middle distance. "We needed to differentiate. We needed to... <em>smoulder</em>."
-                    </p>
-                    <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-                      The rebrand includes the appointment of <strong style={{ color: 'var(--corporate-gold)' }}>Riccardo Leech</strong> and <strong style={{ color: 'var(--corporate-gold)' }}>Emma Leech</strong>, hired specifically for their "fragrance campaign energy" following a recruitment process Aaron describes as "visionary" and Lisa describes as "deeply concerning."
-                    </p>
-                    <div style={{ background: 'rgba(197, 160, 89, 0.1)', padding: '1.5rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
-                      <p style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--corporate-gold)' }}>Key Pillars of Operation Sultry Synergy:</p>
-                      <ul style={{ listStyle: 'none', padding: 0, lineHeight: 2 }}>
-                        <li>• All meetings now described as "intimate stakeholder encounters"</li>
-                        <li>• Mandatory slow-motion entrances for client presentations</li>
-                        <li>• Fog machines deployed (location: Lisa keeps hiding them)</li>
-                        <li>• Roll-necks encouraged; ties considered "too restrained"</li>
-                        <li>• The phrase "Come... to Synergy" approved for all marketing</li>
-                      </ul>
-                    </div>
-                    <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
-                      Compliance Officer Dan Dawson has filed 47 formal objections to various elements of the rebrand. CFO Katrina Dawson, currently on sabbatical in Greece, has sent four postcards in response, each containing variations of the word "NO" in increasingly large handwriting.
-                    </p>
-                    <div style={{ background: 'rgba(255, 77, 77, 0.1)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', borderLeft: '3px solid #ff4d4d' }}>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--corporate-gray)' }}>
-                        <strong>LEGAL DISCLAIMER (Added by Dan):</strong> This press release is aspirational in nature. Any smouldering is non-contractual. The company does not guarantee allure. All slow-motion hair flicks are voluntary. HR has been notified.
-                      </p>
-                    </div>
-                    <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem' }}>
-                      For media enquiries, please contact Neil Taylor, who will respond in a low, strategic murmur.
-                    </p>
-                  </motion.div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  <X size={20} />
+                </button>
+              </div>
+              <h2 id="press-release-title" className="synergy-text" style={{ fontSize: '1.6rem', marginBottom: '1.5rem' }}>
+                A. BETTANY GLOBAL ANNOUNCES "OPERATION SULTRY SYNERGY"
+              </h2>
+              <p style={{ color: 'var(--corporate-gray)', marginBottom: '1rem', fontSize: '0.9rem' }}>
+                SLOUGH, UNITED KINGDOM — FOR IMMEDIATE RELEASE (AGAINST DAN'S ADVICE) — 25 December 2026
+              </p>
+              <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
+                In what Head of Strategy Neil Taylor described as "desperate times calling for desperately attractive measures," A. Bettany Global Inc. today announced its pivot to <strong style={{ color: 'var(--corporate-gold)' }}>Sultry Synergy</strong>—a bold new strategic direction that Neil himself characterised as "sex sells, but make it consulting."
+              </p>
+              <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
+                "The agency space has become cutthroat," explained CEO Aaron Bettany, pausing dramatically mid-sentence while gazing into the middle distance. "We needed to differentiate. We needed to... <em>smoulder</em>."
+              </p>
+              <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
+                The rebrand includes the appointment of <strong style={{ color: 'var(--corporate-gold)' }}>Riccardo Leech</strong> and <strong style={{ color: 'var(--corporate-gold)' }}>Emma Leech</strong>, hired specifically for their "fragrance campaign energy" following a recruitment process Aaron describes as "visionary" and Lisa describes as "deeply concerning."
+              </p>
+              <div style={{ background: 'rgba(197, 160, 89, 0.1)', padding: '1.5rem', borderRadius: '8px', marginBottom: '1.5rem' }}>
+                <p style={{ fontWeight: 700, marginBottom: '1rem', color: 'var(--corporate-gold)' }}>Key Pillars of Operation Sultry Synergy:</p>
+                <ul style={{ listStyle: 'none', padding: 0, lineHeight: 2 }}>
+                  <li>• All meetings now described as "intimate stakeholder encounters"</li>
+                  <li>• Mandatory slow-motion entrances for client presentations</li>
+                  <li>• Fog machines deployed (location: Lisa keeps hiding them)</li>
+                  <li>• Roll-necks encouraged; ties considered "too restrained"</li>
+                  <li>• The phrase "Come... to Synergy" approved for all marketing</li>
+                </ul>
+              </div>
+              <p style={{ marginBottom: '1.5rem', lineHeight: 1.8 }}>
+                Compliance Officer Dan Dawson has filed 47 formal objections to various elements of the rebrand. CFO Katrina Dawson, currently on sabbatical in Greece, has sent four postcards in response, each containing variations of the word "NO" in increasingly large handwriting.
+              </p>
+              <div style={{ background: 'rgba(255, 77, 77, 0.1)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem', borderLeft: '3px solid #ff4d4d' }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--corporate-gray)' }}>
+                  <strong>LEGAL DISCLAIMER (Added by Dan):</strong> This press release is aspirational in nature. Any smouldering is non-contractual. The company does not guarantee allure. All slow-motion hair flicks are voluntary. HR has been notified.
+                </p>
+              </div>
+              <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem' }}>
+                For media enquiries, please contact Neil Taylor, who will respond in a low, strategic murmur.
+              </p>
+            </dialog>
 
             {/* Dashboard Section */}
             <section>
@@ -715,6 +736,8 @@ function App() {
                 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
                   <h2 className="synergy-text" style={{ fontSize: '2rem', margin: 0 }}>Organisational Structure</h2>
                   <button
+                    type="button"
+                    aria-label="Switch organisational chart view"
                     onClick={cycleOrgChart}
                     style={{ background: 'transparent', border: '1px solid var(--corporate-gold)', padding: '0.5rem', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                   >
@@ -791,7 +814,7 @@ function App() {
               <p style={{ textAlign: 'center', marginBottom: '3rem', color: 'var(--corporate-gray)' }}>
                 "Sultry Title" in brackets. Some are more committed to the bit than others.
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', maxWidth: '1400px', margin: '0 auto' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '2rem', maxWidth: '1400px', margin: '0 auto' }}>
                 {TEAM.map((member, i) => (
                   <motion.div
                     key={i}
@@ -1016,7 +1039,7 @@ function App() {
 
             {/* Individual Profiles */}
             <section style={{ padding: '6rem 2rem' }}>
-              <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '3rem' }}>
+              <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(400px, 100%), 1fr))', gap: '3rem' }}>
                 {NEW_ARRIVALS.map((person, i) => (
                   <motion.div
                     key={i}
@@ -1080,7 +1103,7 @@ function App() {
 
             {/* Wine Moment - Perfume Ad Energy */}
             <section style={{ background: 'var(--corporate-blue)', padding: '4rem 2rem' }}>
-              <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem', alignItems: 'center' }}>
+              <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '3rem', alignItems: 'center' }}>
                 <div>
                   <Wine size={48} color="var(--corporate-gold)" style={{ marginBottom: '1rem' }} />
                   <h3 className="synergy-text" style={{ fontSize: '2rem', marginBottom: '1rem' }}>The Sommelier of Seduction Strategy</h3>
@@ -1298,11 +1321,13 @@ function App() {
       </AnimatePresence>
 
       {/* AI Copilot Widget */}
-      <div style={{ position: 'fixed', bottom: '2rem', right: '2rem', zIndex: 1000 }}>
+      <div style={{ position: 'fixed', bottom: 'clamp(0.5rem, 4vh, 2rem)', right: 'clamp(0.5rem, 4vw, 2rem)', zIndex: 1000 }}>
         {!showCopilot ? (
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            type="button"
+            aria-label="Open Bettany Copilot chat"
             onClick={() => setShowCopilot(true)}
             style={{
               width: '60px',
@@ -1325,28 +1350,32 @@ function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             className="glass-card"
             style={{
-              width: '350px',
-              maxHeight: '500px',
+              width: 'min(350px, calc(100vw - 2 * clamp(0.5rem, 4vw, 2rem)))',
+              maxHeight: 'min(500px, calc(100dvh - 2 * clamp(0.5rem, 4vh, 2rem)))',
+              display: 'flex',
+              flexDirection: 'column',
               padding: 0,
               overflow: 'hidden',
               border: '2px solid var(--corporate-gold)',
               background: 'var(--corporate-navy)'
             }}
           >
-            <div style={{ padding: '1rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', flexShrink: 0, flexWrap: 'wrap', gap: '0.25rem 0.5rem', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', flex: '1 1 0', minWidth: 0, flexWrap: 'wrap', alignItems: 'center', gap: '0.25rem 0.5rem' }}>
                 <Bot size={20} color="var(--corporate-gold)" />
                 <span style={{ fontWeight: 700 }}>Bettany Copilot™</span>
                 <span className="badge" style={{ fontSize: '0.6rem', padding: '0.15rem 0.4rem', background: '#ff4d4d', color: 'white' }}>SULTRY</span>
               </div>
               <button
+                type="button"
+                aria-label="Close Bettany Copilot chat"
                 onClick={() => setShowCopilot(false)}
-                style={{ background: 'transparent', padding: '0.25rem', border: 'none' }}
+                style={{ background: 'transparent', color: 'var(--corporate-light)', padding: '0.25rem', border: 'none', flexShrink: 0 }}
               >
                 <X size={18} />
               </button>
             </div>
-            <div style={{ height: '300px', overflowY: 'auto', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div style={{ flex: '0 1 300px', minHeight: 0, overflowY: 'auto', padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {copilotMessages.length === 0 && (
                 <div style={{ textAlign: 'center', color: 'var(--corporate-gray)', fontSize: '0.85rem', marginTop: '2rem' }}>
                   <Flame size={32} color="var(--corporate-gold)" style={{ marginBottom: '1rem' }} />
@@ -1365,6 +1394,7 @@ function App() {
                     padding: '0.75rem 1rem',
                     borderRadius: '12px',
                     maxWidth: '85%',
+                    overflowWrap: 'anywhere',
                     fontSize: '0.85rem'
                   }}
                 >
@@ -1373,15 +1403,17 @@ function App() {
               ))}
               <div ref={copilotEndRef} />
             </div>
-            <div style={{ padding: '1rem', borderTop: '1px solid var(--glass-border)', display: 'flex', gap: '0.5rem' }}>
+            <div style={{ padding: '0.75rem 1rem', borderTop: '1px solid var(--glass-border)', display: 'flex', flexShrink: 0, gap: '0.5rem' }}>
               <input
                 type="text"
                 value={copilotInput}
                 onChange={e => setCopilotInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleCopilotSubmit()}
                 placeholder="Ask about allure..."
+                aria-label="Chat message"
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   background: 'var(--glass)',
                   border: '1px solid var(--glass-border)',
                   borderRadius: '8px',
@@ -1391,8 +1423,10 @@ function App() {
                 }}
               />
               <button
+                type="button"
+                aria-label="Send message"
                 onClick={handleCopilotSubmit}
-                style={{ padding: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{ padding: '0.75rem', display: 'flex', flexShrink: 0, alignItems: 'center', justifyContent: 'center' }}
               >
                 <Send size={16} />
               </button>
