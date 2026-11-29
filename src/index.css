@@ -430,6 +430,20 @@ button:hover {
   text-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
 }
 
+/* Campaign Video Styles */
+.campaign-video-container {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.campaign-video-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 40px -10px rgba(197, 160, 89, 0.4);
+}
+
+.campaign-video-container video {
+  cursor: pointer;
+}
+
 /* Pulsing heart/flame effect */
 @keyframes pulse-glow {
   0%, 100% {
@@ -606,6 +620,10 @@ button:focus-visible {
 
   .arrival-photo {
     height: clamp(230px, 74vw, 350px);
+  }
+
+  .campaign-video-container video {
+    max-height: 400px;
   }
 
   .press-release-dialog {

@@ -38,8 +38,185 @@ import {
   Camera,
   Heart,
   Wind,
-  Droplets
+  Droplets,
+  Volume2,
+  VolumeX,
+  Play
 } from 'lucide-react';
+
+// ============================================
+// PERFUME AD VIDEO COMPONENT
+// ============================================
+
+interface CampaignVideoProps {
+  src: string;
+  poster: string;
+  title: string;
+  tagline: string;
+  fragranceName: string;
+}
+
+function CampaignVideo({ src, poster, title, tagline, fragranceName }: CampaignVideoProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  return (
+    <div className="campaign-video-container" style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', border: '2px solid var(--corporate-gold)', background: '#000' }}>
+      {/* Perfume ad overlay text */}
+      <div style={{ 
+        position: 'absolute', 
+        top: 0, 
+        left: 0, 
+        right: 0, 
+        padding: '1rem',
+        background: 'linear-gradient(to bottom, rgba(0,0,0,0.7), transparent)',
+        zIndex: 10,
+        pointerEvents: 'none'
+      }}>
+        <p style={{ 
+          color: 'var(--corporate-gold)', 
+          fontSize: '0.65rem', 
+          letterSpacing: '3px', 
+          marginBottom: '0.25rem',
+          textTransform: 'uppercase'
+        }}>
+          A. BETTANY GLOBAL PRESENTS
+        </p>
+        <p style={{ 
+          color: 'white', 
+          fontSize: '1rem', 
+          fontWeight: 700,
+          fontStyle: 'italic'
+        }}>
+          {fragranceName}
+        </p>
+      </div>
+
+      {/* Video */}
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{ 
+          width: '100%', 
+          display: 'block',
+          aspectRatio: '9/16',
+          objectFit: 'cover',
+          maxHeight: '500px'
+        }}
+        onClick={togglePlay}
+      />
+
+      {/* Bottom overlay with tagline and controls */}
+      <div style={{ 
+        position: 'absolute', 
+        bottom: 0, 
+        left: 0, 
+        right: 0, 
+        padding: '1.5rem 1rem 1rem',
+        background: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
+        zIndex: 10
+      }}>
+        <p style={{ 
+          color: 'white', 
+          fontSize: '0.9rem', 
+          fontStyle: 'italic',
+          marginBottom: '0.5rem'
+        }}>
+          "{tagline}"
+        </p>
+        <p style={{ 
+          color: 'var(--corporate-gold)', 
+          fontSize: '0.75rem',
+          letterSpacing: '2px'
+        }}>
+          {title}
+        </p>
+      </div>
+
+      {/* Play/Pause indicator */}
+      {!isPlaying && (
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          background: 'rgba(0,0,0,0.6)',
+          borderRadius: '50%',
+          padding: '1rem',
+          zIndex: 15
+        }}>
+          <Play size={32} color="white" fill="white" />
+        </div>
+      )}
+
+      {/* Mute/Unmute button */}
+      <button
+        onClick={(e) => { e.stopPropagation(); toggleMute(); }}
+        style={{
+          position: 'absolute',
+          bottom: '4.5rem',
+          right: '1rem',
+          background: 'rgba(0,0,0,0.6)',
+          border: '1px solid var(--corporate-gold)',
+          borderRadius: '50%',
+          padding: '0.5rem',
+          cursor: 'pointer',
+          zIndex: 20,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+        title={isMuted ? 'Click to unmute' : 'Click to mute'}
+      >
+        {isMuted ? (
+          <VolumeX size={18} color="var(--corporate-gold)" />
+        ) : (
+          <Volume2 size={18} color="var(--corporate-gold)" />
+        )}
+      </button>
+
+      {/* Tap to unmute hint */}
+      {isMuted && (
+        <div style={{
+          position: 'absolute',
+          bottom: '4.5rem',
+          right: '3.5rem',
+          background: 'rgba(0,0,0,0.7)',
+          padding: '0.25rem 0.5rem',
+          borderRadius: '4px',
+          zIndex: 20
+        }}>
+          <p style={{ color: 'white', fontSize: '0.6rem', margin: 0 }}>Tap for sound</p>
+        </div>
+      )}
+    </div>
+  );
+}
 
 // ============================================
 // TEAM DATA - 2026 "SULTRY PIVOT" EDITION
@@ -1032,30 +1209,69 @@ function BettanySite() {
               </motion.div>
             </header>
 
-            {/* Power Couple Hero - Perfume Ad Style */}
-            <section className="full-bleed-section" style={{ padding: '0' }}>
-              <div style={{ position: 'relative', maxWidth: '1400px', margin: '0 auto' }}>
-                <img
-                  src="/team/leech/couple_ballroom.jpg"
-                  alt="Riccardo and Emma Leech - The Arrivals"
-                  style={{ width: '100%', height: '500px', objectFit: 'cover', objectPosition: 'top', filter: 'brightness(0.8) contrast(1.1)' }}
-                />
-                <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '3rem 2rem', background: 'linear-gradient(to top, rgba(10, 25, 47, 1), transparent)' }}>
-                  <div style={{ maxWidth: '800px' }}>
-                    <p style={{ color: 'var(--corporate-gold)', fontWeight: 700, letterSpacing: '4px', marginBottom: '1rem', fontSize: '0.85rem' }}>
-                      A. BETTANY GLOBAL PRESENTS
-                    </p>
-                    <h2 className="synergy-text" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>
-                      DESIRE by Leech
-                    </h2>
-                    <p style={{ fontSize: '1.2rem', color: 'var(--corporate-light)', fontStyle: 'italic' }}>
-                      From kitchen hoodie to ballroom glamour in 9 seconds. That's not just a glow-up—that's a fragrance campaign.
-                    </p>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--corporate-gray)', marginTop: '1rem' }}>
-                      (The video is now mandatory in onboarding. HR did not approve this. HR was overruled.)
-                    </p>
-                  </div>
+            {/* Campaign Videos - Perfume Ad Style */}
+            <section style={{ padding: '4rem 2rem', background: 'var(--corporate-blue)' }}>
+              <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+                  <p style={{ color: 'var(--corporate-gold)', fontWeight: 700, letterSpacing: '4px', marginBottom: '1rem', fontSize: '0.85rem' }}>
+                    A. BETTANY GLOBAL PRESENTS
+                  </p>
+                  <h2 className="synergy-text" style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>
+                    The Campaign Films
+                  </h2>
+                  <p style={{ fontSize: '1.1rem', color: 'var(--corporate-gray)', fontStyle: 'italic', maxWidth: '600px', margin: '0 auto' }}>
+                    Two fragrance adverts that will revolutionise consulting. Mandatory viewing in onboarding. HR was not consulted.
+                  </p>
                 </div>
+                
+                <div style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', 
+                  gap: '2rem',
+                  justifyItems: 'center'
+                }}>
+                  {/* Glow-Up Campaign Video */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    style={{ width: '100%', maxWidth: '400px' }}
+                  >
+                    <CampaignVideo
+                      src="/team/leech/glow-up-couple.mp4"
+                      poster="/team/leech/glow-up-couple-poster.jpg"
+                      title="EMMA & RICCARDO LEECH"
+                      tagline="From kitchen to boardroom in 9 seconds"
+                      fragranceName="DESIRE by Leech"
+                    />
+                    <p style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.85rem', color: 'var(--corporate-gray)' }}>
+                      The transformation that launched a thousand rebrands
+                    </p>
+                  </motion.div>
+
+                  {/* Wine Sommelier Campaign Video */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                    style={{ width: '100%', maxWidth: '400px' }}
+                  >
+                    <CampaignVideo
+                      src="/team/leech/wine-sommelier.mp4"
+                      poster="/team/leech/wine-sommelier-poster.jpg"
+                      title="RICCARDO LEECH"
+                      tagline="Disrupt your senses"
+                      fragranceName="RICCARDO Pour Homme"
+                    />
+                    <p style={{ textAlign: 'center', marginTop: '1rem', fontSize: '0.85rem', color: 'var(--corporate-gray)' }}>
+                      The sommelier of seduction strategy
+                    </p>
+                  </motion.div>
+                </div>
+
+                <p style={{ textAlign: 'center', marginTop: '2rem', fontSize: '0.75rem', color: 'var(--corporate-gray)' }}>
+                  🔇 Tap videos for sound • Dan has filed an objection about the music rights
+                </p>
               </div>
             </section>
 
@@ -1125,32 +1341,21 @@ function BettanySite() {
               </div>
             </section>
 
-            {/* Wine Moment - Perfume Ad Energy */}
-            <section style={{ background: 'var(--corporate-blue)', padding: '4rem 2rem' }}>
-              <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '3rem', alignItems: 'center' }}>
-                <div>
-                  <Wine size={48} color="var(--corporate-gold)" style={{ marginBottom: '1rem' }} />
-                  <h3 className="synergy-text" style={{ fontSize: '2rem', marginBottom: '1rem' }}>The Sommelier of Seduction Strategy</h3>
-                  <p style={{ fontSize: '1.1rem', marginBottom: '1.5rem' }}>
-                    Riccardo believes that every great business decision starts with a meaningful swirl of the glass, a lingering pause, and a whispered "notes of disruption."
+            {/* Testimonial Quote Section */}
+            <section style={{ background: 'rgba(197, 160, 89, 0.05)', padding: '4rem 2rem', textAlign: 'center' }}>
+              <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+                <Wine size={48} color="var(--corporate-gold)" style={{ marginBottom: '1.5rem' }} />
+                <blockquote style={{ marginBottom: '1.5rem' }}>
+                  <p style={{ fontSize: '1.5rem', fontStyle: 'italic', color: 'var(--corporate-light)', lineHeight: 1.6 }}>
+                    "Uncle James taught me that deals are closed over drinks. I taught him that drinks should be gazed at intensely first. The slow-motion wine swirl isn't showing off—it's strategic patience."
                   </p>
-                  <p style={{ color: 'var(--corporate-gold)', fontStyle: 'italic', marginBottom: '1rem' }}>
-                    "Uncle James taught me that deals are closed over drinks. I taught him that drinks should be gazed at intensely first."
-                  </p>
-                  <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem' }}>
-                    — Riccardo Leech, while doing the slow-motion wine swirl
-                  </p>
-                </div>
-                <div style={{ position: 'relative' }}>
-                  <img
-                    src="/team/leech/riccardo_wine.jpg"
-                    alt="Riccardo enjoying strategic wine"
-                    style={{ width: '100%', borderRadius: '12px', border: '2px solid var(--corporate-gold)' }}
-                  />
-                  <div className="badge" style={{ position: 'absolute', bottom: '1rem', right: '1rem', background: 'var(--corporate-gold)', color: 'var(--corporate-navy)', fontSize: '0.75rem' }}>
-                    "Disrupt Your Senses"
-                  </div>
-                </div>
+                </blockquote>
+                <p style={{ color: 'var(--corporate-gold)', fontWeight: 700 }}>
+                  — Riccardo Leech, Chief Disruption Officer
+                </p>
+                <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+                  (James has requested we note that his networking predates Riccardo's birth)
+                </p>
               </div>
             </section>
 
