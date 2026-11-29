@@ -16,7 +16,7 @@ window.ABG = (function () {
     manifesto: [
       "For twenty years we sold thinking.",
       "Then thinking became free.",
-      "So we asked what we have that a server farm on the Slough Trading Estate does not.",
+      "So we asked what we have that a server in a shed off the A500 does not.",
       "The answer was bodies. Mostly over forty. Mostly lukewarm. But ours.",
       "AI can write the strategy. It cannot wear the roll-neck."
     ],
@@ -245,7 +245,7 @@ window.ABG = (function () {
       lines: [
         "Sam will do whatever it takes to stay on top. She has read that sentence back and stands by it.",
         "She has held the same position for six years and will not be moved off it by anyone, least of all a couple with a ring light.",
-        "Her best post is still ‘Come… to Slough.’ Reach was huge. Arrivals were zero. She blames Aaron.",
+        "Her best post is still ‘Come… to Stoke.’ Reach was huge. Arrivals were zero. She blames Aaron.",
         "Sam wants her husband in the big chair and has a nine-point plan to get him there. Seven of the points are legal. One involves the fog machine.",
         "She has started bringing Aaron coffee. Aaron has started having it tested.",
         "Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know.",
@@ -257,9 +257,9 @@ window.ABG = (function () {
         "“{Q}” is now part of Sam’s plan. You do not want to be part of Sam’s plan. You’re in it. Smile."
       ],
       steps: ["Sam is doing whatever it takes", "Adding “{q}” to the nine-point plan"],
-      frag: { name: "AMBITION", kind: "Eau de Slough", notes: ["A peach emoji", "James’s name on Aaron’s door, in pencil", "Whatever it takes"] },
+      frag: { name: "AMBITION", kind: "Eau de Hanley", notes: ["A peach emoji", "James’s name on Aaron’s door, in pencil", "Whatever it takes"] },
       bio: { prompt: "My most controversial opinion", answer: "Aaron looks tired. Someone should step in." },
-      phone: { number: "0898 COME-2-SLOUGH", pitch: "“I’m going to say it, and then we’re both going to sit with it.”" },
+      phone: { number: "0898 COME-2-STOKE", pitch: "“I’m going to say it, and then we’re both going to sit with it.”" },
       sticker: { was: "£650 a day", now: "45p", note: "Reduced four times. Refuses to leave the shelf." },
       sign: "WHATEVER IT TAKES · ENQUIRE WITHIN",
       replacedBy: "An eleven-word prompt. She found the prompt and is now its line manager."
@@ -335,7 +335,7 @@ window.ABG = (function () {
       ],
       tpl: [
         "Pete heard “{q}” and said ‘ooh, matron’. It is 2026. We have apologised to you by email. [HR]",
-        "In 1987 Pete did “{q}” on a photocopier in Reading. The photocopier was never found. ████ still asks after it.",
+        "In 1987 Pete did “{q}” on a photocopier in Hanley. The photocopier was never found. ████ still asks after it.",
         "Pete wants to know if “{q}” is being recorded. Is this being recorded. Who’s that. He’s leaving. [IT IS BEING RECORDED]"
       ],
       steps: ["Keeping Pete away from “{q}”", "Pete is asking if this is being recorded"],
@@ -364,7 +364,7 @@ window.ABG = (function () {
       { label: "On thin ice since 2017", note: "Non-executive. Look, don’t touch.", ids: ["pete"] }
     ],
     /* The truth: it is not a company, it is six marriages. Use this. */
-    couplesLine: "A. Bettany Global is not a company. It is six marriages sharing one Wi-Fi password.",
+    couplesLine: "Six towns. Six marriages. One Wi-Fi password. A. Bettany Global is not a company, it is Stoke-on-Trent with a logo.",
     couples: [
       { ids: ["riccardo", "emma"], name: "The Risers", note: "He’s the front. She’s the plan. Aaron thinks he hired one disruptor. He hired two, and the quiet one is winning." },
       { ids: ["aaron", "lisa"], name: "The Founders", note: "He has the title. She has the power. He has been told he can keep the title." },
@@ -374,7 +374,7 @@ window.ABG = (function () {
       { ids: ["dan", "katrina"], name: "The Transfer Budget", note: "She controls the money. He wants a new striker. It’s not going in." }
     ],
     rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. James sat on his perch for thirty years. Aaron hired Rich to knock him off it. One has the grip, one has the roll-neck. HR has removed the letter openers." },
-    extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)"],
+    extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)", "One oatcake (shared)"],
     restructure: "Press to restructure. Each press replaces one more human with whatever AI can do the job. Stop when you feel something."
   };
 
@@ -399,6 +399,8 @@ window.ABG = (function () {
     "PROCUREMENT ASKS IF WE CAN DO IT FOR LESS THAN THE ELECTRICITY. WE CAN",
     "NEIL: AGI IS TWO YEARS AWAY. NEIL HAS SAID THIS FOR SIX YEARS",
     "AGENCY OF THE YEAR WON BY A ZAP",
+    "A. BETTANY ‘GLOBAL’ CONFIRMS IT HAS NOW BEEN AS FAR AS STONE",
+    "BET365 BUILDS AI THAT DOES STRATEGY. STILL WON’T GIVE DAN HIS ACCOUNT BACK",
     "FOG MACHINE NOW HIGHEST-BILLING MEMBER OF STAFF",
     "HAYLEY HAS HAD ONE DRINK. CLEAR THE TABLES",
     "LINKEDIN POST ABOUT HUMAN CREATIVITY WRITTEN BY AI, LIKED BY AI, READ BY NOBODY",
@@ -408,7 +410,7 @@ window.ABG = (function () {
     "PETE’S LEGAL FEES OVERTAKE REVENUE. BARRISTER NAMED EMPLOYEE OF THE MONTH",
     "EMMA SAYS NOTHING. THREE PEOPLE MOVED",
     "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES SAW",
-    "COME… TO SLOUGH"
+    "COME… TO STOKE"
   ];
 
   var stats = [
@@ -418,14 +420,15 @@ window.ABG = (function () {
     { n: "14", l: "Billable hours this year. Dan did none of them." },
     { n: "2,100", l: "Fog machine hours this year" },
     { n: "£1.4m", l: "Legal fees, P. Nicholls. No findings. Several invoices." },
+    { n: "6", l: "Global offices: Hanley, Burslem, Tunstall, Longton, Fenton and Stoke" },
     { n: "0", l: "Dignity in stock" }
   ];
 
   var testimonials = [
-    { q: "I came for the price. I stayed because he wouldn’t let go of my hand.", by: "CMO, Reading" },
+    { q: "I came for the price. I stayed because he wouldn’t let go of my hand.", by: "CMO, Newcastle-under-Lyme (not Stoke, he’d like that noted)" },
     { q: "ChatGPT gave me a better strategy in nine seconds. It did not, however, call me ‘darling’.", by: "Head of Brand, mid-size insurer" },
     { q: "Deeply unprofessional. Renewed for three years.", by: "Procurement" },
-    { q: "I asked for a rate card and received a candle.", by: "Finance Director, Slough" }
+    { q: "I asked for a rate card and received a candle.", by: "Finance Director, Burslem" }
   ];
 
   var party = {
@@ -456,7 +459,7 @@ window.ABG = (function () {
     "Dimming the lights",
     "Card declined. Asking Katrina. It’s not going in",
     "Adding 1 × fog machine to basket",
-    "Asking a server in Slough to talk dirty. It wanted £0.003 and a Greggs",
+    "Asking a server in Stoke to talk dirty. It wanted £0.003 and an oatcake",
     "Hallucinating a testimonial"
   ];
 

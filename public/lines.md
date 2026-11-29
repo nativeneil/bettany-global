@@ -25,6 +25,8 @@ How it works:
 - He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.
 - He took his brother’s clients, his brother’s parking space and his brother’s chair. He says it isn’t personal. He says it wearing James’s cufflinks.
 - Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot and looked at James while he did it.
+- [stoke, potteries, hanley, local, where] Rich is the most sophisticated man in Stoke-on-Trent. He decants in Hanley. He has been asked to stop decanting in Hanley.
+- [oatcake, food, lunch, dinner, eat] Rich pairs an oatcake with a 2019 Malbec and unbroken eye contact. The woman at the oatcake shop has asked for him to be served by someone else.
 
 ## Emma
 
@@ -39,6 +41,7 @@ How it works:
 - Rich fronts the pitch. Emma decides who ends up underneath. He thinks it was his idea. She lets him think that, and most other things.
 - She went kitchen to ballroom in nine seconds and didn’t say a word. By the time anyone clapped she had three of the board in her pocket and one under her thumb.
 - People assume Lisa holds all the power. Lisa assumes that too. Emma has never corrected anyone. She just smiles and moves another piece.
+- [stoke, potteries, road, a500, where] Emma is like the D-road. You don’t notice her until you’re already going her way and you can’t get off.
 
 ## Aaron
 
@@ -54,6 +57,8 @@ How it works:
 - Aaron checks who’s behind him forty times a day. It’s usually James. Once it was a coat stand and he offered it equity.
 - He’s the face of the business. Lisa is the rest of the body, the brain and both hands.
 - Aaron sleeps with one eye open and one hand on the company seal. Lisa has asked him to stop bringing it to bed.
+- [global, international, stoke, world, where] Aaron put ‘Global’ in the name in 2011. The furthest the firm has ever been is Stone. He describes Stone as ‘an emerging market’.
+- [pottery, kiln, pot, wedgwood, stoke] Aaron says the firm is like a bottle kiln: historic, full of hot air, and Grade II listed so nobody can knock it down. Not even James.
 
 ## Lisa
 
@@ -68,6 +73,7 @@ How it works:
 - She’s on top of everything. Operations, people, the fog machine. Nobody else has been on top of anything since 2023.
 - Lisa lets Aaron think he’s in charge. It’s the kindest thing anyone does in this building, and she does it nightly.
 - She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact.
+- [fire, sack, redundancy, pottery, kiln, stoke] Lisa lets people go the way Stoke fires a plate: twice, at twelve hundred degrees, and they come out harder.
 
 ## Neil
 
@@ -83,6 +89,8 @@ How it works:
 - Neil doesn’t drink. At the offsite he took a ‘heroic dose’ and tried to merge with the Q3 forecast. They were found together in the hot tub.
 - He follows Elon’s every word. He named his standing desk after a rocket. It also goes up without warning and comes down in pieces.
 - Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes.
+- [stoke, potteries, hanley, silicon, tech, ai, where] Neil calls Hanley ‘Silicon Kiln’. He has pitched Festival Park as the Bay Area with a Nando’s. He did the pitch barefoot.
+- [oatcake, food, mushroom, lunch] Neil had a ‘heroic dose’ and then an oatcake with cheese and bacon. He says the oatcake was the more spiritual experience and nobody in Stoke disagreed.
 
 ## Angelique
 
@@ -97,6 +105,8 @@ How it works:
 - Her wellness retreat promises a deep release. Katrina confirms that what gets released is £4,000 a head.
 - Angelique can tell when you’re holding tension in your lower quarter. It’s Q4. It’s always Q4.
 - She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask.
+- [stoke, potteries, trentham, garden, retreat, where] Angelique runs the retreat at Trentham Gardens. Forty people lying down by the lake, breathing. The monkeys in the forest have complained.
+- [pottery, clay, wheel, hands, kiln] Angelique does pottery as therapy. She says wet clay responds to a firm, slow hand. Three of the board have stopped coming. Two have started.
 
 ## Hayley
 
@@ -113,6 +123,8 @@ How it works:
 - She puts out fires all day. At 9pm she starts them. She would like both sentences struck from a record she can’t remember making.
 - She’s married to Pete and is still the one HR worries about in December.
 - [legal, lawyer, pete, cost] Hayley knows Pete’s barrister by first name. They do a Secret Santa. She got him a highlighter.
+- [stoke, hanley, night, drink, party, robbie, music, sing] One prosecco and Hayley is on a table in Hanley doing all of ‘Angels’. Robbie is from Stoke. She says that makes it civic duty.
+- [duck, stoke, hello, hi, hey] Sober, Hayley says ‘good morning’. After one drink it’s ‘ay up duck’ to the client, the client’s wife and a bollard.
 
 ## James
 
@@ -130,6 +142,8 @@ How it works:
 - The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.
 - James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.
 - Asked directly, James says he doesn’t like labels. He likes retainers. He’ll be whatever the room is buying.
+- [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip. Rich’s was 3D printed in a week and James would like that noted.
+- [football, vale, stoke, city, team] James is Port Vale. Rich is Stoke City. Christmas dinner is held at a neutral ground.
 
 ## Sam
 
@@ -140,11 +154,13 @@ How it works:
 - [ai, agent, robot, prompt, gpt] Sam has befriended the AI. She brings it compliments and a copy of Aaron’s calendar.
 - Sam will do whatever it takes to stay on top. She has read that sentence back and stands by it.
 - She has held the same position for six years and will not be moved off it by anyone, least of all a couple with a ring light.
-- Her best post is still ‘Come… to Slough.’ Reach was huge. Arrivals were zero. She blames Aaron.
+- Her best post is still ‘Come… to Stoke.’ Reach was huge. Arrivals were zero. She blames Aaron.
 - Sam wants her husband in the big chair and has a nine-point plan to get him there. Seven of the points are legal. One involves the fog machine.
 - She has started bringing Aaron coffee. Aaron has started having it tested.
 - Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know.
 - James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement.
+- [stoke, potteries, slogan, social, post, tourism] Sam has a new line for the city: ‘Stoke. We’ll show you our bottle ovens.’ The council has asked her to stop. Reach was huge.
+- [pottery, plate, bottom, backstamp] Sam turns every person over to check what’s stamped on the bottom, like a proper Stokie with a plate. Then she decides if they’re seconds.
 
 ## Katrina
 
@@ -161,6 +177,8 @@ How it works:
 - She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football.
 - [legal, lawyer, pete, cost, budget, money] Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up.
 - [legal, pete, cheap, cheaper, price] Katrina worked out it would be cheaper to buy Pete a time machine than to keep defending him in this decade. She has asked Neil for a quote.
+- [pottery, plate, bottom, stoke, invoice, cost, price] Katrina turns every invoice over and checks the bottom, like any Stokie with a plate. If it doesn’t say what she wants, it goes in the seconds bin with Aaron’s ideas.
+- [oatcake, lunch, food, expense, budget] The entire entertainment budget is twelve oatcakes and they’re to be shared. Katrina counted them. She’ll count them again after.
 
 ## Dan
 
@@ -177,11 +195,14 @@ How it works:
 - He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.
 - Every Sunday he stands on a touchline telling grown men to get tighter. Katrina won’t fund the long coat.
 - [legal, lawyer, pete, compliance] Dan is Head of Compliance. Pete’s file is the only one he has ever opened. He closed it again and went back to fantasy football.
+- [football, stoke, city, vale, trial, team, match] Dan had a trial at Port Vale. Port Vale have no record of it. Stoke City have a record of it and would rather not discuss it.
+- [bet, bet365, gamble, odds, fantasy, football, stoke] Dan lives a mile from bet365 and has made them a great deal of money. He calls this ‘supporting local business’. Katrina calls it clause one of the prenup.
+- [wet, cold, rain, tuesday, night, stoke] Dan asks every new starter the same thing: can they do it on a wet Tuesday night in Stoke. Most of them just wanted to know where the kitchen is.
 
 ## Pete
 
 - Pete heard “{q}” and said ‘ooh, matron’. It is 2026. We have apologised to you by email. [HR]
-- In 1987 Pete did “{q}” on a photocopier in Reading. The photocopier was never found. ████ still asks after it.
+- In 1987 Pete did “{q}” on a photocopier in Hanley. The photocopier was never found. ████ still asks after it.
 - Pete wants to know if “{q}” is being recorded. Is this being recorded. Who’s that. He’s leaving. [IT IS BEING RECORDED]
 - [ai, agent, robot, gpt] Pete doesn’t trust anything that keeps a record. He has asked if the AI can be taken for a pint and persuaded to forget. [HR SAYS NO]
 - [party, christmas, photo] Pete has one rule for the party: no photographs. He’ll be behind a pillar. Wave at the pillar.
@@ -198,6 +219,8 @@ How it works:
 - [legal, lawyer, retainer, client] We keep a law firm on retainer for Pete. It is the only retainer we have left. They send a Christmas hamper. ████████ is on the card.
 - [cheap, cheaper, price, cost, legal] Pete says “{q}” would be cheaper than his last settlement meeting. Everything is cheaper than his last settlement meeting. [NO ADMISSION OF LIABILITY]
 - [legal, lawyer, accusation, hr] Nothing has ever been proved against Pete. It has cost £1.4 million for nothing to be proved. He calls that value for money.
+- [duck, stoke, hello, hi, hey, love] Pete calls everybody ‘duck’. It is the only thing HR will still let him call people. He has said it nine hundred times this week in case they take it away. [UNDER REVIEW]
+- [stoke, potteries, past, old, history, pit, pot] Pete misses when Stoke had pot banks, pits and no HR. He says you could see the smoke for miles and nobody could see anything else. [NOTED]
 
 ## Intro
 
@@ -225,6 +248,6 @@ How it works:
 - Dimming the lights
 - Card declined. Asking Katrina. It’s not going in
 - Adding 1 × fog machine to basket
-- Asking a server in Slough to talk dirty. It wanted £0.003 and a Greggs
+- Asking a server in Stoke to talk dirty. It wanted £0.003 and an oatcake
 - Hallucinating a testimonial
 
