@@ -859,7 +859,9 @@ function endDrag(e) {
 }
 deck.addEventListener('pointerup', endDrag);
 deck.addEventListener('pointercancel', endDrag);
-deck.addEventListener('lostpointercapture', function (e) { if (drag && drag.on && e.pointerId === drag.id) { var c = drag.c; drag = null; spring(c); } });
+/* Touch pointers are captured by the element first touched. Moving capture to the card fires
+   lostpointercapture on that element, which bubbles here: only react when the card itself loses it. */
+deck.addEventListener('lostpointercapture', function (e) { if (drag && drag.on && e.pointerId === drag.id && e.target === drag.c) { var c = drag.c; drag = null; spring(c); } });
 deck.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('more')) openProf();
