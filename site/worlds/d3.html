@@ -406,6 +406,7 @@
   .wbtn{right:auto;left:4%;top:62px}
   .ttf{font-size:min(calc(97cqw / (var(--cols) * var(--adv))),24px,max(16px,calc(100cqh / 18)))}
 }
+@container tv (max-height:420px){.osd{top:8px;left:10px;right:auto;text-align:left}.osd b{font-size:30px}.osd span{font-size:14px}}
 @container tv (max-height:640px){.cv .vo,.lt .rl{display:none}}
 @container tv (max-height:720px){#d3-t169 .mos{display:none}}
 @container tv (max-height:420px){
@@ -971,7 +972,9 @@ function setWho(id) {
   who = id || "";
   [].forEach.call(pick.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === who ? "true" : "false"); });
 }
-function rowH() { var r = t169.querySelector(".r:not(.hdr)"); return r ? r.offsetHeight : 20; }
+function rowH() { var r = t169.querySelector(".r:not(.hdr):not(.dh)"); return r ? r.offsetHeight : 20; }
+/* position inside the page's own scroller, measured from the layout (not offsetParent) */
+function relTop(el) { return el.getBoundingClientRect().top - pv169.getBoundingClientRect().top + pv169.scrollTop; }
 function srow(n) { return R(S("w", " P169 ") + (n ? S("g", "FOUND. " + n + (n === 1 ? " PAGE" : " SUB-PAGES")) : S("y", "SEARCHING ")) + '<span class="c" id="d3-ctr">' + (n ? "" : "100") + "</span>", "", "d3-srow"); }
 function stepRow(t) { return wrap(tx(t), WW - 2).map(function (l, j) { return R(S("m", j ? "   " : " > ") + S("g", l)); }).join(""); }
 function you(v) { return R(S("c", " YOU: ") + S("w", pad(tx(v), COLS - 7))); }
@@ -1020,7 +1023,7 @@ function search(v) {
     X(spinIv); roll169.textContent = "169";
     stepsEl.innerHTML = you(v) + srow(r.members.length);
     renderReply(r); say(r.intro);
-    pv169.scrollTop = Math.max(0, stepsEl.offsetTop - rowH());
+    toReply();
   })();
 }
 function send() { var v = inp.value.trim(); if (!v) { toInput(); return; } search(v); }
@@ -1037,7 +1040,9 @@ function gtick() {
 }
 inp.addEventListener("input", function () { inrow.classList.toggle("has", !!inp.value); });
 if (RM) ghost(ag.prompts[0]); else { ghost(""); I(gtick, 90); }
-function toInput() { pv169.scrollTop = Math.max(0, $("#d3-inrow").offsetTop - rowH() * 2); }
+function toInput() { pv169.scrollTop = Math.max(0, relTop(inrow) - rowH() * 2); }
+/* after a reply: on a tall picture keep the input in view (the reply sits below it); on a short one show the reply */
+function toReply() { pv169.scrollTop = pv169.clientHeight >= 520 ? Math.max(0, relTop(inrow) - rowH() * 2) : Math.max(0, relTop(stepsEl) - rowH()); }
 function newText() {
   inp.value = ""; inrow.classList.remove("has"); toInput();
   try { inp.focus({ preventScroll: true }); } catch (e) {}
@@ -1048,7 +1053,7 @@ function goAgent(text, id) {
   if (dead) return;
   setWho(id && A.member(id) ? id : "");
   closeGuide();
-  go(AGENT); unreveal(); toInput();
+  go(AGENT); unreveal(); pv169.scrollTop = 0;
   if (text) { inp.value = text; inrow.classList.add("has"); search(text); }
 }
 function subStep(d) { var sb = $("#d3-sub"); if (sb && subN > 1) stepDeck(sb, d); }

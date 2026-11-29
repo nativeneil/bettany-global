@@ -646,7 +646,7 @@ h2,h3,h4,p{margin:0}
   .scr{padding-top:10px;padding-bottom:16px}
   .disc{grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:10px}
   .dhead{display:none}
-  .deck{grid-column:1;grid-row:1;height:calc(100cqh - 124px);width:auto;max-width:none;aspect-ratio:3/4;margin:0}
+  .deck{grid-column:1;grid-row:1;height:calc(100cqh - 124px);width:clamp(320px,48cqw,420px);max-width:none;aspect-ratio:auto;margin:0}
   .acts{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:12px;width:auto}
   .ab span{display:none}
   .dock{grid-column:3}
@@ -655,9 +655,12 @@ h2,h3,h4,p{margin:0}
   .card .meta,.card .act,.card .reps,.card .pr{display:none}
   .scrim{padding:40px 12px 12px}
   .in{padding:14px}
-  .in .k,.in-l,.in-n,.in .sw{display:none}
-  .in h3{font-size:18px}
-  .cov{padding:0 14px;font-size:13px}
+  .in .k,.in-l,.in .sw,.cov-h{display:none}
+  .in h3{margin:0 0 10px;font-size:18px}
+  .cov{padding:0 14px;font-size:14px;white-space:nowrap}
+  .in-n{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .in-n button{justify-content:center;padding:0 6px;font-size:12px;line-height:1.1;text-align:center}
+  .in-n button::after{display:none}
   .stamp{top:12px;font-size:14px}.stamp.bin,.stamp.hrs{font-size:11px}
   .tp-hd{display:none}
   .fb-v{width:calc((100cqh - 132px) * 1.5 + 10px)}
