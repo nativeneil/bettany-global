@@ -12,6 +12,10 @@ One page, five worlds. A visitor chooses how they would like to be sold to, and 
 | Reduced to Clear | `site/worlds/d4.html` | The yellow-sticker shelf |
 | Financial Models Upstairs | `site/worlds/d5.html` | A neon street |
 
+## Changing the agent's jokes
+
+Edit `public/lines.md`. It is grouped by person and explains its own format. The live site reads it on load; if it cannot be read, the built-in lines in `site/data.js` are used.
+
 ## How it is built
 
 - `site/data.js` holds every joke, every profile, the org chart and the innuendo engine (`ABG.respond(text)`). Change a joke here and all five worlds change.

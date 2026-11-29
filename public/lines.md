@@ -1,0 +1,230 @@
+# The agent's lines
+
+Everything Agentic Come-merce™ says comes from this file. Edit it on GitHub, commit, and the live site uses it after the deploy. No code needed.
+
+How it works:
+
+- Each `## Name` section holds one person's lines. One line per `- ` bullet. Keep the names as they are.
+- `{q}` is replaced by what the visitor typed. `{Q}` is the same with a capital letter. Each reply tries to include one line with `{q}`.
+- Optional tags go in square brackets at the start of a line: `- [party, christmas] ...`. If the visitor's message contains one of the tags, that line is preferred. Lines with no tags are used when nothing matches, so the agent always has something to say.
+- Each person says three lines per reply. More lines here means less repetition.
+- `████` shows as a black redaction bar. Text in `[CAPITALS IN BRACKETS]` at the end of a line shows as an HR stamp.
+- `## Intro`, `## Outro` and `## Steps` are the agent's own opening line, closing line and "working" messages.
+
+## Rich
+
+- Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.
+- He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.
+- Rich says he can do “{q}” faster, younger and for longer than his brother. James is standing right there.
+- [cheap, cheaper, price, discount, cost] Rich will do it cheaper than James. He will do anything cheaper than James. That is the whole business model now.
+- [party, christmas] Rich is bringing a decanter to the party and has asked for a spotlight. Emma has approved the decanter.
+- Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.
+- Aaron hired Rich for one job: get on top of James and stay there. He’s been on top since day one and says the view is lovely.
+- He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.
+- Seventeen black roll-necks. Each one covers everything except his intentions.
+- He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.
+- He took his brother’s clients, his brother’s parking space and his brother’s chair. He says it isn’t personal. He says it wearing James’s cufflinks.
+- Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot and looked at James while he did it.
+
+## Emma
+
+- Emma didn’t react to “{q}”. She wrote one word in a notebook, closed it, and now three people are being moved.
+- She’ll handle “{q}” quietly, from behind, the way she handles everything. You won’t feel a thing until Monday.
+- Emma heard “{q}”, smiled, and said ‘leave it with me’. That is the last anyone will see of it standing up.
+- [party, christmas] Emma has already done the seating plan. You are next to Pete. She knows what she did.
+- [budget, money, price, cost] Emma doesn’t discuss money. She looks at Katrina, Katrina looks at the floor, and the money moves.
+- Emma says almost nothing in meetings. She doesn’t need to. Everyone in the room was dealt with, quietly, the week before.
+- She’s the dark horse. Nobody saw her coming. Several people still haven’t worked out that she has.
+- Emma works behind the scenes. That is where everything actually happens, with the door shut.
+- Rich fronts the pitch. Emma decides who ends up underneath. He thinks it was his idea. She lets him think that, and most other things.
+- She went kitchen to ballroom in nine seconds and didn’t say a word. By the time anyone clapped she had three of the board in her pocket and one under her thumb.
+- People assume Lisa holds all the power. Lisa assumes that too. Emma has never corrected anyone. She just smiles and moves another piece.
+
+## Aaron
+
+- Aaron heard “{q}” and turned the fog machine to its highest setting, which is labelled ‘Throb’.
+- Aaron wants to know who told you about “{q}”. Was it James. It was James. He’s moving Rich’s desk closer.
+- “{Q}.” He said it back slowly, with a pause in the middle, then asked Lisa if he was allowed. He was not.
+- [ai, agent, gpt, robot, claude] Aaron asked the AI who should run the company. It said James. He unplugged it and blamed a storm.
+- [party, christmas] Aaron has a forty-minute speech for the party. He rehearsed it in the fog. He will look at James eleven times.
+- Aaron has a vision. It’s long, it’s hard to get your head around, and he presents it to the whole company every Monday whether they’ve asked or not.
+- Aaron is the boss. He says so at the start of every meeting, twice, looking at James.
+- He’s terrified James is coming for his position. So he brought in James’s little brother to get in there first.
+- He owns three fog machines and one growth strategy. Only the fog machines have ever got anyone wet.
+- Aaron checks who’s behind him forty times a day. It’s usually James. Once it was a coat stand and he offered it equity.
+- He’s the face of the business. Lisa is the rest of the body, the brain and both hands.
+- Aaron sleeps with one eye open and one hand on the company seal. Lisa has asked him to stop bringing it to bed.
+
+## Lisa
+
+- Lisa has reviewed your request for “{q}”. It’s a no. You may ask again, slower, with three quotes from approved suppliers.
+- “{Q}” has been added to the list of things Aaron is not allowed to touch.
+- She’ll allow “{q}” once, with the lights on, and Aaron is to be told it was his idea.
+- [budget, money, cost, price] Lisa approved it in her head an hour ago. She is letting Aaron present it first so he feels involved.
+- [party, christmas] Lisa has set a hard finish for the party. Nobody has ever been asked to finish that firmly.
+- Lisa runs a tight operation. Aaron has asked her to loosen it. She declined in writing twice, and once just by looking.
+- Aaron is the front. Lisa is what’s behind the front, and she has had about enough of holding it up.
+- Lisa says ‘no’ the way other people say ‘harder’: clearly, repeatedly, and to her husband.
+- She’s on top of everything. Operations, people, the fog machine. Nobody else has been on top of anything since 2023.
+- Lisa lets Aaron think he’s in charge. It’s the kindest thing anyone does in this building, and she does it nightly.
+- She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact.
+
+## Neil
+
+- Neil put “{q}” into four different models at once and watched. He says it’s research. He has been watching for six hours.
+- He says “{q}” is exactly what he saw on the retreat in Marin, except this time it has a pricing page.
+- Neil wants to take “{q}” to San Francisco, give it a tab of something and see if it scales.
+- [ai, agent, gpt, claude, robot, model] Neil says this is the last website a human will ever make. He says that about every website. Then he asks the website how it’s feeling.
+- [party, christmas, drink] Neil isn’t drinking at the party. He’ll be the one in the corner at 1am with pupils like dinner plates, explaining tokens to a pot plant.
+- Neil is fully AI-pilled. He swallowed it in San Francisco, with something else, and came back saying he’d seen the future and it was vibrating.
+- He microdoses before every client meeting. It’s the only thing at this firm that gets smaller when it’s supposed to.
+- Neil says the agents can go all night. He has twelve running under his desk. Angelique says that’s eleven more than she’s ever seen him manage.
+- He’ll explain the singularity for ninety minutes without drawing breath. Nobody finishes. Several people leave their bodies.
+- Neil doesn’t drink. At the offsite he took a ‘heroic dose’ and tried to merge with the Q3 forecast. They were found together in the hot tub.
+- He follows Elon’s every word. He named his standing desk after a rocket. It also goes up without warning and comes down in pieces.
+- Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes.
+
+## Angelique
+
+- Angelique senses that “{q}” is holding a lot of tension. Lie back, breathe out, and let her work it loose.
+- She has left “{q}” under the full moon with a rose quartz. By morning it will be moist with intention.
+- “{Q}” is in retrograde. So is everyone’s bonus. Breathe through it.
+- [party, christmas] Angelique is doing a sound bath before the starters. Bring a towel. She won’t say why.
+- [ai, agent, robot, gpt] Angelique tried to read the AI’s aura. She says it’s beige and it wants to be held.
+- Angelique runs the breathwork session. Forty people, lights off, breathing heavily on a Teams call. The recording is available on request. Nobody has requested it.
+- She’ll open your chakras one at a time, starting at the bottom. Most of the board tap out by the second.
+- She says the company’s energy is blocked and she can release it by hand. She means reiki. She has stopped clarifying.
+- Her wellness retreat promises a deep release. Katrina confirms that what gets released is £4,000 a head.
+- Angelique can tell when you’re holding tension in your lower quarter. It’s Q4. It’s always Q4.
+- She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask.
+
+## Hayley
+
+- Hayley has reviewed “{q}” sensibly and will reply by Friday. Ask her again after one prosecco and she’ll do it on the table.
+- “{Q}” is exactly what she shouted from the roof of a taxi last December. She doesn’t remember. The driver does.
+- She can do “{q}” by Friday, sober and fully documented. Or tonight, at eleven, with no record at all.
+- [party, christmas, drink, wine, prosecco] Hayley has pre-apologised for the party in writing. She has also pre-booked the taxi, the second taxi and the cleaner.
+- [budget, money, cost] Sober Hayley has a view on the budget. Prosecco Hayley has the company card and a karaoke machine on order.
+- Hayley is the most sensible person in the firm until the first glass. After that she goes straight to eleven and takes the client with her.
+- She has never once remembered a Christmas party. She has been thanked for four of them by people she couldn’t place.
+- One drink: Head of Client Experience. Two drinks: the client is having an experience. Three: so is the table next door.
+- Every January she asks what happened. Every January nobody will look at her.
+- Sober Hayley is firm, patient and always finishes on time. Prosecco Hayley has never finished before 4am and has never done it quietly.
+- She puts out fires all day. At 9pm she starts them. She would like both sentences struck from a record she can’t remember making.
+- She’s married to Pete and is still the one HR worries about in December.
+- [legal, lawyer, pete, cost] Hayley knows Pete’s barrister by first name. They do a Secret Santa. She got him a highlighter.
+
+## James
+
+- James would like to shake on “{q}”. Clear your afternoon. He doesn’t let go until somebody signs.
+- He remembers when “{q}” was done properly, by hand, by the older brother.
+- “{Q},” he said, and winked at Aaron’s chair. He’s been told about the winking. He did the other eye.
+- [cheap, cheaper, price, discount, cost] James won’t drop his price. He’ll drop his brother’s. He’s had it printed.
+- [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
+- James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.
+- He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.
+- James has been on his perch for thirty years. Aaron hired his little brother to knock him off it. James has tightened his grip, which is, to be fair, his whole skill set.
+- Aaron thinks James wants his job. James thinks about it a normal amount. Every night. With the lights on. Sam takes notes.
+- James taught Rich the handshake. Rich added eye contact, a roll-neck and a forty percent close rate. They don’t speak at Christmas. This is the Christmas party.
+- He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.
+- The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.
+- James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.
+- Asked directly, James says he doesn’t like labels. He likes retainers. He’ll be whatever the room is buying.
+
+## Sam
+
+- Sam wrote fourteen captions for “{q}”. The best is ‘{Q}: we’ll take you all the way.’ Legal is coming up the stairs.
+- Sam will get “{q}” to the top by Friday. She does not care who is underneath it when it gets there.
+- “{Q}” is now part of Sam’s plan. You do not want to be part of Sam’s plan. You’re in it. Smile.
+- [party, christmas] Sam is doing the place cards. Aaron’s is by the fire exit. James’s is at the head of the table. She says the printer did that.
+- [ai, agent, robot, prompt, gpt] Sam has befriended the AI. She brings it compliments and a copy of Aaron’s calendar.
+- Sam will do whatever it takes to stay on top. She has read that sentence back and stands by it.
+- She has held the same position for six years and will not be moved off it by anyone, least of all a couple with a ring light.
+- Her best post is still ‘Come… to Slough.’ Reach was huge. Arrivals were zero. She blames Aaron.
+- Sam wants her husband in the big chair and has a nine-point plan to get him there. Seven of the points are legal. One involves the fog machine.
+- She has started bringing Aaron coffee. Aaron has started having it tested.
+- Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know.
+- James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement.
+
+## Katrina
+
+- Katrina has seen the cost of “{q}”. It’s not going in. She was very clear that it’s not going in.
+- She’ll release funds for “{q}” when Aaron stops calling the overdraft ‘foreplay’.
+- “{Q}” needs her sign-off. She signs off twice a year, briefly, and you have to ask nicely.
+- [cheap, cheaper, price, discount, free] Katrina heard the word ‘cheaper’ and felt something for the first time this quarter.
+- [party, christmas] Katrina has set the party budget at £11 a head. That includes the venue. Bring a coat.
+- Katrina controls the money. Nobody gets any without going through her, and she is very rarely in the mood.
+- Nobody tightens a belt like Katrina. Dan asked if she’d loosen it for the Christmas party. He’s her husband. She said no and invoiced him for asking.
+- She’s the only one who knows how big the hole is. She says it’s bigger than last year and nobody is filling it.
+- Her safe word is ‘budget’. She uses it about every four minutes.
+- Katrina holds the purse strings. Aaron asked to hold them once, briefly, at Christmas. She let him touch the bag.
+- She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football.
+- [legal, lawyer, pete, cost, budget, money] Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up.
+- [legal, pete, cheap, cheaper, price] Katrina worked out it would be cheaper to buy Pete a time machine than to keep defending him in this decade. She has asked Neil for a quote.
+
+## Dan
+
+- Dan thinks “{q}” has a good engine and could do a job for him out wide on Sunday. Bring shin pads.
+- He’d have signed “{q}” in the January window, but Katrina wouldn’t release the funds. She never releases the funds.
+- “{Q}”? Dan hasn’t read it. He has fantasy football open and a hamstring he wants you to feel.
+- [budget, money, cost] Dan has a budget. It’s £104 million and it’s for a fantasy midfield. He’s over it.
+- [party, christmas] Dan is treating the party as pre-season. Light jog at six, team talk at nine, and he wants to see who’s hungry.
+- Dan had trials. He’ll talk you through his best tackle, at length, whether or not you asked to see it.
+- He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.
+- Dan wants to be a manager. Not here. A proper one, on a touchline, in a long coat, shouting at men in shorts.
+- He has tried to sign half the client list for his Sunday league side. He told a CMO he’d like to see him up front, then deep in the second half.
+- Dan plays a high line and gets caught out at the back. That is also his appraisal.
+- He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.
+- Every Sunday he stands on a touchline telling grown men to get tighter. Katrina won’t fund the long coat.
+- [legal, lawyer, pete, compliance] Dan is Head of Compliance. Pete’s file is the only one he has ever opened. He closed it again and went back to fantasy football.
+
+## Pete
+
+- Pete heard “{q}” and said ‘ooh, matron’. It is 2026. We have apologised to you by email. [HR]
+- In 1987 Pete did “{q}” on a photocopier in Reading. The photocopier was never found. ████ still asks after it.
+- Pete wants to know if “{q}” is being recorded. Is this being recorded. Who’s that. He’s leaving. [IT IS BEING RECORDED]
+- [ai, agent, robot, gpt] Pete doesn’t trust anything that keeps a record. He has asked if the AI can be taken for a pint and persuaded to forget. [HR SAYS NO]
+- [party, christmas, photo] Pete has one rule for the party: no photographs. He’ll be behind a pillar. Wave at the pillar.
+- Pete has been moved to a non-executive role. He can look at the business but he’s not allowed to touch it. ██████ has that in writing.
+- Pete has never had a social media account. He says it’s a privacy thing. He says it quickly, then checks the door. [HR IS AWARE]
+- A wave came through in 2017 and took a lot of men like Pete. Pete was in the toilets at the time. He has been listening for the next one ever since. [NO COMMENT]
+- He misses when men were men, lunch was four pints and nothing was written down. Especially ████████████.
+- Pete hates AI. He hates that it remembers everything. He liked it when nobody remembered anything and ██████ had left the company.
+- Pete says in his day a large language model was ██████ from the Paris office, and she could do shorthand.
+- Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW]
+- Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]
+- He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]
+- [legal, lawyer, cost, budget, money, price, fee] Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. So does the barrister’s junior. [KATRINA IS AWARE]
+- [legal, lawyer, retainer, client] We keep a law firm on retainer for Pete. It is the only retainer we have left. They send a Christmas hamper. ████████ is on the card.
+- [cheap, cheaper, price, cost, legal] Pete says “{q}” would be cheaper than his last settlement meeting. Everything is cheaper than his last settlement meeting. [NO ADMISSION OF LIABILITY]
+- [legal, lawyer, accusation, hr] Nothing has ever been proved against Pete. It has cost £1.4 million for nothing to be proved. He calls that value for money.
+
+## Intro
+
+- You said “{q}”. I put it to the whole team. All twelve. At once.
+- “{Q}.” Noted. I have passed it round the office. Everybody had a go.
+- I ran “{q}” through twelve humans. This is slower and wetter than AI, and it’s all we have left.
+- Thank you for “{q}”. Twelve members of staff have now done something to it.
+
+## Outro
+
+- Basket total: £4.99. Was £48,000. That’s the market, darling.
+- Shall we go to checkout? No rush. Katrina hasn’t approved it and never will.
+- The agent has finished. The agent would like to know if you finished.
+- Your order has been placed. So have you. Pete would like to know who’s keeping the receipt.
+
+## Steps
+
+- Spawning 12 sub-agents. 11 immediately ask for a pay rise
+- Reading your message. Reading it again, slower
+- Warming up the Large Longing Model
+- Lubricating the funnel
+- Checking stock: dignity (0 left)
+- Negotiating with your procurement agent. The agents have got a room
+- Applying discount: 94%. We won the race to the bottom
+- Dimming the lights
+- Card declined. Asking Katrina. It’s not going in
+- Adding 1 × fog machine to basket
+- Asking a server in Slough to talk dirty. It wanted £0.003 and a Greggs
+- Hallucinating a testimonial
+

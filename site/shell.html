@@ -152,22 +152,25 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(!quiet){ try{ history.replaceState(null,"","#"+w.slug); }catch(e){} }
   }
 
+  var site = document.querySelector(".site");
   function openPick(){
-    pick.hidden=false; $("closep").hidden = !current;
-    var i = 0; WORLDS.forEach(function(w,k){ if(w.id===current) i=k; });
+    pick.hidden=false; site.inert = true; $("closep").hidden = !current;
+    var i = 0; for(var k=0;k<rail.children.length;k++){ if(current && rail.children[k].dataset.id===current && !$("closep").hidden) i=k; }
     var c = rail.children[i]; if(c) rail.scrollLeft = c.offsetLeft - (rail.clientWidth - c.offsetWidth)/2;
     mark();
     var f = rail.children[i]; if(f) try{ f.focus({preventScroll:true}); }catch(e){}
   }
-  function closePick(){ pick.hidden=true; }
+  function closePick(){ if(pick.hidden) return; var had = pick.contains(document.activeElement); pick.hidden=true; site.inert = false; if(had) try{ $("mood").focus({preventScroll:true}); }catch(e){} }
   function mark(){
     var mid = rail.scrollLeft + rail.clientWidth/2, best=0, d=1e9;
     for(var k=0;k<rail.children.length;k++){ var c=rail.children[k], x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(x<d){ d=x; best=k; } }
     for(var j=0;j<dots.children.length;j++) dots.children[j].className = j===best ? "on" : "";
   }
 
-  WORLDS.forEach(function(w, i){
-    var b=document.createElement("button"); b.type="button"; b.className="card c"+(i+1);
+  /* a different running order on every visit, so no world is always first */
+  var ORDER = WORLDS.slice(); for(var z=ORDER.length-1;z>0;z--){ var y=Math.floor(Math.random()*(z+1)), tmp=ORDER[z]; ORDER[z]=ORDER[y]; ORDER[y]=tmp; }
+  ORDER.forEach(function(w){
+    var b=document.createElement("button"); b.type="button"; b.className="card c"+w.id.slice(1); b.dataset.id=w.id;
     b.innerHTML='<span class="for"></span><span class="nm"></span><span><span class="how"></span><br><span class="go">Go in</span></span>';
     b.querySelector(".for").textContent=w.forWho;
     var nm=b.querySelector(".nm"); nm.textContent=w.name; var sm=document.createElement("small"); sm.textContent=w.sub; nm.appendChild(sm);
@@ -184,11 +187,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     go(others[Math.floor(Math.random()*others.length)]);
     say(LUCKY[Math.floor(Math.random()*LUCKY.length)]);
   });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !pick.hidden && current) closePick(); });
+  /* The chooser is modal: keys stay inside it (so a world's arrow-key shortcuts do not fire behind it) and Tab wraps. */
+  pick.addEventListener("keydown", function(e){
+    e.stopPropagation();
+    if(e.key==="Escape" && current && !$("closep").hidden){ closePick(); return; }
+    if(e.key!=="Tab") return;
+    var f=[].filter.call(pick.querySelectorAll("button"), function(b){ return !b.hidden && !b.disabled; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], at=document.activeElement;
+    if(e.shiftKey && at===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && at===last){ e.preventDefault(); first.focus(); }
+  });
   window.addEventListener("hashchange", function(){ var w=bySlug((location.hash||"").slice(1)); if(w) go(w, true); });
 
+  window.ABG.ready.then(function(){
   var first = bySlug((location.hash||"").slice(1)) || bySlug(store());
-  if(first) go(first, true); else { go(WORLDS[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
+  if(first) go(first, true); else { go(ORDER[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
+  });
 })();
 </script>
 </body>

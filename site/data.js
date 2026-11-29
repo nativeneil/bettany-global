@@ -16,7 +16,7 @@ window.ABG = (function () {
     manifesto: [
       "For twenty years we sold thinking.",
       "Then thinking became free.",
-      "So we asked what we have that a data centre in Iowa does not.",
+      "So we asked what we have that a server farm on the Slough Trading Estate does not.",
       "The answer was bodies. Mostly over forty. Mostly lukewarm. But ours.",
       "AI can write the strategy. It cannot wear the roll-neck."
     ],
@@ -273,6 +273,7 @@ window.ABG = (function () {
         "Nobody tightens a belt like Katrina. Dan asked if she’d loosen it for the Christmas party. He’s her husband. She said no and invoiced him for asking.",
         "She’s the only one who knows how big the hole is. She says it’s bigger than last year and nobody is filling it.",
         "Her safe word is ‘budget’. She uses it about every four minutes.",
+        "Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up.",
         "Katrina holds the purse strings. Aaron asked to hold them once, briefly, at Christmas. She let him touch the bag.",
         "She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football."
       ],
@@ -327,6 +328,8 @@ window.ABG = (function () {
         "Pete hates AI. He hates that it remembers everything. He liked it when nobody remembered anything and ██████ had left the company.",
         "Pete says in his day a large language model was ██████ from the Paris office, and she could do shorthand.",
         "Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW]",
+        "Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE]",
+        "We keep a law firm on retainer for Pete. It is the only retainer we have left. They send a Christmas hamper. ████████ is on the card.",
         "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]",
         "He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]"
       ],
@@ -382,6 +385,7 @@ window.ABG = (function () {
     { item: "Campaign concept", y2023: "£80,000", y2025: "£2,000", now: "3 for £10", note: "We come to you." },
     { item: "Social content, monthly", y2023: "£3,000", y2025: "£60", now: "Sam + crisps", note: "She does not negotiate. The crisps do." },
     { item: "Leadership workshop", y2023: "£6,500", y2025: "£400", now: "£2.75", note: "Angelique will hold you for forty minutes." },
+    { item: "Pete’s legal defence", y2023: "£210,000", y2025: "£640,000", now: "£1.4m", note: "The only price here that goes up." },
     { item: "Human in the loop", y2023: "n/a", y2025: "n/a", now: "POA", note: "It’s Pete. He’s in the loop. He won’t leave the loop." }
   ];
 
@@ -401,6 +405,7 @@ window.ABG = (function () {
     "KATRINA: ‘IT’S NOT GOING IN’",
     "DAN NAMES UNCHANGED SIDE FOR SUNDAY. NO WORK DONE",
     "PETE ASKS IF THIS TICKER IS BEING RECORDED",
+    "PETE’S LEGAL FEES OVERTAKE REVENUE. BARRISTER NAMED EMPLOYEE OF THE MONTH",
     "EMMA SAYS NOTHING. THREE PEOPLE MOVED",
     "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES SAW",
     "COME… TO SLOUGH"
@@ -412,6 +417,7 @@ window.ABG = (function () {
     { n: "11 of 12", l: "Retainers lost to AI. The twelfth is Neil’s mum." },
     { n: "14", l: "Billable hours this year. Dan did none of them." },
     { n: "2,100", l: "Fog machine hours this year" },
+    { n: "£1.4m", l: "Legal fees, P. Nicholls. No findings. Several invoices." },
     { n: "0", l: "Dignity in stock" }
   ];
 
@@ -450,7 +456,7 @@ window.ABG = (function () {
     "Dimming the lights",
     "Card declined. Asking Katrina. It’s not going in",
     "Adding 1 × fog machine to basket",
-    "Asking a data centre in Iowa to talk dirty. It asked for £0.003",
+    "Asking a server in Slough to talk dirty. It wanted £0.003 and a Greggs",
     "Hallucinating a testimonial"
   ];
 
@@ -488,35 +494,118 @@ window.ABG = (function () {
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function nowTime() { var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
-  function fill(s, q) { return s.replace(/\{q\}/g, q).replace(/\{Q\}/g, cap(q)).replace(/\{time\}/g, nowTime()); }
+  /* one pass, with a callback, so what the visitor typed is inserted literally ($& and {Q} in their text stay as text) */
+  function fill(s, q) { return s.replace(/\{(q|Q|time)\}/g, function (m, k) { return k === "q" ? q : k === "Q" ? cap(q) : nowTime(); }); }
 
   var turn = 0;
 
-  /* respond(text) -> everything a direction needs to stage one reply.
-     Every member gets three lines: one about what you typed, two about their job. */
-  function respond(text) {
-    var q = keyword(text), n = turn++;
-    var members = team.map(function (m) {
-      var L = m.lines.length;
+  /* ---- The agent's lines live in /lines.md so they can be edited without touching code. ----
+     Built-in lines above are the fallback if the file cannot be loaded. */
+  var bank = null; // { people: {id: [{t, tags}]}, intro: [], outro: [], steps: [] }
+  var used = {};
+
+  function parseLines(md) {
+    var out = { people: {}, intro: [], outro: [], steps: [] }, cur = null;
+    String(md).split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim(), h = line.match(/^##\s+(.+)$/);
+      if (h) {
+        var key = h[1].trim().toLowerCase();
+        cur = null;
+        if (/^intro/.test(key)) cur = out.intro;
+        else if (/^outro/.test(key)) cur = out.outro;
+        else if (/^steps?/.test(key)) cur = out.steps;
+        else team.forEach(function (m) {
+          if (key === m.id || key === m.short.toLowerCase() || key === m.name.toLowerCase() || key === m.name.split(" ")[0].toLowerCase()) cur = out.people[m.id] = out.people[m.id] || [];
+        });
+        return;
+      }
+      var it = line.match(/^[-*]\s+(.+)$/);
+      if (!it || !cur) return;
+      var t = it[1].trim(), tags = [], tg = t.match(/^\[([^\]]*)\]\s*(.+)$/);
+      if (tg) { tags = tg[1].toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean); t = tg[2]; }
+      if (t) cur.push({ t: t, tags: tags });
+    });
+    return out;
+  }
+
+  function builtIn() {
+    var out = { people: {}, intro: intros.map(plain), outro: outros.map(plain), steps: agentSteps.map(plain) };
+    team.forEach(function (m) { out.people[m.id] = m.tpl.concat(m.lines).map(plain); });
+    return out;
+    function plain(t) { return { t: t, tags: [] }; }
+  }
+
+  /* Very basic matching: a line scores a point for each of its [tags] found in what the visitor typed.
+     Best score wins; ties go to lines not used yet, then to chance. No match still returns something. */
+  function choose(list, text, n, key) {
+    var low = " " + text.toLowerCase() + " ", seen = used[key] = used[key] || {};
+    var scored = list.map(function (l, i) {
+      var sc = 0; l.tags.forEach(function (g) { var k = g ? low.indexOf(g) : -1; if (k > 0 && !/[a-z]/.test(low.charAt(k - 1))) sc++; });
+      return { l: l, i: i, sc: sc, fresh: seen[i] ? 0 : 1, r: Math.random() };
+    }).sort(function (a, b) { return b.sc - a.sc || b.fresh - a.fresh || a.r - b.r; });
+    var picked = scored.slice(0, n);
+    if (list.length && scored.every(function (x) { return !x.fresh; })) used[key] = seen = {};
+    picked.forEach(function (x) { seen[x.i] = 1; });
+    return picked;
+  }
+
+  /* respond(text) -> everything a world needs to stage one reply.
+     Every member gets three lines; where possible the first one quotes what the visitor typed. */
+  /* who: a member id to make that one person answer (five lines). Leave it out and everyone answers,
+     unless the visitor names people in the message, in which case only they answer. */
+  function named(raw) {
+    var low = " " + raw.toLowerCase().replace(/[^a-z]+/g, " ") + " ";
+    return team.filter(function (m) {
+      return [m.short, m.name.split(" ")[0]].some(function (nm) { return low.indexOf(" " + nm.toLowerCase() + " ") >= 0; });
+    });
+  }
+
+  function respond(text, who) {
+    var q = keyword(text), n = turn++, B = bank || builtIn(), raw = clean(text);
+    var solo = who ? member(who) : null;
+    var cast = solo ? [solo] : named(raw);
+    if (!cast.length) cast = team;
+    var per = cast.length === 1 ? 5 : 3;
+    var members = cast.map(function (m) {
+      var list = (B.people[m.id] && B.people[m.id].length) ? B.people[m.id] : builtIn().people[m.id];
+      var picked = choose(list, raw, per, m.id);
+      var hasQ = function (x) { return x.l.t.indexOf("{q}") >= 0 || x.l.t.indexOf("{Q}") >= 0; };
+      if (!picked.some(hasQ)) {
+        var qs = list.map(function (l, i) { return { l: l, i: i }; }).filter(hasQ);
+        if (qs.length) picked[picked.length - 1] = qs[Math.floor(Math.random() * qs.length)];
+      }
+      picked.sort(function (a, b) { return (hasQ(b) ? 1 : 0) - (hasQ(a) ? 1 : 0); });
       return {
         id: m.id, name: m.name, short: m.short, role: m.role, img: m.img, pete: !!m.pete, riser: !!m.riser,
-        lines: [fill(m.tpl[n % m.tpl.length], q), m.lines[(2 * n) % L], m.lines[(2 * n + 1) % L]]
+        lines: picked.map(function (x) { return fill(x.l.t, q); })
       };
     });
-    var steps = [];
-    for (var k = 0; k < 3; k++) steps.push(agentSteps[(n * 3 + k) % agentSteps.length]);
+    var stepList = B.steps.length ? B.steps : builtIn().steps;
+    var steps = choose(stepList, raw, 3, "_steps").map(function (x) { return fill(x.l.t, q); });
     var a = team[(n * 5 + 2) % team.length], b = team[(n * 7 + 11) % team.length];
     steps.splice(1, 0, fill(a.steps[n % 2], q));
     steps.push(fill(b.steps[(n + 1) % 2], q));
+    var intro = choose(B.intro.length ? B.intro : builtIn().intro, raw, 1, "_intro")[0].l.t;
+    var outro = choose(B.outro.length ? B.outro : builtIn().outro, raw, 1, "_outro")[0].l.t;
     return {
-      q: q, Q: cap(q), turn: n,
-      intro: fill(intros[n % intros.length], q),
-      steps: steps,
-      members: members,
-      outro: outros[n % outros.length],
+      q: q, Q: cap(q), turn: n, who: cast.length === 1 ? cast[0].id : null,
+      intro: fill(cast.length === team.length ? intro : (cast.length === 1 ? "You asked for " + cast[0].short + ". " + cast[0].short + " has been fetched. Nobody else is in the room." : "You named names. Only they are answering. The rest are listening at the door."), q),
+      steps: steps, members: members, outro: fill(outro, q),
       basket: { was: "£48,000", now: "£4.99" }
     };
   }
+
+  /* Resolves when lines.md has loaded, or after 1.5 seconds, or at once if it cannot be fetched. */
+  var ready = new Promise(function (done) {
+    var t = setTimeout(done, 1500);
+    try {
+      fetch("lines.md", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (md) {
+        var b = parseLines(md);
+        if (Object.keys(b.people).length) bank = b;
+        clearTimeout(t); done();
+      }).catch(function () { clearTimeout(t); done(); });
+    } catch (e) { clearTimeout(t); done(); }
+  });
 
   /* Safe HTML for any line: escapes, then marks redactions and HR interjections for styling. */
   function html(s) {
@@ -531,6 +620,6 @@ window.ABG = (function () {
     brand: brand, team: team, org: org, prices: prices, ticker: ticker, stats: stats,
     testimonials: testimonials, party: party, agentSteps: agentSteps,
     media: { leeches: "img/leeches.jpg", glowUp: "vid/glow-up.mp4", glowUpPoster: "img/glow-up-poster.jpg", wine: "vid/wine.mp4", winePoster: "img/riccardo.jpg" },
-    respond: respond, keyword: keyword, html: html, member: member
+    respond: respond, keyword: keyword, html: html, member: member, ready: ready, parseLines: parseLines
   };
 })();
