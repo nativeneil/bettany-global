@@ -225,155 +225,191 @@ function CampaignVideo({ src, poster, title, tagline, fragranceName }: CampaignV
 const TEAM = [
   {
     name: 'Aaron Bettany',
-    role: 'Eternal Founder, CEO & Chief Vision Hallucinatory Officer',
+    role: 'Eternal Founder, CEO & Supreme Commander of Smouldering',
     previousRole: 'Founder, CEO & Chief Vision Hallucinatory Officer',
-    tagline: '"We don\'t make products. We make desire. And occasionally, we make it to the airport on time."',
+    tagline: '"We don\'t make products. We make desire. We make longing. We make people feel things in boardrooms that HR prefers they didn\'t."',
     image: '/team/aaron.png',
     performanceReview: 'Exceeds at Exceeding',
     sultryTitle: 'The Visionary',
     bullets: [
-      'Announced the "Sultry Synergy" rebrand after a 3am epiphany involving a Lynx advert and too much Merlot.',
-      'Now opens every meeting with a dramatic pause and the phrase "Let\'s get... strategic."',
-      'Commissioned a fog machine for the boardroom. Lisa has hidden it.',
-      'Believes the company\'s future lies in "smouldering brand presence" and "come-hither KPIs."'
+      'Announced "Operation Sultry Synergy" after a 3am epiphany involving a Lynx advert, a fog machine, and far too much Merlot.',
+      'Now opens every meeting with a dramatic pause, intense eye contact, and the phrase "Let\'s get... strategic."',
+      'Commissioned three fog machines for the boardroom. Lisa has hidden all of them. He keeps finding them.',
+      'Has mandated that all KPIs be delivered in a "come-hither" format. What this means: unclear.'
     ]
   },
   {
     name: 'Lisa Bettany',
-    role: 'Chief Operations & High-Velocity Damage Control (COO/DC) [PROMOTED: Now Also Interim CFO]',
+    role: 'Chief Operations & High-Velocity Damage Control (COO/DC) [Now Also Chief of "No"]',
     previousRole: 'Chief Operations & High-Velocity Damage Control (COO/DC)',
-    tagline: '"I spend 40% of my day saying \'No\', 50% explaining why the sultry rebrand is a liability, and 10% hiding the fog machine."',
+    tagline: '"I spend 40% of my day saying No, 50% explaining why unbuttoned shirts violate dress code, and 10% hiding fog machines."',
     image: '/team/lisa.png',
     performanceReview: 'Literally Holding This Together',
     sultryTitle: 'The Restraint',
     bullets: [
-      'Has vetoed seventeen proposals for "strategically unbuttoned" dress code amendments.',
-      'Drafted a 40-page risk assessment titled "Why We Cannot Call It \'Synergy With Benefits.\'"',
-      'Currently managing expectations that the new hires are "here to work, not to smoulder."',
-      'The only person who refused to do the slow-motion hair flick for the team photos.'
+      'Has vetoed seventeen proposals for "strategically unbuttoned" dress code amendments. Eighteen as of this morning.',
+      'Drafted a 47-page risk assessment titled "Why We Cannot Call It Synergy With Benefits."',
+      'The only executive who refused to do the slow-motion hair flick for the rebrand photoshoot.',
+      'Maintains a detailed log of every fog machine location. Updates hourly.'
     ]
   },
   {
     name: 'Neil Taylor',
-    role: 'Head of Global Strategy & Professional Lunch-Haver [PERFORMANCE IMPROVEMENT PLAN]',
+    role: 'Head of Global Strategy & Professional Lunch-Haver [Architect of the Pivot]',
     previousRole: 'Head of Global Strategy & Professional Lunch-Haver',
-    tagline: '"The deal isn\'t closed until someone whispers \'synergy\' across a candlelit table."',
+    tagline: '"The deal isn\'t closed until someone whispers synergy across a candlelit table. I should know. I\'ve been closing one since 2014."',
     image: '/team/neil.png',
     performanceReview: 'Perpetually Close to Closing',
     sultryTitle: 'The Lingerer',
     bullets: [
-      'Architect of the "Sex Sells" pivot after declaring "desperate times call for desperate measures."',
-      'The deal from 2014 is now being repositioned as a "slow-burn seduction of the market."',
-      'Has started describing all client dinners as "intimate stakeholder encounters."',
-      'Currently "method acting" his way into the rebrand by speaking exclusively in a low murmur.'
+      'Architect of Operation Sultry Synergy after declaring "desperate times call for desperately attractive measures."',
+      'The deal from 2014 is now being repositioned as a "slow-burn seduction of the market." Any day now.',
+      'Has started describing all client dinners as "intimate stakeholder encounters." Wine budget: unlimited.',
+      'Currently "method acting" into the rebrand by speaking exclusively in a low, strategic murmur.'
     ]
   },
   {
     name: 'Angelique Taylor',
-    role: 'Director of Culture, Wellness & Cosmic Energy Architect [EXPANDED: Chief Vibes Officer & Sensuality Consultant]',
+    role: 'Director of Culture, Wellness & Cosmic Energy Architect [Chief Vibes Officer]',
     previousRole: 'Director of Culture, Wellness & Cosmic Energy Architect',
-    tagline: '"You can\'t hit Q4 targets if your chakras aren\'t... awakened."',
+    tagline: '"You can\'t hit Q4 targets if your chakras aren\'t... awakened. Let me help you with that."',
     image: '/team/angelique.png',
     performanceReview: 'Transcendently Adequate',
     sultryTitle: 'The Mystic',
     bullets: [
-      'Enthusiastically embraced the rebrand as "finally, alignment with Venus energy."',
-      'Now describes all team meetings as "sensual idea exchanges" (HR has concerns).',
-      'Installed "mood lighting" across the office. Productivity unchanged. Ambiance: intense.',
-      'Leading a workshop called "Unleashing Your Inner Brand Magnetism" that everyone is afraid to attend.'
+      'Enthusiastically embraced the rebrand as "finally, alignment with Venus energy and the company\'s true purpose."',
+      'Now describes all team meetings as "sensual idea exchanges." HR has concerns. Many, many concerns.',
+      'Installed "mood lighting" across the entire office. Productivity: unchanged. Vibes: extremely intense.',
+      'Leading a workshop called "Unleashing Your Inner Brand Magnetism" that everyone is terrified to attend.'
     ]
   },
   {
     name: 'Hayley Nicholls',
-    role: 'Head of Client Experience & Professional Fire-Extinguisher [PROMOTED: Senior Director]',
+    role: 'Head of Client Experience & Professional Fire-Extinguisher [Senior Director]',
     previousRole: 'Head of Client Experience & Professional Fire-Extinguisher',
-    tagline: '"I don\'t write emails, I write legally admissible historical records. With absolutely no innuendo."',
+    tagline: '"I don\'t write emails, I write legally admissible historical records. With absolutely no double meanings whatsoever."',
     image: '/team/hayley.png',
     performanceReview: 'Exceeds Expectations (While Lowering Them)',
     sultryTitle: 'The Professional',
     bullets: [
-      'Refuses to participate in any aspect of the sultry rebrand on "professional grounds."',
+      'Refuses to participate in any aspect of the sultry rebrand on "professional, legal, and personal grounds."',
       'Has created a separate email signature that states "Views expressed are not necessarily seductive."',
-      'The Color-Coded Spreadsheet of Doom now includes a column for "Cringe Risk Assessment."',
-      'Maintains a folder called "Evidence For The Employment Tribunal" that she shows Aaron regularly.'
-    ]
-  },
-  {
-    name: 'Pete Nicholls',
-    role: 'Chief Technology Officer & Keeper of the Legacy Spaghetti [DEMOTED: Now Also Helpdesk]',
-    previousRole: 'Chief Technology Officer & Keeper of the Legacy Spaghetti',
-    tagline: '"It\'s not a bug, it\'s an undocumented feature. No, I will not make it \'sexier.\'"',
-    image: '/team/pete.png',
-    performanceReview: 'Needs Improvement (System-Wide)',
-    sultryTitle: 'The Reluctant',
-    bullets: [
-      'Was asked to make the website "more seductive." Added a purple gradient. Left.',
-      'Refused point-blank to implement "suggestive loading animations."',
-      'The server room remains a fog-machine-free zone by his direct order.',
-      'Has started wearing noise-cancelling headphones to avoid hearing about "the pivot."'
+      'The Color-Coded Spreadsheet of Doom™ now includes a column for "Cringe Risk Assessment."',
+      'Maintains a folder called "Evidence For The Employment Tribunal" that she shows Aaron weekly.'
     ]
   },
   {
     name: 'James Leech',
-    role: 'Senior Partnerships & Artisanal Handshake Specialist [LATERAL MOVE: Now Reports to His Nephew]',
+    role: 'Senior Partnerships & Artisanal Handshake Specialist [Now Reports to His Nephew]',
     previousRole: 'Senior Partnerships & Artisanal Handshake Specialist',
-    tagline: '"I don\'t need a business card. I have an aura. And my nephew has \'better cheekbones.\'"',
+    tagline: '"I don\'t need a roll-neck. I have decades of accumulated charm. And my handshake has always been... firm."',
     image: '/team/james.png',
     performanceReview: 'Adequate (Relative to New Hires)',
     sultryTitle: 'The Classic',
     bullets: [
-      'Skeptical of the sultry rebrand until Neil explained it involved "more lunches, more wine."',
+      'Skeptical of the sultry rebrand until Neil explained it involved "more lunches, more wine, more lingering."',
       'Now reports to his nephew Riccardo, who was hired specifically for his "smouldering pitch energy."',
       'Maintains that his handshake has "always been sensual" and doesn\'t need rebranding.',
-      'Has been asked to do fewer winks at client meetings. He has agreed to try.'
+      'Has been asked to do fewer winks at client meetings. He has agreed to try. Results: mixed.'
     ]
   },
   {
     name: 'Sam Leech',
-    role: 'Junior Partnerships & Chief Relevance Liaison [REORG: Now Co-Chief Relevance with Emma]',
+    role: 'Junior Partnerships & Chief Relevance Liaison [Co-Chief Relevance with Cousin Emma]',
     previousRole: 'Junior Partnerships & Chief Relevance Liaison',
-    tagline: '"Our brand sentiment is up, but our dignity is at an all-time low."',
+    tagline: '"Our brand sentiment is up, but our dignity is at an all-time low. Fair trade-off? Absolutely not."',
     image: '/team/sam.png',
     performanceReview: 'Meets Expectations (Barely)',
     sultryTitle: 'The Witness',
     bullets: [
-      'Now shares title with cousin Emma, whose "glow-up energy" is considered "more on-brand."',
-      'Has been tasked with making Slough sound "mysterious and alluring" in social copy.',
-      'Recently captioned a LinkedIn post "Come... to Slough" and immediately regretted it.',
-      'Maintains a secret document ranking the rebrand ideas by "likelihood of going viral for wrong reasons."'
+      'Now shares title with cousin Emma, whose "glow-up energy" is considered "significantly more on-brand."',
+      'Has been tasked with making Slough sound "mysterious and alluring" in all social copy. Progress: questionable.',
+      'Recently captioned a LinkedIn post "Come... to Slough" and immediately regretted everything.',
+      'Maintains a secret document ranking rebrand ideas by "likelihood of going viral for the wrong reasons."'
+    ]
+  },
+  {
+    name: 'Riccardo Leech',
+    role: 'Chief Disruption Officer & Sommelier of Seduction Strategy',
+    previousRole: 'Wine Enthusiast & Nephew',
+    tagline: '"Move fast and smoulder. Preferably near a wind machine. Always in a roll-neck."',
+    image: '/team/leech/riccardo_pitch.jpg',
+    performanceReview: 'Smoulder Index: Maximum',
+    sultryTitle: 'The Disruptor',
+    bullets: [
+      'Hired after Aaron saw his "wine tasting video" and declared him "the face of the pivot."',
+      'Owns seventeen black roll-necks and describes them as "my uniform of strategic seduction."',
+      'Has proposed replacing all email sign-offs with "Warmly, with intent." Dan has objected.',
+      'Uncle James now reports to him. James describes this as "completely fine" (unconvincingly).'
+    ]
+  },
+  {
+    name: 'Emma Leech',
+    role: 'Co-Chief Relevance Officer & Director of Executive Presence',
+    previousRole: 'Transformation Specialist & Cousin',
+    tagline: '"From kitchen casual to boardroom bombshell in 9 seconds flat. That\'s not a glow-up. That\'s a statement."',
+    image: '/team/leech/emma_ballroom.jpg',
+    performanceReview: 'Transformation Index: Elite',
+    sultryTitle: 'The Arrival',
+    bullets: [
+      'The "kitchen-to-ballroom glow-up video" is now mandatory viewing in the onboarding pack.',
+      'Arrived at every meeting in full black-tie for the first month "to establish baseline expectations."',
+      'Co-Chief Relevance with Sam, whom she refers to as "my understudy." Sam strongly disputes this.',
+      'Has proposed renaming quarterly reviews "Evolution Galas." Dan is still drafting his objection.'
     ]
   },
   {
     name: 'Katrina Dawson',
-    role: 'Chief Financial Officer (CFO) & Dream-Crusher General [STATUS: Strategic Sabbatical]',
+    role: 'Chief Financial Officer & Dream-Crusher General [STATUS: Strategic Sabbatical in Greece]',
     previousRole: 'Chief Financial Officer (CFO) & Dream-Crusher General',
-    tagline: '"Numbers don\'t lie. Neither do I. WHAT is happening to this company?"',
+    tagline: '"Numbers don\'t lie. Neither do I. WHAT ON EARTH is happening to my company??"',
     image: '/team/katrina.jpg',
     performanceReview: 'On Leave (Well-Deserved)',
     sultryTitle: 'The Absent',
     bullets: [
-      'Currently on "strategic sabbatical" that conveniently began the day the rebrand was announced.',
-      'Sends increasingly alarmed postcards from Greece: "WHAT DO YOU MEAN PERFUME CAMPAIGN?"',
-      'Has blocked the budget for "strategic boudoir photography" seventeen times remotely.',
-      'Latest postcard simply read: "I am not coming back until this is over. Love, Katrina. P.S. NO."'
+      'Currently on "strategic sabbatical" that conveniently began the exact day the rebrand was announced.',
+      'Sends increasingly alarmed postcards from Greece: "WHAT DO YOU MEAN PERFUME CAMPAIGN??"',
+      'Has blocked the budget for "strategic boudoir photography" eighteen times remotely. And counting.',
+      'Latest postcard simply read: "I am not coming back until this is over. Love, Katrina. P.S. ABSOLUTELY NOT."'
     ]
   },
   {
     name: 'Dan Dawson',
-    role: 'Head of Compliance, Risk & Professional Skeptic [EXPANDED: Now Also Decency Officer]',
+    role: 'Head of Compliance, Risk & Professional Skeptic [Now Also Chief Decency Officer]',
     previousRole: 'Head of Compliance, Risk & Professional Skeptic',
-    tagline: '"I\'m not saying this rebrand violates employment law, but I am saying my resignation letter is drafted."',
+    tagline: '"I\'m not saying this rebrand violates employment law, but I am saying my resignation letter is on draft number 48."',
     image: '/team/dan.png',
     performanceReview: 'Exceeds at Obstruction',
     sultryTitle: 'The Objection',
     bullets: [
-      'Has filed fourteen formal objections to the "Sultry Synergy" rebrand under various regulations.',
-      'Created a mandatory training module called "What HR Considers \'Smouldering\' vs \'Misconduct.\'"',
+      'Has filed 47 formal objections to the "Sultry Synergy" rebrand under various regulations.',
+      'Created a mandatory training module called "What HR Considers Smouldering vs Misconduct."',
       'The "Black List" now includes an entire section on "Prohibited Suggestive Taglines."',
-      'Views the new hires as "a compliance investigation waiting to happen" but has been overruled.'
+      'Views all new hires as "a compliance investigation waiting to happen." He was overruled.'
     ]
   }
 ];
+
+// Pete Nicholls - Non-Executive Ambassador (kept at arm's length)
+const PETE_NICHOLLS = {
+  name: 'Pete Nicholls',
+  role: 'Non-Executive Ambassador of Unsolicited Charm',
+  officialTitle: 'Brand Ambassador Emeritus & Technical Advisor (Estranged)',
+  tagline: '"I\'m the CTO. Chief TECHNOLOGY Officer. Not Chief Thirst Officer. Please stop asking me to make things sexier."',
+  image: '/team/pete.png',
+  performanceReview: 'Needs Improvement (At Participating)',
+  sultryTitle: 'The Abstainer',
+  currentLocation: 'The café. Indefinitely.',
+  hrStatus: 'Maintained at professional distance',
+  bullets: [
+    'Was asked to make the website "more seductive." Added a purple gradient. Left for the café.',
+    'Refused point-blank to implement "suggestive loading animations." Server room remains a fog-machine-free zone.',
+    'Currently wearing noise-cancelling headphones to avoid all discussion of "the pivot."',
+    'Has been redesignated as "Non-Executive" after refusing to attend the sultry rebrand photoshoot.',
+    'Maintains technical oversight from a safe distance. Usually The Pig. Sometimes the café. Never the boardroom.',
+    'HR has agreed to "respect his boundaries" which is corporate for "he\'s hiding from Aaron."'
+  ]
+};
 
 // ============================================
 // THE NEW ARRIVALS - RICCARDO & EMMA LEECH
@@ -455,25 +491,254 @@ const SERVICES = [
 ];
 
 // ============================================
-// AI COPILOT RESPONSES - SULTRY EDITION
+// SEDUCEAI™ RESPONSE ENGINE - COMPREHENSIVE INNUENDO EDITION
 // ============================================
 
-const COPILOT_RESPONSES = [
-  "I've consulted with Aaron's intuition and the answer is: 'Let me gaze thoughtfully into the middle distance and get back to you.'",
-  "According to my Smoulder Analytics™, you should definitely expense that dinner. Make it candlelit.",
-  "I've run the numbers through our Sultry Engine™ and they suggest... intense eye contact with the spreadsheet.",
-  "Mercury is in retrograde, so all seductive business communications should be postponed until never.",
-  "Have you tried the slow-motion approach? Walk into that meeting like it's a perfume advert.",
-  "Lisa says no. She didn't even hear the question. The answer is still no.",
-  "I've processed your request through the Transformation Framework™. Have you considered a dramatic reveal?",
-  "My algorithms suggest this is Pete's fault. He refuses to smoulder. Confidence level: 94%.",
-  "The Glow-Up Index indicates you need 40% more statement jewellery in this presentation.",
-  "Riccardo has already gazed intensely at this problem. It signed a contract out of discomfort.",
-  "Emma recommends arriving to that meeting in black-tie. 'Establish dominance through glamour.'",
-  "Let me check with Katrina— oh wait, she's sent another postcard that just says 'NO' in capitals.",
-  "Analysis complete: This situation requires atmospheric fog and a wind machine. Deploying vibes.",
-  "According to the Sultry Synergy Protocol, the solution is wine. It's always wine.",
-  "Dan has flagged this query as 'potentially inappropriate.' But in a hot way. No wait, that's also flagged."
+const FAKE_TOOL_CALLS = [
+  "🔧 Consulting fog machine...",
+  "🍷 Analysing wine pairing compatibility...",
+  "👀 Calculating optimal smoulder angle...",
+  "💨 Deploying atmospheric vibes...",
+  "🎭 Measuring cheekbone magnetism index...",
+  "🕯️ Initiating candlelight protocol...",
+  "💋 Processing sultry synergy levels...",
+  "🔥 Gauging roll-neck seduction factor...",
+  "🌙 Checking Mercury's position...",
+  "✨ Consulting Angelique's crystals...",
+  "📊 Running smoulder analytics...",
+  "🎪 Querying Pete's browser history... access denied (thankfully)...",
+  "💎 Calculating statement necklace requirements...",
+  "🎬 Buffering slow-motion entrance sequence...",
+  "🌫️ Locating hidden fog machine (Lisa has moved it again)...",
+  "📮 Intercepting Katrina's latest postcard from Greece...",
+  "🎵 Cueing seductive background music..."
+];
+
+const PERSON_RESPONSES: Record<string, string[]> = {
+  aaron: [
+    "Aaron says: 'Let me gaze thoughtfully into the middle distance... yes, the answer is synergy. It's always synergy.'",
+    "Aaron's patented Meaningful Stare™ has resolved your query. The answer involves candles and a wind machine.",
+    "According to Aaron, the solution is to 'come... to synergy.' He paused dramatically for 47 seconds before saying that.",
+    "Aaron has consulted his vision board. It says you need more atmospheric presence and fewer spreadsheets.",
+    "Aaron recommends addressing this in a 'low, strategic murmur' over a candlelit dinner. Expenses are pre-approved.",
+    "Aaron's response: 'Have you tried looking at it... intensely?' He held eye contact for an uncomfortable duration.",
+    "Aaron suggests you need to 'smoulder at the problem' until it surrenders. This is actual company policy now."
+  ],
+  lisa: [
+    "Lisa says no. She didn't hear the question. The answer is still no.",
+    "Lisa has pre-emptively filed this query under 'Things Aaron Will Regret.' She sends her regards.",
+    "Lisa's response: 'I've hidden the fog machine again, and you can't have it back.'",
+    "According to Lisa's Damage Control Dashboard™, whatever you're planning is a liability. Proceed with extreme caution.",
+    "Lisa has updated her resignation letter draft. This is the 47th revision this quarter. She'll be in touch.",
+    "Lisa's risk assessment gives your idea a 'High Cringe Probability' rating. She recommends therapy.",
+    "Lisa would like you to know that the sultry rebrand was not her idea and she maintains a legal distance from it."
+  ],
+  neil: [
+    "Neil's advice: 'The deal isn't sealed until someone whispers synergy across a candlelit table.' He's available for dinner.",
+    "Neil is currently 'incubating' your query at The Pig. He'll respond after the fourth glass of wine. Maybe.",
+    "Neil reports that the solution requires 'intimate stakeholder engagement.' He's already booked a table.",
+    "According to Neil, that deal from 2014 is 'thisclose' to closing. Any day now. Probably. Definitely by Q7.",
+    "Neil has entered 'Method Acting Mode' for the rebrand. All responses will be delivered in a low murmur.",
+    "Neil describes your problem as requiring 'slow-burn seduction of the market.' Timeline: unclear. Wine budget: unlimited.",
+    "Neil says he'll handle this 'personally' at his next 'intimate stakeholder encounter' (Tuesday lunch, The Ivy)."
+  ],
+  angelique: [
+    "Angelique has consulted Venus and your chakras. Both suggest more mood lighting and fewer spreadsheets.",
+    "According to Angelique's cosmic reading, Mercury is in retrograde and so are your Q4 targets. Namaste.",
+    "Angelique recommends a 'sensual idea exchange' to resolve this. HR has been notified (again).",
+    "Angelique says your brand magnetism needs awakening. She's scheduling you for a mandatory crystal session.",
+    "The stars suggest this is a 'Venus energy deficiency.' Angelique prescribes candles, wine, and meaningful glances.",
+    "Angelique has detected 'blocked synergy pathways.' Her workshop 'Unleashing Your Inner Brand Magnetism' awaits.",
+    "According to Angelique, you can't hit Q4 targets if your chakras aren't... awakened. She's lit some incense."
+  ],
+  hayley: [
+    "Hayley's response has been documented in triplicate and stored in the Color-Coded Spreadsheet of Doom™.",
+    "Hayley says: 'Views expressed are not necessarily seductive.' This is now her legal disclaimer.",
+    "Hayley has flagged your query in the 'Evidence For The Employment Tribunal' folder. For safekeeping.",
+    "According to Hayley's Cringe Risk Assessment, this idea scores 9.7 out of 10. She advises retreat.",
+    "Hayley declines to participate in any aspect of this on 'professional grounds.' Her email signature confirms this.",
+    "Hayley has created a legally admissible historical record of this conversation. You're welcome.",
+    "Hayley's professional fire-extinguisher is primed and ready. She expects to need it."
+  ],
+  james: [
+    "James says his handshake has 'always been sensual' and doesn't need your feedback, thank you very much.",
+    "Uncle James reports that deals used to close with a wink and a firm grip. He's been asked to do fewer winks.",
+    "James maintains his networking predates Riccardo's birth, and his cufflinks are 'vintage allure.'",
+    "James has agreed to 'try fewer winks at client meetings.' No promises on the knowing glances though.",
+    "James says Riccardo may have the cheekbones, but he has 'decades of accumulated charm.' Allegedly.",
+    "James now reports to his nephew. He describes this situation as 'absolutely fine' (unconvincingly).",
+    "James wants you to know that in his day, 'we didn't need roll-necks to close deals.' Just cufflinks and confidence."
+  ],
+  sam: [
+    "Sam recently captioned a LinkedIn post 'Come... to Slough' and immediately regretted it. Lessons were learned.",
+    "Sam maintains a secret document ranking rebrand ideas by 'likelihood of going viral for wrong reasons.' Yours is high.",
+    "Sam says brand sentiment is up but dignity is at an all-time low. Fair trade-off? Unclear.",
+    "Sam has been asked to make Slough sound 'mysterious and alluring.' Progress: minimal. Despair: substantial.",
+    "Sam would like to remind everyone that sharing 'Co-Chief Relevance' with Emma is 'completely fine.' (It isn't.)",
+    "Sam's response: 'Please don't make me caption anything else. I'm still recovering from the Slough incident.'",
+    "Sam says the social metrics look great. The comments section, however, requires therapy."
+  ],
+  riccardo: [
+    "Riccardo has gazed intensely at your problem. It has signed a contract out of discomfort.",
+    "According to Riccardo, all business should feel like 'a fragrance advert.' He's ordered more wind machines.",
+    "Riccardo recommends replacing your email sign-off with 'Warmly, with intent.' Dan has objected.",
+    "Riccardo says the wine you're drinking is 'adequate.' His roll-neck communicates disappointment.",
+    "Riccardo's sommelier instincts suggest pairing this problem with a full-bodied Merlot and meaningful silence.",
+    "Riccardo has deployed his patented Slow-Motion Wine Swirl™. Your query has been seduced into submission.",
+    "Riccardo believes wine-swirling is '60% strategy, 40% theatre.' He applies this to all business activities."
+  ],
+  emma: [
+    "Emma recommends arriving in black-tie. 'Establish baseline expectations through glamour.'",
+    "According to Emma's Transformation Framework™, every presentation needs a 'reveal moment.' Where's yours?",
+    "Emma went from kitchen to boardroom in 9 seconds. She believes you should aim for similar efficiency.",
+    "Emma's glow-up energy suggests you need 40% more statement jewellery in this presentation.",
+    "Emma has proposed renaming quarterly reviews 'Evolution Galas.' Dan is still drafting his objection.",
+    "Emma says Sam is 'her understudy.' Sam disputes this characterisation strongly.",
+    "Emma's advice: 'Why settle for a seat at the table when you can make an entrance that stops the entire room?'"
+  ],
+  katrina: [
+    "Katrina has sent another postcard from Greece. It just says 'NO' in capitals. Followed by 'WHAT.'",
+    "Katrina's strategic sabbatical conveniently began the day the rebrand was announced. Coincidence? Unlikely.",
+    "Katrina has blocked this budget request remotely. This is the 18th time. She's very efficient.",
+    "Katrina's latest postcard reads: 'I am not coming back until this is over. Love, Katrina. P.S. ABSOLUTELY NOT.'",
+    "According to Katrina's postcards, the entire company has 'lost the plot.' She sends her warm(ish) regards.",
+    "Katrina asks: 'WHAT DO YOU MEAN PERFUME CAMPAIGN?' She asks this frequently. The answer never satisfies.",
+    "The numbers don't lie. Neither does Katrina. And both are screaming from Greece."
+  ],
+  dan: [
+    "Dan has flagged this query as 'potentially inappropriate.' He flags most things. It's his purpose.",
+    "Dan has filed a formal objection to your question. This is objection #48 this quarter.",
+    "According to Dan's compliance training module, what you're suggesting is 'borderline smouldering.' Proceed with caution.",
+    "Dan wants you to know the difference between 'professional presence' and 'misconduct.' There's a mandatory training.",
+    "Dan has added this to 'The Black List.' There's now an entire section on 'Prohibited Suggestive Taglines.'",
+    "Dan's resignation letter is drafted. He updates it daily. The latest version is 47 pages.",
+    "Dan describes the new hires as 'a compliance investigation waiting to happen.' He was overruled."
+  ],
+  pete: [
+    "Pete says it's not a bug, it's an undocumented feature. And no, he won't make it 'sexier.'",
+    "Pete has refused point-blank to implement 'suggestive loading animations.' The server room remains a smoulder-free zone.",
+    "Pete added a purple gradient to the website when asked to make it 'more seductive.' Then he left for the café.",
+    "Pete is wearing noise-cancelling headphones to avoid hearing about 'the pivot.' He's been there for weeks.",
+    "Pete maintains the server room is a fog-machine-free zone by his direct order. This is non-negotiable.",
+    "According to Pete, the system architecture is 'legacy spaghetti' and your ideas are 'legacy worse.'",
+    "Pete has gone to the café indefinitely. He refuses to participate. We respect his boundaries.",
+    "Pete's response: 'I'm the CTO. Chief TECHNOLOGY Officer. Not Chief Thirst Officer. Please stop.'"
+  ]
+};
+
+const TOPIC_RESPONSES: Record<string, string[]> = {
+  wine: [
+    "According to our Sommelier of Seduction™, this situation calls for a full-bodied Merlot and meaningful silence.",
+    "Wine pairing analysis complete: Your problem goes best with a crisp Chablis and 40% more atmospheric lighting.",
+    "Riccardo is swirling wine contemplatively. The answer will emerge once he's achieved peak sommelier energy.",
+    "Wine budget: approved. Wine strategy: intense. Wine results: imminent. Wine regrets: tomorrow morning.",
+    "The wine cellar has been consulted. It recommends 'drinking your way to clarity.' Neil endorses this.",
+    "Emergency Wine Protocol engaged. Synergy levels critical. Solutions incoming after the third glass."
+  ],
+  money: [
+    "Katrina has intercepted your budget request from Greece. Her postcard response: 'HA. HA. HA. NO.'",
+    "Lisa's financial analysis suggests this idea costs 'more than we can afford in dignity.'",
+    "According to our Intimate Expense Optimisation™, candlelit dinners are always approved. Accountability optional.",
+    "The budget has been seduced. Unfortunately, Katrina has un-seduced it remotely.",
+    "Financial projection: Unlimited potential. Actual budget: Whatever Lisa hid from Aaron.",
+    "Numbers don't lie. Neither does Katrina. The budget is 'strategically unavailable.'"
+  ],
+  tech: [
+    "Pete says the server can't handle more 'sultry features.' Also, he's still in the café.",
+    "Technical analysis: Your idea is 60% impossible, 30% inadvisable, and 10% already Pete's fault.",
+    "The tech stack is 'legacy spaghetti' according to Pete. Adding 'sexy' would make it 'legacy carbonara.'",
+    "System status: Functional. Pete's patience: Depleted. Fog machine integration: Denied.",
+    "According to Pete's refusal, suggestive loading animations are 'not happening.' Server room remains pure.",
+    "Pete added a purple gradient. That's all the 'tech allure' you're getting. Take it or leave it."
+  ],
+  slough: [
+    "Come... to Slough. (Sam still hasn't recovered from posting this. Please be gentle.)",
+    "Slough has been described as 'mysterious and alluring' in exactly zero focus groups.",
+    "The Slough Tourism Board has not returned our calls. They may be screening us.",
+    "Making Slough sound seductive remains Sam's white whale. Progress: questionable.",
+    "'Come to Slough' tested poorly. 'Come... to Slough' tested worse. We're running out of punctuation.",
+    "Slough: Where synergy comes to... exist. We're workshopping the tagline."
+  ],
+  christmas: [
+    "Christmas party theme: 'Disruption & Diamonds.' Dress code: Black-tie. Fog machine: Location classified.",
+    "The party agenda features Angelique's 'Awakening Your Inner Brand Magnetism' session. Attendance optional. Judgement guaranteed.",
+    "Slow-motion dancing is confirmed for 23:00. Pete is reluctantly DJing. Everything will be in half-speed.",
+    "Katrina's video call from Greece is scheduled for 23:30. Expected content: concerned shouting.",
+    "Dan will read legal disclaimers between each award. All smouldering is non-contractual.",
+    "Emergency Wine Protocol activates at 23:00. It's tradition. It's survival. It's mandatory."
+  ],
+  greece: [
+    "Katrina remains strategically sabbatical'd in Greece. Her postcards are becoming increasingly capitalised.",
+    "Latest dispatch from Greece: 'WHAT HAVE YOU DONE TO MY COMPANY?' Standard communication.",
+    "Katrina sends warm regards from Greece. 'Warm' meaning 'furious.' 'Regards' meaning 'warnings.'",
+    "Greece update: Katrina has excellent wifi for sending alarmed postcards. Unfortunately.",
+    "The Greek postal service is handling an unusual volume of mail from one very stressed CFO.",
+    "Katrina's sabbatical was 'strategic.' The strategy: emotional preservation at a safe distance."
+  ],
+  seduction: [
+    "Seduction Strategy: Engaged. Smoulder Index: Climbing. HR: Notified.",
+    "According to Operation Sultry Synergy, the solution involves more intense eye contact. Always.",
+    "Allure levels: Maximum. Professionalism: Negotiable. Dan's objections: Filed.",
+    "The Synergy Seduction Protocol recommends candlelight, wine, and 'meaningful stakeholder glances.'",
+    "Sultry Synergy status: Active. All communications now delivered in a low, strategic murmur.",
+    "Seduction analytics suggest you're at 73% smoulder capacity. Room for improvement. Room for wine."
+  ],
+  fog: [
+    "Fog machine location: CLASSIFIED. Lisa has hidden it. Aaron has found it. Lisa has re-hidden it.",
+    "Atmospheric fog deployment: Requested. Lisa's approval: Denied. Aaron's sadness: Palpable.",
+    "The fog machine remains a contested resource. Current custodian: Unknown. Probably Lisa's desk drawer.",
+    "According to fog logistics, we have enough machine for one dramatic entrance. Use wisely.",
+    "Fog machine integration with the server room: DENIED (Pete, emphatic).",
+    "The fog machine is a metaphor for this company: Everyone wants it, Lisa controls it, nobody knows where it is."
+  ],
+  meeting: [
+    "All meetings are now classified as 'intimate stakeholder encounters.' Calendar invites updated accordingly.",
+    "Meeting recommendation: Arrive in slow-motion. Establish dominance through dramatic entrance.",
+    "The meeting room has been equipped with mood lighting. Productivity: unclear. Vibes: intense.",
+    "According to Emma's protocol, all meetings require a 'reveal moment.' What's yours?",
+    "Meeting attire suggestion: Roll-neck (Riccardo), Statement jewellery (Emma), Noise-cancelling headphones (Pete).",
+    "Wind machine reserved for the boardroom. Hair flicks: authorised. Dan's objection: noted."
+  ]
+};
+
+const FALLBACK_RESPONSES = [
+  "I've consulted the collective consciousness of Bettany Global, and the answer is: more candles, fewer spreadsheets.",
+  "According to my Smoulder Analytics™, whatever you're doing needs 40% more atmospheric presence.",
+  "Mercury is in retrograde, so all business communications should be delivered in a sultry whisper. It's policy now.",
+  "Analysis complete: This situation requires a fog machine, a wind machine, and absolutely zero Pete involvement.",
+  "My algorithms suggest you should 'gaze intensely at the problem until it surrenders.' Confidence: 94%.",
+  "Have you tried the slow-motion approach? Walk into that meeting like you're in a fragrance advert.",
+  "According to the Transformation Framework™, you need a dramatic reveal. Perhaps a glow-up montage?",
+  "The Sultry Synergy Protocol recommends wine. It's always wine. Wine is the answer.",
+  "Lisa has pre-emptively said no to whatever you're thinking. She's usually right. Proceed anyway.",
+  "Aaron is gazing into the middle distance, formulating a response. It will be profound. Probably.",
+  "Let me check with Katrina— oh wait, her latest postcard just says 'STOP' in seventeen languages.",
+  "Dan has flagged this conversation for review. Standard procedure. Everything is flagged eventually.",
+  "Roll-neck magnetism levels: optimal. Cheekbone index: elevated. Synergy: imminent.",
+  "The Glow-Up Index suggests you need more statement pieces and fewer follow-up emails.",
+  "Emergency Wine Protocol standing by. Synergy levels critical. Solutions: wine-adjacent."
+];
+
+const SUGGESTED_PROMPTS = [
+  "What would Aaron do?",
+  "Is this expense appropriate?",
+  "Where's the fog machine?",
+  "How do I smoulder professionally?",
+  "What's Katrina's latest postcard?",
+  "Should I wear a roll-neck?",
+  "Tell me about Neil's deal",
+  "Is Mercury in retrograde?",
+  "Make Slough sound sexy",
+  "Emergency wine protocol"
+];
+
+const AGENTIC_PRODUCTS = [
+  { name: "Strategic Fog Machine Rental", price: "£847/hour", desc: "Because every presentation deserves atmosphere" },
+  { name: "Executive Roll-Neck Collection", price: "£299 each", desc: "Seventeen shades of black. All magnetic." },
+  { name: "Wind Machine for Hair Moments", price: "£1,200/day", desc: "Slow-motion entrances, guaranteed" },
+  { name: "Candle-Lit Dinner Expenses", price: "Pre-approved", desc: "Intimate stakeholder encounters await" },
+  { name: "Mercury Retrograde Insurance", price: "£∞", desc: "Angelique says you need this" },
+  { name: "Statement Necklace Bundle", price: "£2,400", desc: "Emma-approved dominance accessories" }
 ];
 
 // ============================================
@@ -612,9 +877,10 @@ function BettanySite() {
   const [synergy, setSynergy] = useState(85);
   const retrograde = true; // Always in retrograde for maximum drama
   const [chaosMode, setChaosMode] = useState(false);
-  const [showCopilot, setShowCopilot] = useState(false);
-  const [copilotMessages, setCopilotMessages] = useState<{type: 'user' | 'bot', text: string}[]>([]);
+  const [copilotMessages, setCopilotMessages] = useState<{type: 'user' | 'bot' | 'thinking' | 'product', text: string, product?: typeof AGENTIC_PRODUCTS[0]}[]>([]);
   const [copilotInput, setCopilotInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const [currentThinkingStep, setCurrentThinkingStep] = useState('');
   const [sharePrice, setSharePrice] = useState(generateSharePrice());
   const [shareTrend, setShareTrend] = useState<'up' | 'down'>('up');
   const [currentOrgChart, setCurrentOrgChart] = useState(0);
@@ -623,6 +889,7 @@ function BettanySite() {
   const pressReleaseCloseRef = useRef<HTMLButtonElement>(null);
   const [smoulderLevel, setSmoulderLevel] = useState(73);
   const copilotEndRef = useRef<HTMLDivElement>(null);
+  const heroInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -659,14 +926,84 @@ function BettanySite() {
     copilotEndRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [copilotMessages]);
 
-  const handleCopilotSubmit = () => {
-    if (!copilotInput.trim()) return;
-    setCopilotMessages(prev => [...prev, { type: 'user', text: copilotInput }]);
+  const getIntelligentResponse = (input: string): { response: string; showProduct: boolean } => {
+    const lowerInput = input.toLowerCase();
+    
+    // Check for person-specific responses
+    for (const [person, responses] of Object.entries(PERSON_RESPONSES)) {
+      if (lowerInput.includes(person)) {
+        return { 
+          response: responses[Math.floor(Math.random() * responses.length)],
+          showProduct: Math.random() > 0.6 
+        };
+      }
+    }
+    
+    // Check for topic-specific responses
+    for (const [topic, responses] of Object.entries(TOPIC_RESPONSES)) {
+      if (lowerInput.includes(topic)) {
+        return { 
+          response: responses[Math.floor(Math.random() * responses.length)],
+          showProduct: Math.random() > 0.5
+        };
+      }
+    }
+    
+    // Fallback responses
+    return { 
+      response: FALLBACK_RESPONSES[Math.floor(Math.random() * FALLBACK_RESPONSES.length)],
+      showProduct: Math.random() > 0.4
+    };
+  };
+
+  const handleCopilotSubmit = async (inputOverride?: string) => {
+    const input = inputOverride || copilotInput;
+    if (!input.trim()) return;
+    
+    setCopilotMessages(prev => [...prev, { type: 'user', text: input }]);
     setCopilotInput('');
-    setTimeout(() => {
-      const response = COPILOT_RESPONSES[Math.floor(Math.random() * COPILOT_RESPONSES.length)];
-      setCopilotMessages(prev => [...prev, { type: 'bot', text: response }]);
-    }, 1000);
+    setIsTyping(true);
+    
+    // Simulate thinking steps with fake tool calls
+    const numSteps = 2 + Math.floor(Math.random() * 3);
+    const shuffledTools = [...FAKE_TOOL_CALLS].sort(() => Math.random() - 0.5);
+    
+    for (let i = 0; i < numSteps; i++) {
+      setCurrentThinkingStep(shuffledTools[i % shuffledTools.length]);
+      await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 400));
+    }
+    
+    setCurrentThinkingStep('');
+    
+    // Get response based on input
+    const { response, showProduct } = getIntelligentResponse(input);
+    
+    // Simulate typing effect
+    let currentText = '';
+    const words = response.split(' ');
+    
+    for (let i = 0; i < words.length; i++) {
+      currentText += (i === 0 ? '' : ' ') + words[i];
+      setCopilotMessages(prev => {
+        const newMessages = [...prev];
+        const lastMsg = newMessages[newMessages.length - 1];
+        if (lastMsg && lastMsg.type === 'bot') {
+          lastMsg.text = currentText;
+          return newMessages;
+        }
+        return [...newMessages, { type: 'bot', text: currentText }];
+      });
+      await new Promise(resolve => setTimeout(resolve, 30 + Math.random() * 50));
+    }
+    
+    setIsTyping(false);
+    
+    // Maybe show a product card
+    if (showProduct) {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      const product = AGENTIC_PRODUCTS[Math.floor(Math.random() * AGENTIC_PRODUCTS.length)];
+      setCopilotMessages(prev => [...prev, { type: 'product', text: '', product }]);
+    }
   };
 
   const cycleOrgChart = () => {
@@ -785,8 +1122,8 @@ function BettanySite() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            {/* Hero Section - Sultry Edition */}
-            <header className="hero-gradient" style={{ textAlign: 'center', padding: '8rem 2rem', position: 'relative' }}>
+            {/* Hero Section - SeduceAI™ Agentic Commerce Experience */}
+            <header className="hero-gradient" style={{ textAlign: 'center', padding: '4rem 2rem 6rem', position: 'relative', minHeight: '100vh' }}>
               <div className="hero-fog"></div>
               {chaosMode && (
                 <div style={{ position: 'absolute', top: '20%', left: '50%', transform: 'translateX(-50%)', fontSize: '10rem', opacity: 0.1, pointerEvents: 'none', color: 'var(--corporate-gold)' }}>
@@ -798,24 +1135,255 @@ function BettanySite() {
                 animate={{ opacity: 1, y: 0 }}
                 style={{ position: 'relative', zIndex: 1 }}
               >
-                <div className="badge" style={{ background: '#ff4d4d', color: 'white', marginBottom: '1rem', padding: '0.5rem 1rem' }}>
-                  🔥 2026: OPERATION SULTRY SYNERGY 🔥
+                <div className="badge" style={{ background: '#ff4d4d', color: 'white', marginBottom: '0.75rem', padding: '0.4rem 0.8rem', fontSize: '0.7rem' }}>
+                  🔥 OPERATION SULTRY SYNERGY IS GO 🔥
                 </div>
-                <h1 className={`shimmer-text ${chaosMode ? 'flicker' : ''}`} style={{ fontSize: 'min(10vw,4.5rem)', marginBottom: '1rem', lineHeight: 1.1 }}>
+                <h1 className={`shimmer-text ${chaosMode ? 'flicker' : ''}`} style={{ fontSize: 'min(8vw,3.5rem)', marginBottom: '0.5rem', lineHeight: 1.1 }}>
                   {chaosMode ? 'SMOULDER OVERLOAD' : 'Come... To Synergy'}
                 </h1>
-                <p style={{ maxWidth: '700px', margin: '1.5rem auto', fontSize: '1.5rem', color: 'var(--corporate-light)', fontStyle: 'italic' }}>
-                  Desire. Disruption. Desperation.
-                </p>
-                <p style={{ maxWidth: '600px', margin: '1rem auto', fontSize: '1rem', color: 'var(--corporate-gray)' }}>
+                <p style={{ maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1rem', color: 'var(--corporate-gray)' }}>
                   When traditional consulting strategies fail, there's always... this.
                 </p>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2.5rem', flexWrap: 'wrap' }}>
+
+                {/* HERO SEDUCEAI COPILOT - THE MAIN EVENT */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.2 }}
+                  className="glass-card hero-copilot"
+                  style={{
+                    maxWidth: '700px',
+                    margin: '0 auto 2rem',
+                    padding: '0',
+                    overflow: 'hidden',
+                    border: '2px solid var(--corporate-gold)',
+                    background: 'rgba(10, 25, 47, 0.95)',
+                    backdropFilter: 'blur(20px)',
+                    textAlign: 'left'
+                  }}
+                >
+                  {/* Copilot Header */}
+                  <div style={{ 
+                    padding: '1rem 1.5rem', 
+                    borderBottom: '1px solid var(--glass-border)', 
+                    display: 'flex', 
+                    alignItems: 'center', 
+                    justifyContent: 'space-between',
+                    background: 'rgba(197, 160, 89, 0.1)'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                      <div style={{ 
+                        width: '36px', 
+                        height: '36px', 
+                        borderRadius: '50%', 
+                        background: 'linear-gradient(135deg, var(--corporate-gold), #ff4d4d)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
+                      }}>
+                        <Bot size={20} color="white" />
+                      </div>
+                      <div>
+                        <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--corporate-gold)' }}>
+                          SeduceAI™ 69.0
+                        </h2>
+                        <p style={{ margin: 0, fontSize: '0.65rem', color: 'var(--corporate-gray)', letterSpacing: '1px' }}>
+                          AGENTIC DESIRE ENGINE • LYNX-ADJACENT TECHNOLOGY
+                        </p>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <span className="badge urgent-blink" style={{ background: '#4ade80', color: 'var(--corporate-navy)', fontSize: '0.6rem', margin: 0 }}>LIVE</span>
+                      <span className="badge" style={{ background: 'rgba(255,77,77,0.2)', color: '#ff4d4d', fontSize: '0.6rem', margin: 0 }}>SULTRY MODE</span>
+                    </div>
+                  </div>
+
+                  {/* Messages Area */}
+                  <div style={{ 
+                    minHeight: '200px', 
+                    maxHeight: '300px', 
+                    overflowY: 'auto', 
+                    padding: '1rem 1.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem'
+                  }}>
+                    {copilotMessages.length === 0 && (
+                      <div style={{ textAlign: 'center', padding: '2rem 0' }}>
+                        <Flame size={40} color="var(--corporate-gold)" style={{ marginBottom: '1rem', opacity: 0.6 }} />
+                        <p style={{ color: 'var(--corporate-light)', fontSize: '1rem', marginBottom: '0.5rem' }}>
+                          Your Agentic Desire Engine awaits.
+                        </p>
+                        <p style={{ color: 'var(--corporate-gray)', fontSize: '0.8rem' }}>
+                          Ask about anyone on the team, strategy, wine, or fog machines.
+                        </p>
+                      </div>
+                    )}
+                    {copilotMessages.map((msg, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                      >
+                        {msg.type === 'user' && (
+                          <div style={{
+                            alignSelf: 'flex-end',
+                            background: 'var(--corporate-gold)',
+                            color: 'var(--corporate-navy)',
+                            padding: '0.75rem 1rem',
+                            borderRadius: '12px 12px 0 12px',
+                            maxWidth: '85%',
+                            marginLeft: 'auto',
+                            fontSize: '0.9rem',
+                            fontWeight: 500
+                          }}>
+                            {msg.text}
+                          </div>
+                        )}
+                        {msg.type === 'bot' && (
+                          <div style={{
+                            background: 'var(--glass)',
+                            border: '1px solid var(--glass-border)',
+                            padding: '0.75rem 1rem',
+                            borderRadius: '12px 12px 12px 0',
+                            maxWidth: '85%',
+                            fontSize: '0.9rem',
+                            lineHeight: 1.5
+                          }}>
+                            {msg.text}
+                          </div>
+                        )}
+                        {msg.type === 'product' && msg.product && (
+                          <div style={{
+                            background: 'rgba(197, 160, 89, 0.1)',
+                            border: '1px solid var(--corporate-gold)',
+                            padding: '1rem',
+                            borderRadius: '12px',
+                            maxWidth: '85%'
+                          }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                              <Sparkles size={14} color="var(--corporate-gold)" />
+                              <span style={{ fontSize: '0.65rem', color: 'var(--corporate-gold)', letterSpacing: '1px' }}>AGENTIC COMMERCE SUGGESTION</span>
+                            </div>
+                            <h4 style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', color: 'var(--corporate-light)' }}>{msg.product.name}</h4>
+                            <p style={{ margin: '0 0 0.5rem', fontSize: '0.8rem', color: 'var(--corporate-gray)' }}>{msg.product.desc}</p>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <span style={{ fontWeight: 700, color: 'var(--corporate-gold)' }}>{msg.product.price}</span>
+                              <button style={{ padding: '0.4rem 0.8rem', fontSize: '0.7rem' }}>Add to Basket</button>
+                            </div>
+                          </div>
+                        )}
+                      </motion.div>
+                    ))}
+                    {/* Thinking indicator */}
+                    {isTyping && currentThinkingStep && (
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.5rem',
+                          padding: '0.5rem 0.75rem',
+                          background: 'rgba(197, 160, 89, 0.1)',
+                          borderRadius: '20px',
+                          width: 'fit-content',
+                          fontSize: '0.8rem',
+                          color: 'var(--corporate-gold)'
+                        }}
+                      >
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+                        >
+                          <RefreshCw size={14} />
+                        </motion.div>
+                        {currentThinkingStep}
+                      </motion.div>
+                    )}
+                    <div ref={copilotEndRef} />
+                  </div>
+
+                  {/* Suggested Prompts */}
+                  {copilotMessages.length === 0 && (
+                    <div style={{ 
+                      padding: '0 1.5rem 1rem', 
+                      display: 'flex', 
+                      flexWrap: 'wrap', 
+                      gap: '0.5rem',
+                      justifyContent: 'center' 
+                    }}>
+                      {SUGGESTED_PROMPTS.slice(0, 5).map((prompt, i) => (
+                        <button
+                          key={i}
+                          onClick={() => handleCopilotSubmit(prompt)}
+                          style={{
+                            padding: '0.4rem 0.8rem',
+                            fontSize: '0.75rem',
+                            background: 'var(--glass)',
+                            border: '1px solid var(--glass-border)',
+                            borderRadius: '20px',
+                            color: 'var(--corporate-light)',
+                            fontWeight: 400
+                          }}
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Input Area */}
+                  <div style={{ 
+                    padding: '1rem 1.5rem', 
+                    borderTop: '1px solid var(--glass-border)', 
+                    display: 'flex', 
+                    gap: '0.75rem',
+                    background: 'rgba(0,0,0,0.2)'
+                  }}>
+                    <input
+                      ref={heroInputRef}
+                      type="text"
+                      value={copilotInput}
+                      onChange={e => setCopilotInput(e.target.value)}
+                      onKeyDown={e => e.key === 'Enter' && !isTyping && handleCopilotSubmit()}
+                      disabled={isTyping}
+                      placeholder="Ask me about synergy, smouldering, or wine..."
+                      aria-label="Chat with SeduceAI"
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        background: 'var(--glass)',
+                        border: '1px solid var(--glass-border)',
+                        borderRadius: '8px',
+                        padding: '0.75rem 1rem',
+                        color: 'var(--corporate-light)',
+                        fontSize: '0.95rem'
+                      }}
+                    />
+                    <button
+                      onClick={() => handleCopilotSubmit()}
+                      disabled={isTyping}
+                      style={{ 
+                        padding: '0.75rem 1.25rem', 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0.5rem',
+                        opacity: isTyping ? 0.5 : 1
+                      }}
+                    >
+                      <Send size={16} /> Seduce
+                    </button>
+                  </div>
+                </motion.div>
+
+                {/* CTA Buttons */}
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                   <button
                     onClick={() => navigate('disruptors')}
-                    style={{ background: 'white', color: 'var(--corporate-navy)', border: 'none', padding: '1rem 2rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    style={{ background: 'white', color: 'var(--corporate-navy)', border: 'none', padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
-                    <Flame size={18} /> Meet the New Arrivals
+                    <Flame size={16} /> Meet the Arrivals
                   </button>
                   <button
                     ref={pressReleaseTriggerRef}
@@ -824,9 +1392,9 @@ function BettanySite() {
                       pressReleaseRef.current?.showModal();
                       pressReleaseCloseRef.current?.focus();
                     }}
-                    style={{ background: 'transparent', color: 'white', border: '2px solid white', padding: '1rem 2rem', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+                    style={{ background: 'transparent', color: 'white', border: '2px solid white', padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '8px' }}
                   >
-                    <Newspaper size={18} /> The Sultry Pivot
+                    <Newspaper size={16} /> The Sultry Pivot
                   </button>
                 </div>
               </motion.div>
@@ -1025,13 +1593,13 @@ function BettanySite() {
                         loading="lazy"
                         decoding="async"
                         alt={member.name}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: chaosMode ? 0.4 : 0.8, filter: chaosMode ? 'grayscale(1) contrast(2)' : 'none' }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', opacity: chaosMode ? 0.4 : 0.8, filter: chaosMode ? 'grayscale(1) contrast(2)' : 'none' }}
                       />
                       <div style={{ position: 'absolute', top: '1rem', right: '1rem' }}>
                         <span className="badge" style={{ 
-                          background: member.performanceReview.includes('Leave') || member.performanceReview.includes('Improvement') 
+                          background: member.performanceReview.includes('Leave') || member.performanceReview.includes('Improvement') || member.performanceReview.includes('Participating')
                             ? 'rgba(248, 113, 113, 0.9)' 
-                            : member.performanceReview.includes('Exceeds') || member.performanceReview.includes('Literally')
+                            : member.performanceReview.includes('Exceeds') || member.performanceReview.includes('Literally') || member.performanceReview.includes('Maximum') || member.performanceReview.includes('Elite')
                             ? 'rgba(74, 222, 128, 0.9)'
                             : 'rgba(197, 160, 89, 0.9)',
                           color: 'var(--corporate-navy)',
@@ -1067,6 +1635,87 @@ function BettanySite() {
                     </div>
                   </motion.div>
                 ))}
+              </div>
+
+              {/* Pete Nicholls - Non-Executive Ambassador (kept at the bottom) */}
+              <div style={{ maxWidth: '1400px', margin: '4rem auto 0', borderTop: '2px dashed var(--glass-border)', paddingTop: '3rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                  <span className="badge" style={{ background: 'rgba(255, 77, 77, 0.2)', color: '#ff4d4d', fontSize: '0.7rem' }}>
+                    ⚠️ NON-EXECUTIVE PERSONNEL ⚠️
+                  </span>
+                  <p style={{ color: 'var(--corporate-gray)', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+                    The following individual is maintained at a professional distance by HR.
+                  </p>
+                </div>
+                <motion.div
+                  className="glass-card"
+                  whileHover={{ scale: 1.01 }}
+                  style={{ 
+                    padding: 0, 
+                    overflow: 'hidden', 
+                    maxWidth: '500px', 
+                    margin: '0 auto',
+                    borderColor: 'rgba(255, 77, 77, 0.3)',
+                    opacity: 0.9
+                  }}
+                >
+                  <div style={{ height: '250px', background: '#1c2e4a', position: 'relative' }}>
+                    <img
+                      src={PETE_NICHOLLS.image}
+                      loading="lazy"
+                      decoding="async"
+                      alt={PETE_NICHOLLS.name}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6, filter: 'grayscale(0.3)' }}
+                    />
+                    <div style={{ position: 'absolute', top: '1rem', right: '1rem' }}>
+                      <span className="badge" style={{ 
+                        background: 'rgba(248, 113, 113, 0.9)',
+                        color: 'var(--corporate-navy)',
+                        fontSize: '0.65rem'
+                      }}>
+                        {PETE_NICHOLLS.performanceReview}
+                      </span>
+                    </div>
+                    <div style={{ position: 'absolute', top: '1rem', left: '1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                      <span className="badge" style={{ 
+                        background: 'rgba(255, 77, 77, 0.9)',
+                        color: 'white',
+                        fontSize: '0.6rem'
+                      }}>
+                        "{PETE_NICHOLLS.sultryTitle}"
+                      </span>
+                      <span className="badge" style={{ 
+                        background: 'rgba(0, 0, 0, 0.7)',
+                        color: 'var(--corporate-gray)',
+                        fontSize: '0.55rem',
+                        border: '1px solid var(--glass-border)'
+                      }}>
+                        📍 {PETE_NICHOLLS.currentLocation}
+                      </span>
+                    </div>
+                    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '1rem', background: 'linear-gradient(to top, rgba(10, 25, 47, 1), transparent)' }}>
+                      <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{PETE_NICHOLLS.name}</h3>
+                      <p style={{ color: '#ff4d4d', fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.1rem' }}>{PETE_NICHOLLS.role}</p>
+                      <p style={{ color: 'var(--corporate-gray)', fontSize: '0.65rem' }}>{PETE_NICHOLLS.officialTitle}</p>
+                    </div>
+                  </div>
+                  <div style={{ padding: '1.5rem' }}>
+                    <p style={{ fontStyle: 'italic', marginBottom: '1rem', color: 'var(--corporate-light)', fontSize: '0.9rem' }}>{PETE_NICHOLLS.tagline}</p>
+                    <div style={{ background: 'rgba(255, 77, 77, 0.1)', padding: '0.75rem', borderRadius: '8px', marginBottom: '1rem', borderLeft: '3px solid #ff4d4d' }}>
+                      <p style={{ fontSize: '0.75rem', color: 'var(--corporate-gray)', margin: 0 }}>
+                        <strong>HR Status:</strong> {PETE_NICHOLLS.hrStatus}
+                      </p>
+                    </div>
+                    <ul style={{ listStyle: 'none', padding: 0 }}>
+                      {PETE_NICHOLLS.bullets.slice(0, 4).map((b, j) => (
+                        <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginBottom: '0.5rem', fontSize: '0.85rem' }}>
+                          <ChevronRight size={14} color="#ff4d4d" style={{ marginTop: '4px', flexShrink: 0 }} />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
               </div>
             </section>
 
@@ -1548,119 +2197,32 @@ function BettanySite() {
         )}
       </AnimatePresence>
 
-      {/* AI Copilot Widget */}
+      {/* Quick Access to SeduceAI - Scroll to top */}
       <div className="chat-anchor">
-        {!showCopilot ? (
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-            aria-label="Open Bettany Copilot chat"
-            onClick={() => setShowCopilot(true)}
-            style={{
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              background: 'var(--corporate-gold)',
-              border: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 4px 20px rgba(197, 160, 89, 0.4)',
-              cursor: 'pointer'
-            }}
-          >
-            <Bot size={28} color="var(--corporate-navy)" />
-          </motion.button>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="glass-card"
-            style={{
-              width: 'min(350px, calc(100vw - var(--edge-inline) - max(var(--edge-inline), env(safe-area-inset-left))))',
-              maxHeight: 'min(500px, calc(100dvh - var(--edge-bottom) - max(0.5rem, env(safe-area-inset-top))))',
-              display: 'flex',
-              flexDirection: 'column',
-              padding: 0,
-              overflow: 'hidden',
-              border: '2px solid var(--corporate-gold)',
-              background: 'var(--corporate-navy)'
-            }}
-          >
-            <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', flexShrink: 0, flexWrap: 'wrap', gap: '0.25rem 0.5rem', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', flex: '1 1 0', minWidth: 0, flexWrap: 'wrap', alignItems: 'center', gap: '0.25rem 0.5rem' }}>
-                <Bot size={20} color="var(--corporate-gold)" />
-                <span style={{ fontWeight: 700 }}>Bettany Copilot™</span>
-                <span className="badge" style={{ fontSize: '0.6rem', padding: '0.15rem 0.4rem', background: '#ff4d4d', color: 'white' }}>SULTRY</span>
-              </div>
-              <button
-                type="button"
-                aria-label="Close Bettany Copilot chat"
-                onClick={() => setShowCopilot(false)}
-                style={{ background: 'transparent', color: 'var(--corporate-light)', padding: '0.25rem', border: 'none', flexShrink: 0 }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div style={{ flex: '0 1 300px', minHeight: 0, overflowY: 'auto', padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {copilotMessages.length === 0 && (
-                <div style={{ textAlign: 'center', color: 'var(--corporate-gray)', fontSize: '0.85rem', marginTop: '2rem' }}>
-                  <Flame size={32} color="var(--corporate-gold)" style={{ marginBottom: '1rem' }} />
-                  <p>Welcome to Bettany Copilot™</p>
-                  <p style={{ fontSize: '0.75rem', marginTop: '0.5rem', fontStyle: 'italic' }}>Sultry Synergy Edition</p>
-                  <p style={{ fontSize: '0.7rem', marginTop: '1rem' }}>Ask me about synergy, smouldering, or strategic wine.</p>
-                </div>
-              )}
-              {copilotMessages.map((msg, i) => (
-                <div
-                  key={i}
-                  style={{
-                    alignSelf: msg.type === 'user' ? 'flex-end' : 'flex-start',
-                    background: msg.type === 'user' ? 'var(--corporate-gold)' : 'var(--glass)',
-                    color: msg.type === 'user' ? 'var(--corporate-navy)' : 'var(--corporate-light)',
-                    padding: '0.75rem 1rem',
-                    borderRadius: '12px',
-                    maxWidth: '85%',
-                    overflowWrap: 'anywhere',
-                    fontSize: '0.85rem'
-                  }}
-                >
-                  {msg.text}
-                </div>
-              ))}
-              <div ref={copilotEndRef} />
-            </div>
-            <div style={{ padding: '0.75rem 1rem', borderTop: '1px solid var(--glass-border)', display: 'flex', flexShrink: 0, gap: '0.5rem' }}>
-              <input
-                type="text"
-                value={copilotInput}
-                onChange={e => setCopilotInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && handleCopilotSubmit()}
-                placeholder="Ask about allure..."
-                aria-label="Chat message"
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  background: 'var(--glass)',
-                  border: '1px solid var(--glass-border)',
-                  borderRadius: '8px',
-                  padding: '0.75rem',
-                  color: 'var(--corporate-light)',
-                  fontSize: '1rem'
-                }}
-              />
-              <button
-                type="button"
-                aria-label="Send message"
-                onClick={handleCopilotSubmit}
-                style={{ padding: '0.75rem', display: 'flex', flexShrink: 0, alignItems: 'center', justifyContent: 'center' }}
-              >
-                <Send size={16} />
-              </button>
-            </div>
-          </motion.div>
-        )}
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          type="button"
+          aria-label="Scroll to SeduceAI Copilot"
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => heroInputRef.current?.focus(), 500);
+          }}
+          style={{
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, var(--corporate-gold), #ff4d4d)',
+            border: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 4px 20px rgba(197, 160, 89, 0.4)',
+            cursor: 'pointer'
+          }}
+        >
+          <Bot size={28} color="white" />
+        </motion.button>
       </div>
 
       {/* Wine Alert Overlay */}
