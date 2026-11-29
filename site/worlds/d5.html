@@ -207,6 +207,7 @@ img{display:block;-webkit-user-drag:none}
 .plq div{min-width:0}
 .plq span{display:block;font:400 11px/1.2 var(--sans);margin-top:1px}
 .plq small{display:block;font:500 11px/1.2 var(--sans);color:#a3124f;margin-top:2px}
+.plq .bio{color:#18121a;letter-spacing:.06em;text-transform:uppercase}
 .ap .plq{position:absolute;z-index:3;left:8px;right:8px;bottom:10px;pointer-events:none;transition:opacity .3s}
 .open .ap .plq{opacity:0;visibility:hidden}
 .dw{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#14060b;padding:4px 4px 0;border:3px solid #FFD0DC;border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 0 0 1px #3a0a16,0 0 8px #FF2E88,0 0 22px rgba(255,46,136,.55),inset 0 0 10px #FF2E88}
@@ -233,13 +234,14 @@ img{display:block;-webkit-user-drag:none}
 .prop{position:absolute;z-index:3;top:11px;left:8px;max-width:60%;background:#fff7e0;color:#2a0a14;font:700 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;transform:rotate(-2deg);box-shadow:0 2px 4px rgba(0,0,0,.45);pointer-events:none}
 .lc,.goon,.cls{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 .open .lc,.open .goon,.open .cls{opacity:1;visibility:visible;transition:opacity .4s .45s,visibility 0s}
-.lc{position:absolute;z-index:5;left:7px;right:7px;bottom:61px;max-height:calc(100% - 120px);display:flex;flex-direction:column;background:#f6f0e2;color:#18121a;border-radius:3px;padding:9px 10px 8px;font-size:15px;line-height:1.36;box-shadow:0 6px 16px rgba(0,0,0,.6)}
-.winer .lc{max-height:calc(100% - 160px)}
+.lc{position:absolute;z-index:5;left:7px;right:7px;bottom:65px;max-height:calc(100% - 124px);display:flex;flex-direction:column;background:#f6f0e2;color:#18121a;border-radius:3px;padding:9px 10px 8px;font-size:15px;line-height:1.36;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.winer .lc{max-height:calc(100% - 164px)}
 .lcb{min-height:0;overflow-y:auto;scrollbar-width:thin}
-.tg2{font:400 21px/1.1 var(--scr);color:#a3124f;text-align:center;padding:2px 0}
+.tg2{font:400 19px/1.1 var(--scr);color:#a3124f;text-align:center;padding:0 0 4px}
 .ask2{flex:none;margin-top:8px;min-height:44px;padding:4px 10px;font-size:15px;letter-spacing:.06em;line-height:1.05;text-align:center;--c:#FF2E88;--k:#FFE1EE;background:#140d14}
 .ln{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7a6a70;margin-top:6px}
-.goon{position:absolute;z-index:5;bottom:9px;left:50%;transform:translateX(-50%);min-height:44px;white-space:nowrap;--c:#FFB000;--k:#FFF0C8}
+.goon{position:absolute;z-index:5;bottom:9px;left:50%;transform:translateX(-50%);min-height:48px;max-width:calc(100% - 14px);white-space:nowrap;flex-direction:column;gap:2px;padding:3px 14px;font-size:16px;line-height:1;--c:#FFB000;--k:#FFF0C8}
+.goon small{font:500 11px/1 var(--sans);letter-spacing:.08em;text-shadow:none}
 .cls{position:absolute;z-index:5;top:9px;right:7px;min-height:44px;padding:0 12px;font-size:15px;--c:#5CE1FF;--k:#E4FAFF}
 .wv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:0;transition:opacity .3s;background:transparent}
 .wine-on .wv{opacity:1}
@@ -580,7 +582,7 @@ img{display:block;-webkit-user-drag:none}
 <div class="roof"><p class="ssign board"><span class="neon pk sx">SEX SELLS</span><span class="neon ic ne">NOTHING ELSE DOES</span></p><i class="strut"></i><i class="strut r"></i></div>
 <button type="button" class="btn pk cta wgo"><span>Ask the Doorman</span><small>It answers back.</small></button>
 <div class="fpost" role="group" aria-label="Down the street">
-<button type="button" class="fp" data-go="team"><b>The Windows</b><span>The team</span></button>
+<button type="button" class="fp" data-go="team"><b>The Windows</b><span>Bios: the team</span></button>
 <button type="button" class="fp" data-go="services"><b>Rate card</b><span>Products and services</span></button>
 <button type="button" class="fp" data-go="org"><b>The Walk-up</b><span>Org chart</span></button>
 <button type="button" class="fp" data-go="party"><b>The pub</b><span>The Christmas party</span></button>
@@ -790,7 +792,6 @@ function makeDoor(p, k) {
   b.setAttribute('data-name', 'No. ' + NUMS[k] + ' · ' + p.short);
   b.setAttribute('aria-label', 'Window ' + NUMS[k] + ': ' + p.name);
   b.style.setProperty('--dc', DOORC[k >> 1]);
-  var go = pete ? 'Go on, then' : 'Go on';
   b.innerHTML = '<div class="cnt dcol">' +
     '<p class="sign board"><span class="sm neon' + mainDead + '" style="font-size:min(' + fs + 'cqw,' + Math.round(fs * 3.8) + 'px)">' + esc(main) + '</span>' +
     (sub ? '<span class="ss neon' + subDead + '">' + esc(sub) + '</span>' : '') + '</p>' +
@@ -800,10 +801,10 @@ function makeDoor(p, k) {
     (PROP[p.id] ? '<p class="prop">' + esc(PROP[p.id]) + '</p>' : '') +
     (pete ? '<i class="chain" aria-hidden="true"></i><p class="hrn">HR notice: this window is non-executive. Look. Do not touch.</p>' : '') +
     '<div class="plq"><img src="' + esc(p.img) + '" alt="" width="44" height="44" loading="lazy" decoding="async"><div><b>' + esc(p.name) + '</b><span>' + esc(p.role) + '</span>' +
-    (!pete && p.sticker ? '<small>Was ' + esc(p.sticker.was) + ' · now ' + esc(p.sticker.now) + '</small>' : '') + '</div></div>' +
-    '<div class="lc"><div class="lcb" aria-live="polite">' + (pete ? '<p class="hrx">HR-approved excerpt</p>' : '') + '<p class="lt tg2">' + esc(p.tag) + '</p><p class="ln"></p></div>' +
+    (!pete && p.sticker ? '<small>Was ' + esc(p.sticker.was) + ' · now ' + esc(p.sticker.now) + '</small>' : '') + '<small class="bio">Bio inside: tap the curtain</small></div></div>' +
+    '<div class="lc"><div class="lcb" aria-live="polite">' + (pete ? '<p class="hrx">HR-approved excerpt</p>' : '') + '<p class="tg2">' + esc(p.tag) + '</p><p class="lt"></p><p class="ln"></p></div>' +
     '<button type="button" class="btn ask2">Ask the Doorman about ' + esc(p.short) + '</button></div>' +
-    '<button type="button" class="btn goon">' + go + '</button>' +
+    '<button type="button" class="btn goon">More about ' + esc(p.short) + '</button>' +
     '<button type="button" class="btn cls">Close</button>' +
     '</div></div></div>';
   run.appendChild(b);
@@ -826,22 +827,23 @@ function makeDoor(p, k) {
     wineVid = wv; wineBlk = b; b.classList.add('winer');
   }
   var door = $('.door', b), goon = $('.goon', b), lt = $('.lt', b), ln = $('.ln', b), vb = $('.vb', b), li = -1;
+  function showLine(n) {
+    var L = p.lines.length;
+    li = (n + L) % L;
+    lt.innerHTML = H(p.lines[li]);
+    ln.textContent = 'Line ' + (li + 1) + ' of ' + L;
+    goon.innerHTML = (li === L - 1 ? 'From the top' : 'More about ' + esc(p.short)) + '<small>' + (li + 1) + ' of ' + L + '</small>';
+  }
   function setOpen(on) {
     b.classList.toggle('open', on);
     door.setAttribute('aria-expanded', on ? 'true' : 'false');
     vb.textContent = pete ? 'Not today' : on ? 'In a meeting' : 'Free';
-    if (!on) { li = -1; goon.textContent = go; lt.className = 'lt tg2'; lt.textContent = p.tag; ln.textContent = ''; if (b === wineBlk) pauseWine(); }
+    if (on) showLine(0); else if (b === wineBlk) pauseWine();
   }
   doorApi[p.id] = { blk: b, open: function () { setOpen(false); setOpen(true); } };
   $('.ask2', b).addEventListener('click', function () { goAgent('tell me about yourself', p.id); });
   door.addEventListener('click', function () { setOpen(!b.classList.contains('open')); });
-  goon.addEventListener('click', function () {
-    li = (li + 1) % p.lines.length;
-    lt.className = 'lt';
-    lt.innerHTML = H(p.lines[li]);
-    ln.textContent = 'Line ' + (li + 1) + ' of ' + p.lines.length;
-    goon.textContent = li === p.lines.length - 1 ? 'From the top' : go;
-  });
+  goon.addEventListener('click', function () { showLine(li + 1); });
   $('.cls', b).addEventListener('click', function () {
     setOpen(false);
     try { door.focus({ preventScroll: true }); } catch (e) {}
@@ -975,7 +977,7 @@ function addPc(id, label, img) {
   b.setAttribute('data-id', id || '');
   b.setAttribute('aria-pressed', id ? 'false' : 'true');
   b.innerHTML = (img ? '<img src="' + esc(img) + '" alt="" width="46" height="46" loading="lazy" decoding="async">' : '<i aria-hidden="true">All</i>') + '<span>' + esc(label) + '</span>';
-  b.addEventListener('click', function () { setWho(id); });
+  b.addEventListener('click', function () { setWho(id); askAgain(); });
   pick.appendChild(b); pcs.push(b);
 }
 addPc(null, 'Everyone', null);
@@ -1016,9 +1018,16 @@ function renderReply(r, example) {
   paintCount();
   if (typeof chkFades === 'function') later(chkFades, 60);
 }
+var lastAsk = '';
+function askAgain() {
+  var t = lastAsk || (who ? 'tell me about yourself' : AG.prompts[0]);
+  ask(t);
+  try { var vs = $('.club .vs'); vs.scrollTop = Math.max(0, mut.offsetTop - 8); } catch (e) {}
+}
 function ask(text) {
   text = String(text || '').trim();
   if (!text) { try { input.focus({ preventScroll: true }); } catch (e) {} return; }
+  lastAsk = text;
   var id = ++runId, r = who ? ABG.respond(text, who) : ABG.respond(text);
   stopSpeech();
   mut.classList.add('busy');
@@ -1209,7 +1218,7 @@ var snaps = $$('.snap'), xs = snaps.map(function (el) { return parseFloat(el.get
 var targets = [], maxS = 0, lastSL = -1, scrollDelta = 0, pend = null, pendT = 0, mapW = 0, dirty = true;
 var plS = $('.plate span'), mapb = $('.mapb'), mapl = $('.mapl'), navl = $('.navl');
 /* the five destinations; the street plate is the logo and goes home */
-var NAV = [['home', 'Corner', 'Home'], ['team', 'The Windows', 'The team'], ['services', 'Rate card', 'Products and services'], ['org', 'The Walk-up', 'Org chart'], ['agent', 'Doorman', 'Type a request']];
+var NAV = [['home', 'Corner', 'Home'], ['team', 'The Windows', 'Bios: the team'], ['services', 'Rate card', 'Products and services'], ['org', 'The Walk-up', 'Org chart'], ['agent', 'Doorman', 'Type a request']];
 var NAVL = {};
 NAV.forEach(function (n) {
   NAVL[n[0]] = n[1];
@@ -1290,17 +1299,33 @@ function goTo(key, id) {
   if (key === 'agent') { goAgent(''); return; }
   var d = key === 'team' && id && doorApi[id];
   var el = d ? d.blk : ($({ team: '.lounge', org: '.walk', services: '.shop', party: '.pub', lastyear: '.lasty' }[key] || '.corner') || $('.corner'));
-  if (d) d.open();
-  var i = snaps.indexOf(el);
   measure();
+  if (d) {
+    /* jump straight to the window, centred, with snapping off so nothing pulls it elsewhere; open it once it is there */
+    street.style.scrollSnapType = 'none';
+    pend = null;
+    street.scrollLeft = centreOf(el);
+    dirty = true; kick();
+    requestAnimationFrame(function () {
+      if (!alive) return;
+      street.scrollLeft = centreOf(el);
+      d.open();
+      later(function () { street.style.scrollSnapType = ''; }, 120);
+    });
+    return;
+  }
+  var i = snaps.indexOf(el);
   if (i >= 0 && targets.length) goX(targets[i]);
   var v = el && el.querySelector('.vs');
   if (v) { try { v.scrollTop = 0; } catch (e) {} }
 }
+/* left edge of a block within the track, whatever its offset parent is */
+function trackX(el) { var x = 0; while (el && el !== track) { x += el.offsetLeft; el = el.offsetParent; } return x; }
+function centreOf(el) { var W = street.clientWidth; return Math.max(0, Math.min(Math.max(0, street.scrollWidth - W), trackX(el) + el.offsetWidth / 2 - W / 2)); }
 function measure() {
   var W = street.clientWidth;
   maxS = Math.max(0, street.scrollWidth - W);
-  targets = snaps.map(function (el) { return Math.max(0, Math.min(maxS, el.offsetLeft + el.offsetWidth / 2 - W / 2)); });
+  targets = snaps.map(centreOf);
   mapW = map.clientWidth;
 }
 function setCurrent(n) {

@@ -92,7 +92,8 @@ h2,h3,h4,p{margin:0}
 .scrim{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:64px 16px 16px;background:linear-gradient(to top,rgba(23,10,19,.97) 0%,rgba(23,10,19,.82) 42%,rgba(23,10,19,0) 100%)}
 .nm{display:flex;align-items:center;gap:8px;min-width:0}
 .nm h3{min-width:0;font-weight:800;font-size:min(8.2cqw,34px);line-height:1.05;color:#FFF4EC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.more{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#FFF4EC;background:rgba(255,244,236,.14);box-shadow:inset 0 0 0 1px rgba(255,244,236,.25)}
+.more{position:absolute;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 16px;border-radius:999px;background:rgba(23,10,19,.66);color:#FFF4EC;font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,244,236,.32)}
+.more i{width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
 .meta,.act{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:14px;color:#FFF4EC;min-width:0}
 .act{margin-top:3px;color:var(--mute)}
 .pin{flex:none;width:9px;height:9px;border:2px solid #FFC2D1;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
@@ -103,7 +104,7 @@ h2,h3,h4,p{margin:0}
 .pr span{display:block;margin-top:2px;font-size:15px;color:#FFF4EC}
 .stamp{position:absolute;top:24px;z-index:5;padding:6px 10px;border:3px solid;border-radius:10px;font-family:var(--fd);font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .1s;background:rgba(23,10,19,.3)}
 .stamp.keep{left:16px;color:#FF3B2F;border-color:#FF3B2F;transform:rotate(-14deg)}
-.stamp.bin{right:14px;max-width:58%;text-align:center;font-size:16px;color:#FFF4EC;border-color:#FFF4EC;transform:rotate(12deg)}
+.stamp.bin{top:72px;right:14px;max-width:58%;text-align:center;font-size:16px;color:#FFF4EC;border-color:#FFF4EC;transform:rotate(12deg)}
 .stamp.hrs{color:#E9FF5A;border-color:#E9FF5A;font-size:16px;max-width:58%}
 .peek{position:absolute;left:0;right:0;top:0;bottom:40%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;color:#FFF4EC;background:rgba(23,10,19,.22)}
 .peek b{font-family:var(--fd);font-size:18px;font-weight:700;margin-top:4px}
@@ -374,7 +375,7 @@ h2,h3,h4,p{margin:0}
 
 /* nav: the logo goes home, prev/next in the top bar, a tab bar at the bottom (the bottom 20px stays empty) */
 .brand{min-height:44px;padding:0 6px 0 0;border-radius:12px;text-align:left}
-.tabs{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:4px;align-items:start;padding:4px 6px 20px;background:#120810;border-top:1px solid var(--ln)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:4px;align-items:start;padding:4px 6px 20px;background:#120810;border-top:1px solid var(--ln)}
 .tab{position:relative;height:46px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;color:rgba(255,194,209,.62);font-size:11px;font-weight:700;transition:transform .14s}
 .tab span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab:active{transform:scale(.94)}
@@ -383,6 +384,7 @@ h2,h3,h4,p{margin:0}
 .tab[aria-current="page"]::before{content:"";position:absolute;top:-5px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:#FF3B2F}
 .tab.ag{background:#FF3B2F;color:#FFF4EC;opacity:1;font-weight:700}
 .tab.ag *{opacity:1;color:#FFF4EC}
+.tab.ag span{overflow:visible;text-overflow:clip;max-width:none}
 .tab.ag .g-msg{width:17px;height:13px}
 .tab.ag[aria-current="page"]{box-shadow:inset 0 0 0 2px #FFF4EC}
 .tab.ag[aria-current="page"]::before{background:#FFF4EC}
@@ -510,7 +512,7 @@ h2,h3,h4,p{margin:0}
 .tier .tp b{display:block;margin-top:2px;font-family:var(--fd);font-size:17px;font-weight:800;color:#C01B35}
 
 /* last year: only built when ABG.lastYear has photos or stories */
-.tabs.six{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1fr)}
+.tabs.six{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr)}
 .ic-l::before{left:4px;top:2px;width:18px;height:14px;border:2px solid currentColor;border-radius:3px}
 .ic-l::after{left:9px;top:6px;width:6px;height:6px;border-radius:50%;background:currentColor}
 .lyg{display:flex;gap:12px;margin:16px -16px 0;padding:0 16px 4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -548,8 +550,9 @@ h2,h3,h4,p{margin:0}
 @container (min-width:700px){
   .app{font-size:15px}
   .top{padding-left:max(16px,calc((100% - 1272px)/2));padding-right:max(16px,calc((100% - 1272px)/2))}
-  .tabs{grid-template-columns:repeat(4,minmax(0,160px)) minmax(0,190px);justify-content:center;gap:8px}
-  .tabs.six{grid-template-columns:repeat(4,minmax(0,150px)) minmax(0,180px) minmax(0,150px)}
+  .tabs{grid-template-columns:repeat(5,auto);justify-content:center;gap:8px}
+  .tabs.six{grid-template-columns:repeat(6,auto)}
+  .tab{padding:0 18px}
   .lyg{margin:16px 0 0;padding:0 0 4px}
   .lyp{flex-basis:260px}
   .lys{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
@@ -770,10 +773,10 @@ h2,h3,h4,p{margin:0}
 
   <nav class="tabs" aria-label="Sections">
     <button type="button" class="tab" data-k="home" aria-current="page"><i class="ic ic-h" aria-hidden="true"></i><span>Home</span></button>
-    <button type="button" class="tab" data-k="team"><i class="ic ic-d" aria-hidden="true"></i><span>Team</span></button>
+    <button type="button" class="tab" data-k="team"><i class="ic ic-d" aria-hidden="true"></i><span>Team &amp; bios</span></button>
     <button type="button" class="tab" data-k="org"><i class="ic ic-c" aria-hidden="true"></i><span>Org chart</span></button>
     <button type="button" class="tab" data-k="services" aria-label="Products and services"><i class="ic ic-g" aria-hidden="true"></i><span>Services</span></button>
-    <button type="button" class="tab ag" data-k="agent" aria-label="Ask Wingman, the agent: Agentic Come-merce™"><i class="g-msg" aria-hidden="true"></i><span>Ask Wingman</span></button>
+    <button type="button" class="tab ag" data-k="agent" aria-label="Ask Wingman, the agent: Agentic Come-merce™"><i class="g-msg" aria-hidden="true"></i><span>Ask</span></button>
   </nav>
 
   <div class="ban" id="d2-ban" role="status" hidden><span class="ban-i" aria-hidden="true"></span><div class="ban-c"><b id="d2-ban-t"></b><span id="d2-ban-x"></span></div><button type="button" class="ban-d" id="d2-ban-d" aria-label="Dismiss notification"></button></div>
@@ -861,7 +864,7 @@ function modal(on) { ['.top', '#d2-screens', '.tabs'].forEach(function (s) { Q(s
 
 /* ---------- screens ---------- */
 var scr = Q('#d2-screens'), panels = QA('.scr', scr), tab = 0, lockT = 0, mf = Q('#d2-mf');
-var NAMES = ['Home', 'Team', 'Org chart', 'Services', 'Wingman', 'Date night'], AG = 4, LAST = 5, prevB = Q('#d2-prev'), nextB = Q('#d2-next'), navBtns = QA('.tab');
+var NAMES = ['Home', 'Team & bios', 'Org chart', 'Services', 'Wingman', 'Date night'], AG = 4, LAST = 5, prevB = Q('#d2-prev'), nextB = Q('#d2-next'), navBtns = QA('.tab');
 var KEYS = { home: 0, team: 1, org: 2, services: 3, agent: 4, party: 5 };
 function upFade() {
   if (rafs.f) return;
@@ -945,16 +948,17 @@ function stamps(id) {
 function introHTML() {
   return stamps('intro') + '<div class="in"><span class="k">Why we’re here</span><h3 class="disp">' + esc(A.brand.taglines[2]) + '</h3><p class="in-l">' + esc(A.brand.manifesto[0] + ' ' + A.brand.manifesto[1]) + '</p>' +
     '<button type="button" class="cta cov"><i class="g-msg" aria-hidden="true"></i>Message all twelve</button><span class="cov-h">It answers back.</span>' +
-    '<div class="in-n"><button type="button" data-go="team">The team</button><button type="button" data-go="org">Org chart</button><button type="button" data-go="services" aria-label="Products and services">Services</button><button type="button" data-go="party">Date night</button></div>' +
+    '<div class="in-n"><button type="button" data-go="team">Team &amp; bios</button><button type="button" data-go="org">Org chart</button><button type="button" data-go="services" aria-label="Products and services">Services</button><button type="button" data-go="party">Date night</button></div>' +
     '<span class="sw">Or swipe to start <i aria-hidden="true"></i></span></div>';
 }
 function peekBtn() { return '<button type="button" class="peek"' + (peek ? ' hidden' : '') + '><i class="g-eye" aria-hidden="true"></i><b>Tap to view.</b><span>HR will be notified.</span></button>'; }
 function cardHTML(m, i) {
   var x = X[m.id], p = !!m.pete;
   return '<img class="ph' + (p && !peek ? ' blur' : '') + '" src="' + m.img + '" alt="' + esc(m.name) + '" draggable="false"' + lazy(i) + '>' + stamps(m.id) + (p ? peekBtn() : '') +
+    '<button type="button" class="more" aria-label="Read ' + esc(m.short) + '’s bio (' + m.lines.length + ' lines)">Read bio<i aria-hidden="true"></i></button>' +
     '<div class="scrim"><div class="nm"><h3 class="disp">' + esc(m.short) + '</h3>' +
     (p ? '<span class="rv">Profile under review</span>' : '<span class="tick" role="img" aria-label="Verified"></span>') +
-    '<button type="button" class="more" aria-label="Open ' + esc(m.short) + '’s profile"><i class="g-up"></i></button></div>' +
+    '</div>' +
     '<p class="meta"><i class="pin"></i>' + esc(x[0]) + '</p><p class="act"><i class="live"></i>' + esc(x[1]) + '</p>' +
     (p ? '<span class="reps">Reported 9 times</span>' : '') +
     '<div class="pr"><b>' + esc(m.bio.prompt) + '</b><span>' + esc(m.bio.answer) + '</span></div></div>';
@@ -1057,20 +1061,23 @@ deck.addEventListener('pointermove', function (e) {
   var now = performance.now(); drag.vx = (e.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = e.clientX; drag.lt = now;
   drag.dx = dx; drag.dy = dy; paint(drag.c, dx, dy);
 });
+/* Touch: the first-touched child holds implicit capture; moves bubble to the deck. Capture moves to the card once
+   the drag is clearly sideways, which fires lostpointercapture on the child (ignored below). A swipe of 30% of the
+   card width commits whether it ends in pointerup, pointercancel or a lost capture; shorter drags spring back. */
 function endDrag(e) {
   if (!drag || e.pointerId !== drag.id) return;
   var d = drag; drag = null;
   if (!d.on) { if (e.type === 'pointerup' && !e.target.closest('button') && items[cur] !== 'intro') openProf(); return; }
   try { d.c.releasePointerCapture(e.pointerId); } catch (er) {}
-  var w = deck.clientWidth || 300, dir = d.dx > 0 ? 1 : -1;
-  var go = e.type === 'pointerup' && (Math.abs(d.dx) > w * 0.3 || (Math.abs(d.dx) > 40 && Math.abs(d.vx) > 0.6 && (d.vx > 0) === (d.dx > 0)));
+  var w = d.c.offsetWidth || deck.clientWidth || 300, dir = d.dx > 0 ? 1 : -1;
+  var go = Math.abs(d.dx) >= w * 0.3 || (e.type === 'pointerup' && Math.abs(d.dx) > 40 && Math.abs(d.vx) > 0.6 && (d.vx > 0) === (d.dx > 0));
   if (!go) { spring(d.c); return; }
   if (items[cur] === 'pete' && dir > 0) { blockPete(d.c); return; }
   decide(dir, d);
 }
 deck.addEventListener('pointerup', endDrag);
 deck.addEventListener('pointercancel', endDrag);
-deck.addEventListener('lostpointercapture', function (e) { if (drag && drag.on && e.pointerId === drag.id && e.target === drag.c) { var c = drag.c; drag = null; spring(c); } });
+deck.addEventListener('lostpointercapture', function (e) { if (drag && drag.on && e.pointerId === drag.id && e.target === drag.c) endDrag(e); });
 deck.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('more')) openProf();
@@ -1205,7 +1212,7 @@ Q('#d2-tp').innerHTML = '<div class="tp-hd"><div><h2 class="disp">Fresh blood</h
   '<div class="pq w"><img class="pq-av" src="' + E.img + '" alt="" loading="lazy" decoding="async"><h4>Emma · ' + esc(E.bio.prompt) + '</h4><p>' + esc(E.bio.answer) + '</p></div>' +
   '<div class="pq j"><h4>Dealbreaker</h4><p class="disp">Asking if James is free instead.</p></div>' +
   '<div class="pq"><h4>About us</h4><p>' + esc(A.org.couples[0].note) + '</p><dl class="jobs"><div><dt>' + esc(R.short) + '</dt><dd>' + esc(R.role) + '</dd></div><div><dt>Emma</dt><dd>' + esc(E.role) + '</dd></div></dl></div></div>' +
-  '<section class="tg" aria-label="The team"><p class="kick">The team</p><h3 class="disp">Everyone in your area</h3><p class="lede">Twelve profiles. Tap one for the full bio.</p><div class="tgg">' +
+  '<section class="tg" aria-label="The team"><p class="kick">The team</p><h3 class="disp">Bios. Tap anyone.</h3><p class="lede">Twelve profiles. Every line they have.</p><div class="tgg">' +
   T.map(function (m) {
     var p = !!m.pete;
     return '<button type="button" class="tgc" data-id="' + m.id + '" aria-label="' + esc(m.name) + ', ' + esc(m.role) + '"><span class="tgp' + (p && !peek ? ' fog' : '') + '"><img src="' + m.img + '" alt="" loading="lazy" decoding="async"></span><span class="tgn">' + esc(m.short) + (p ? '<span class="rv">Under review</span>' : '<i class="tick sm" aria-hidden="true"></i>') + '</span><span class="tgr">' + esc(m.role) + '</span></button>';
@@ -1296,7 +1303,7 @@ Q('#d2-org-ask').addEventListener('click', function () { goAgent('the org chart'
 Q('#d2-reset').addEventListener('click', function (e) { bump(e.currentTarget); ustep = 0; botSet = {}; paintOrg(); showNote('c0'); say('Everyone is human again.'); });
 
 /* ---------- wingman ---------- */
-var pendingQ = null, whoSel = null, sentByUser = false, nThreads = T.length;
+var pendingQ = null, whoSel = null, sentByUser = false, lastSent = '', nThreads = T.length;
 var wIn = Q('#d2-msg'), wSend = Q('#d2-send'), thr = Q('#d2-threads'), thw = Q('#d2-thw'), pick = Q('#d2-pick'), work = Q('#d2-work'), ti = 0, wBusy = false;
 var wf = Q('#d2-wf'), lab = Q('#d2-lab'), chipsEl = Q('#d2-chips'), tyEl = Q('#d2-ty'), cued = false;
 lab.textContent = A.brand.agent.placeholder;
@@ -1332,7 +1339,12 @@ function setWho(id) {
   if (pick.scrollWidth > pick.clientWidth + 2) { var x = Math.max(0, on.offsetLeft - (pick.clientWidth - on.offsetWidth) / 2); try { pick.scrollTo({ left: x, behavior: bh }); } catch (e) { pick.scrollLeft = x; } }
   else if (pick.scrollHeight > pick.clientHeight + 2) { var y = Math.max(0, on.offsetTop - (pick.clientHeight - on.offsetHeight) / 2); try { pick.scrollTo({ top: y, behavior: bh }); } catch (e) { pick.scrollTop = y; } }
 }
-pick.addEventListener('click', function (e) { var b = e.target.closest('.pk'); if (!b) return; bump(b.firstChild); buzz(); setWho(b.getAttribute('data-w') || null); });
+pick.addEventListener('click', function (e) {
+  var b = e.target.closest('.pk'); if (!b) return; bump(b.firstChild); buzz();
+  var w = b.getAttribute('data-w') || null; setWho(w);
+  var t = lastSent || (w ? 'tell me about yourself' : A.brand.agent.prompts[0]);
+  wIn.value = t; syncField(); send(t);
+});
 wheelSlide(pick);
 
 /* mode: 'typing' (waiting), 'fresh' (reply just arrived, animate), 'rest' (already there) */
@@ -1423,7 +1435,7 @@ function send(text) {
   text = String(text || '').trim();
   if (!text) { wIn.focus(); return; }
   if (wBusy) { pendingQ = { t: text, w: whoSel }; return; }
-  wBusy = true; sentByUser = true; wSend.disabled = true; wIn.value = text; syncField(); bump(wSend); buzz();
+  wBusy = true; sentByUser = true; lastSent = text; wSend.disabled = true; wIn.value = text; syncField(); bump(wSend); buzz();
   var r = whoSel ? A.respond(text, whoSel) : A.respond(text);
   renderThreads(r, text, 'typing');
   var stepsEl = Q('#d2-steps'), segs = QA('#d2-segs i'); stepsEl.innerHTML = ''; segs.forEach(function (s) { s.classList.remove('on'); });

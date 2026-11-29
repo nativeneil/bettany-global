@@ -132,9 +132,10 @@
 .ad .shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 54%,#000 90%)}
 .low{position:absolute;left:4%;right:4%;bottom:10px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .pitch{background:#000;color:#fff;font:italic 500 min(4.3cqw,18.5px)/1.28 var(--ar);padding:.3em .5em;max-width:100%}
-.subs{display:none;font:400 min(6cqw,25.8px)/1.18 var(--tt);color:#fff;max-width:100%;min-height:3.6em}
-.ad.oncall .pitch{display:none}
-.ad.oncall .subs{display:block}
+.subs{font:400 min(6cqw,25.8px)/1.18 var(--tt);color:#fff;max-width:100%;min-height:3.6em}
+.pitch{display:none}
+.ad.wine:not(.oncall) .subs{display:none}
+.stay small{font:400 .82em/1 var(--tt);margin-left:.45em;opacity:.9}
 .ad .wv{display:none;background:#000}
 .ad.wine .wv{display:block}
 .wbtn{position:absolute;right:4%;top:58px;z-index:4;min-width:44px;height:44px;padding:0 10px;background:#000;color:#0f0;font:400 22px/44px var(--tt);letter-spacing:.04em;text-shadow:2px 2px 0 #000}
@@ -167,7 +168,7 @@
 .slate b{font:400 min(4.6cqw,19.8px)/1.02 var(--tt);color:#ff0;text-transform:uppercase}
 .slate span{font:400 min(4cqw,17.2px)/1.05 var(--tt);color:#fff}
 .num .redact{background:#ff0}
-@container (max-height:600px){.ad.pete .pitch{display:none}}
+@container (max-height:600px){.ad.pete .slab{left:auto;right:4%;top:58px;transform:none;height:72px}.ad.pete .disc{right:calc(4% + 70px);top:58px}}
 
 /* 972 price crash */
 .pc{background:#000084}
@@ -341,6 +342,8 @@
   .ln .hs{gap:16px;padding:0 16px;scroll-padding:0 16px}
   .ad{flex:0 0 clamp(300px,31%,420px);width:auto}
   .ad .pt{height:min(100%,520px)}
+  .pitch{display:block}
+  .ad.oncall .pitch{display:none}
   .ad .shade{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 32%,rgba(0,0,0,.85) 54%,#000 66%)}
   .lyf{flex-basis:min(40%,460px)}
   .ly .pv{padding:0 max(0px,calc((100% - 1200px) / 2))}
@@ -398,7 +401,6 @@
   .ad .pt{right:auto;width:42%}
   .ad .shade{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 36%,#000 44%)}
   .low{left:44%;right:3%;top:8px;bottom:8px;overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start}
-  .ad.pete .pitch{display:block}
   .disc{right:auto;width:40%;top:62px;font-size:16px}
   .slab{left:21%;top:auto;bottom:10px;height:calc(100cqh - 170px);min-height:80px}
   .wbtn{right:auto;left:4%;top:62px}
@@ -573,7 +575,7 @@ var cued = false;
 /* ---------- the guide: five destinations, on the remote and on screen ---------- */
 var NAV = [
   { k: "home", ch: 0, n: "969", l: "Home", d: "ABG One. The pitch, after midnight" },
-  { k: "team", ch: 1, n: "970", l: "The team", d: "Fresh Blood, then The Lines: twelve bios" },
+  { k: "team", ch: 1, n: "970", l: "The team", d: "Bios. Fresh Blood, then The Lines" },
   { k: "services", ch: 3, n: "972", l: "Products & services", d: "Price Crash. What we sell, and for how little" },
   { k: "org", ch: 4, n: "302", l: "Org chart", d: "Text P302. The Table" },
   { k: "agent", ch: 5, n: "69696", l: "Ask the agent", d: "Text P169. Type a request. It answers back." }
@@ -590,7 +592,7 @@ NAV.forEach(function (e) {
   $("#d3-gl").appendChild(navBtn(e, "gi", "<b>" + e.n + "</b><span>" + esc(e.l) + "</span><em>" + esc(e.d) + "</em>"));
   $("#d3-navl").appendChild(navBtn(e, "ni", "<b>" + (e.k === "agent" ? "TEXT" : e.n) + "</b>" + esc(e.l)));
 });
-[["team", "The team &middot; Fresh blood", "970"], ["org", "Org chart &middot; The Table", "302"], ["services", "Products &amp; services", "972"], ["agent", "Ask the agent", "69696"]].forEach(function (x) {
+[["team", "The team &middot; Bios", "970"], ["org", "Org chart &middot; The Table", "302"], ["services", "Products &amp; services", "972"], ["agent", "Ask the agent", "69696"]].forEach(function (x) {
   var b = document.createElement("button"); b.type = "button"; b.className = "ix";
   b.innerHTML = "<span>" + x[1] + "</span><i></i><b>" + x[2] + "</b>";
   b.addEventListener("click", function () { goTo(x[0]); });
@@ -705,6 +707,8 @@ var deck = $("#d3-deck"), lnIdx = 0, call = null, wineAd = null, wineVid = null;
 function money(p) { return "£" + p.toFixed(2); }
 function mmss(s) { return p2(Math.floor(s / 60)) + ":" + p2(s % 60); }
 function idleMeter(m) { return m.pete ? "LINE CLOSED BY HR" : "LINES OPEN ALL NIGHT"; }
+/* the first line is already on screen; the button says how many more there are */
+function stayLab(m, k, on) { return (on ? "Hang up" : (m.pete ? "Stay on the line anyway" : "Stay on the line")) + "<small>" + k + " of " + m.lines.length + "</small>"; }
 A.team.forEach(function (m, i) {
   var a = document.createElement("article");
   a.className = "ad" + (m.pete ? " pete" : "");
@@ -717,11 +721,11 @@ A.team.forEach(function (m, i) {
   if (wine) h += '<video class="pt wv" muted playsinline loop preload="none" poster="' + A.media.winePoster + '" src="' + A.media.wine + '" aria-label="' + esc(m.short) + ' tasting wine"></video>';
   h += '<div class="shade"></div>' + (wine ? '<button type="button" class="wbtn" aria-pressed="false" aria-label="Play ' + esc(m.short) + ' tasting wine">&#9658; WINE</button>' : "") + '<div class="low">' +
     (wine ? '<p class="wcap"><span>TASTING NOTE: strategy, decanted. Hints of disruption, a long finish, no deliverables.</span></p>' : "") +
-    '<p class="pitch">' + A.html(m.phone.pitch) + '</p><p class="subs" aria-live="polite"><span></span></p>' +
+    '<p class="pitch">' + A.html(m.phone.pitch) + '</p><p class="subs" aria-live="polite"><span>' + A.html(m.lines[0]) + "</span></p>" +
     '<div class="ltr"><span class="st sY nm">' + esc(m.name) + '</span><span class="rl">' + esc(m.role) + " &middot; <em>" + esc(m.tag) + "</em></span></div>" +
     '<div class="cn"><button type="button" class="st sM tnow">Ask about ' + esc(m.short) + '<small>69696</small></button><small>£1.50/MSG</small></div>' +
     '<p class="num fr" style="font-size:' + nf.toFixed(2) + 'cqw">' + A.html(m.phone.number) + "</p>" +
-    '<div class="ctl"><button type="button" class="stay" aria-pressed="false">' + (m.pete ? "Stay on the line anyway" : "Stay on the line") + '</button><span class="meter">' + idleMeter(m) + "</span></div></div>";
+    '<div class="ctl"><button type="button" class="stay" aria-pressed="false">' + stayLab(m, 1) + '</button><span class="meter">' + idleMeter(m) + "</span></div></div>";
   a.innerHTML = h; deck.appendChild(a);
   a.querySelector(".tnow").addEventListener("click", function () { goAgent("what are you wearing", m.id); });
   a.querySelector(".tnow").setAttribute("aria-label", "Ask the agent about " + m.short);
@@ -744,19 +748,20 @@ function hang() {
   var c = call; call = null; X(c.t); X(c.iv);
   var a = c.ad, b = a.querySelector(".stay");
   a.classList.remove("oncall"); b.setAttribute("aria-pressed", "false");
-  b.textContent = c.m.pete ? "Stay on the line anyway" : "Stay on the line";
+  b.innerHTML = stayLab(c.m, 1);
+  a.querySelector(".subs span").innerHTML = A.html(c.m.lines[0]);
   a.querySelector(".meter").textContent = c.spent ? "LAST CALL " + c.spent : idleMeter(c.m);
 }
 function dial(a, m) {
   hang();
-  var c = call = { ad: a, m: m, k: 0, t0: Date.now(), done: false, spent: "" };
+  var c = call = { ad: a, m: m, k: 1, t0: Date.now(), done: false, spent: "" };
   var b = a.querySelector(".stay"), sub = a.querySelector(".subs span"), met = a.querySelector(".meter");
-  a.classList.add("oncall"); b.setAttribute("aria-pressed", "true"); b.textContent = "Hang up";
+  a.classList.add("oncall"); b.setAttribute("aria-pressed", "true");
   function meter() { var s = Math.floor((Date.now() - c.t0) / 1000); c.spent = money(s * 0.025); met.textContent = "ON THE LINE " + mmss(s) + "  " + c.spent; }
   meter(); c.iv = I(meter, 500);
   (function next() {
     if (call !== c) return;
-    if (c.k < m.lines.length) { var l = m.lines[c.k++]; sub.innerHTML = A.html(l); c.t = T(next, RM ? 5600 : 2400 + l.length * 48); }
+    if (c.k < m.lines.length) { var l = m.lines[c.k++]; sub.innerHTML = A.html(l); b.innerHTML = stayLab(m, c.k, true); c.t = T(next, RM ? 5600 : 2400 + l.length * 48); }
     else {
       X(c.iv); meter(); c.done = true;
       sub.innerHTML = '<span class="hr">[CALL ENDED. ' + esc(c.spent) + ". BILL PAYER: KATRINA. IT’S NOT GOING IN.]</span>";
@@ -931,7 +936,7 @@ $("#d3-rst").addEventListener("click", reset302);
 reset302();
 
 /* ---------- P169: text the studio ---------- */
-var ag = A.brand.agent, t169 = $("#d3-t169"), pv169 = $("#d3-pv169"), who = "";
+var ag = A.brand.agent, t169 = $("#d3-t169"), pv169 = $("#d3-pv169"), who = "", lastQ = "";
 t169.innerHTML = hdr(169) + mos("TEXT", "#fff", "#f0f") +
   R(S("y", " TEXT YOUR DESIRE TO 69696"), "dh") +
   R(S("c", " Powered by ") + S("w", ag.name)) +
@@ -955,7 +960,11 @@ ag.prompts.forEach(function (p, i) {
   b.setAttribute("aria-pressed", m.id === who ? "true" : "false");
   b.setAttribute("aria-label", m.id ? m.short + " answers" : "Everyone answers");
   b.innerHTML = (m.id ? '<i><img src="' + m.img + '" width="44" height="44" loading="lazy" decoding="async" alt=""></i>' : '<i class="all">ALL</i>') + "<span>" + esc(up(m.short)) + "</span>";
-  b.addEventListener("click", function () { setWho(m.id); });
+  b.addEventListener("click", function () {
+    setWho(m.id);
+    var q = lastQ || (m.id ? "tell me about yourself" : ag.prompts[0]);
+    inp.value = q; inrow.classList.add("has"); search(q);
+  });
   pick.appendChild(b);
 });
 function setWho(id) {
@@ -999,6 +1008,7 @@ function renderReply(r) {
 }
 function search(v) {
   var my = ++tok, r = A.respond(v, who || undefined), k = 0;
+  lastQ = v;
   X(spinIv); $("#d3-ex").innerHTML = "";
   stepsEl.innerHTML = you(v) + srow(0); replyEl.innerHTML = "";
   var ctrEl = $("#d3-ctr"), n = 100;
@@ -1009,7 +1019,8 @@ function search(v) {
     if (k < r.steps.length) { stepsEl.insertAdjacentHTML("beforeend", stepRow(r.steps[k++])); T(step, 350 + Math.random() * 150); return; }
     X(spinIv); roll169.textContent = "169";
     stepsEl.innerHTML = you(v) + srow(r.members.length);
-    renderReply(r); say(r.intro); toInput();
+    renderReply(r); say(r.intro);
+    pv169.scrollTop = Math.max(0, stepsEl.offsetTop - rowH());
   })();
 }
 function send() { var v = inp.value.trim(); if (!v) { toInput(); return; } search(v); }

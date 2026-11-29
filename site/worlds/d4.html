@@ -201,11 +201,11 @@ ol,ul{padding:0;list-style:none}
 .pk-cta span{flex:none;background:var(--y);color:#111;padding:4px 6px 3px;font-size:14px;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .riser .pk-cta{background:linear-gradient(90deg,#B8913E,#F3DFA2 50%,#B8913E);color:#111}
 .riser .pk-cta span{background:#111;color:var(--gold2)}
-.pk-info{margin-top:12px;border-top:1px dashed var(--g);padding-top:8px;min-height:136px}
+.pk-info{margin-top:12px;border-top:1px dashed var(--g);padding-top:8px}
+.pk-more{display:block;width:100%;min-height:44px;margin-top:8px;background:var(--y);color:#111;border:2px solid #111;padding:6px 8px 4px;font:16px/1.1 var(--fp);text-transform:uppercase;letter-spacing:.04em}
 .pk-ih{display:block;font:700 11px/1 var(--fs);letter-spacing:.1em;text-transform:uppercase;color:var(--r)}
 .pk-info p{margin-top:5px;font-size:15px;line-height:1.4}
-.pk-info p.hint{color:var(--mut);font-size:14px}
-.pk-info p.in{animation:tan .3s steps(3) both}
+.pk-l.in{animation:tan .3s steps(3) both}
 .pk-var{font:600 12px/1.35 var(--fs);color:var(--mut);margin-top:8px}
 .pk-var b{color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
 .pk-foot{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
@@ -382,7 +382,7 @@ ol,ul{padding:0;list-style:none}
 .k-ex{margin:2px 10px 6px;font:700 12px/1.2 var(--fs);text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
 .k-pw{margin:0 10px 10px;font:600 11px/1.4 var(--fm);color:var(--mut)}
 .nudge{margin:2px 16px 0;font:700 15px/1.35 var(--fs)}
-.k-tl button:disabled,.who button:disabled{opacity:.5}
+.k-tl button:disabled{opacity:.5}
 .k-v{margin:0 10px 10px;background:#fff;border:1px solid var(--g);border-radius:4px;padding:10px;font:14px/1.45 var(--fm);min-height:150px}
 .k-v li{position:relative;padding-left:14px}
 .k-v li::before{content:">";position:absolute;left:0;color:#8A9196}
@@ -501,7 +501,7 @@ shelf shows ~4 packs; planogram shows all twelve beside the Substitute control; 
 .aisle>.sign{padding-left:0;padding-right:0}
 .aisle::after{grid-column:1/-1}
 .tannoy span{font-size:13px}
-.pk-desc,.pk-info p.hint,.esl-l span,.mb p,.mb-h p,.lvl .note,.ctl-f,.slip,.sc-d,.p-note,.pg-t small,.bye p,.ob .tg,.kpi span,.tw-s,.k-v{font-size:15px}
+.pk-desc,.esl-l span,.mb p,.mb-h p,.lvl .note,.ctl-f,.slip,.sc-d,.p-note,.pg-t small,.bye p,.ob .tg,.kpi span,.tw-s,.k-v{font-size:15px}
 .mgr li{font-size:16px}
 
 /* 1 entrance: poster on the left; checkout button,store directory,live price and wobbler on the right */
@@ -649,7 +649,7 @@ shelf shows ~4 packs; planogram shows all twelve beside the Substitute control; 
   <nav class="nav" id="d4-nav" aria-label="Store map">
     <button type="button" class="logo" data-goto="home" aria-label="Home"><span class="ls">ABG</span><span class="lf">A. Bettany<br>Global</span></button>
     <button type="button" class="nv" data-goto="home" aria-label="Aisle 1, Entrance: home"><b>1</b><span>Entrance</span></button>
-    <button type="button" class="nv" data-goto="team" aria-label="Aisle 2, Staff: the team"><b>2</b><span>Staff</span></button>
+    <button type="button" class="nv" data-goto="team" aria-label="Aisle 2, Staff and bios: the team"><b>2</b><span>Staff &amp; bios</span></button>
     <button type="button" class="nv" data-goto="org" aria-label="Aisle 4, Planogram: the org chart"><b>4</b><span>Planogram</span></button>
     <button type="button" class="nv" data-goto="services" aria-label="Aisle 5, Price list: products and services"><b>5</b><span>Price list</span></button>
     <button type="button" class="nv ag" id="d4-bkt" data-goto="agent" aria-label="Aisle 6, Self-checkout: ask the agent. Basket: 0 items"><span class="bk-i" aria-hidden="true"><b class="bk-n" id="d4-bkn">0</b></span><span>Ask at checkout</span></button>
@@ -671,7 +671,7 @@ shelf shows ~4 packs; planogram shows all twelve beside the Substitute control; 
       <nav class="dir" aria-label="Store directory">
         <p class="dir-h">Store directory <small>Open late</small></p>
         <div class="dir-g">
-          <button type="button" class="dl" data-goto="team"><b>2</b><span>Staff</span><i>The team, fresh blood first</i></button>
+          <button type="button" class="dl" data-goto="team"><b>2</b><span>Staff &amp; bios</span><i>The team: fresh blood first</i></button>
           <button type="button" class="dl" data-goto="org"><b>4</b><span>Who sits where</span><i>The org chart</i></button>
           <button type="button" class="dl" data-goto="services"><b>5</b><span>Price list</span><i>Products and services</i></button>
           <button type="button" class="dl ag" data-goto="agent"><b>6</b><span>Self-checkout</span><i>Ask the agent</i></button>
@@ -1141,22 +1141,33 @@ shelf.innerHTML = T.map(function (m, i) {
       (m.id === "riccardo" ? '<p class="pk-wine">Tasting note: blackcurrant, oak and a forty per cent close rate. Long finish.</p>' : "") +
       '<div class="pk-b"><h3 class="pk-name">' + esc(m.name) + '</h3><p class="pk-desc">' + esc(m.role) + '</p><p class="pk-tag">“' + esc(m.tag) + "”</p>" +
         '<button type="button" class="pk-cta" data-ag="your best price" data-who="' + m.id + '" aria-label="Ask ' + esc(m.short) + ' at checkout">Ask ' + esc(m.short) + ' at checkout <span>' + esc(s.now) + "</span></button>" +
-        '<div class="pk-info" aria-live="polite"><span class="pk-ih">' + (m.pete ? "Staff notice" : "Product information") + '</span><p class="hint">' + esc(s.note) + " " + (m.pete ? "This shelf is not being recorded." : "Peel the sticker for more.") + "</p></div>" +
-        '<p class="pk-var"><b>Variety</b> ' + esc(m.arche) + ". <b>Formerly</b> " + esc(m.was) + "</p>" +
+        '<div class="pk-info"><span class="pk-ih">' + (m.pete ? "Staff notice" : "Product information") + '</span><p class="pk-l" aria-live="polite">' + ABG.html(m.lines[0]) + "</p>" +
+          '<button type="button" class="pk-more">Peel for more · 1 of ' + m.lines.length + "</button></div>" +
+        '<p class="pk-var"><b>Variety</b> ' + esc(m.arche) + ". <b>Formerly</b> " + esc(m.was) + ". <b>Store note</b> " + esc(s.note) + (m.pete ? " This shelf is not being recorded." : "") + "</p>" +
         '<div class="pk-foot"><span class="bcw" aria-hidden="true"><span class="bc" style="' + bars(m.id) + '"></span><span class="bcn">' + ean(m.id) + '</span></span><span class="use">' + ABG.html(USE[m.id] || "Use by tonight") + "</span></div>" +
       "</div>" + (m.pete ? '<span class="glass" aria-hidden="true"></span>' : "") +
     "</div></article>";
 }).join("");
+/* the sticker and the "Peel for more" button both show the next line; the first line is there on arrival */
 $$(".prod", shelf).forEach(function (card) {
-  var m = T[+card.getAttribute("data-i")], n = 0, stk = card.querySelector(".stk"), info = card.querySelector(".pk-info"), hint = info.innerHTML;
-  card._reset = function () { n = 0; card.classList.remove("peeled"); info.innerHTML = hint; };
-  stk.addEventListener("click", function () {
-    var L = m.lines.length, k = n % L;
-    info.innerHTML = '<span class="pk-ih">' + (m.pete ? "Staff notice" : "Product information") + " · " + (k + 1) + " of " + L + '</span><p class="in">' + ABG.html(m.lines[k]) + "</p>";
-    n++;
+  var m = T[+card.getAttribute("data-i")], n = 0, stk = card.querySelector(".stk"), line = card.querySelector(".pk-l"), more = card.querySelector(".pk-more"), L = m.lines.length;
+  function show(anim) {
+    line.innerHTML = ABG.html(m.lines[n]);
+    if (anim) { line.classList.remove("in"); void line.offsetWidth; line.classList.add("in"); }
+    more.textContent = "Peel for more · " + (n + 1) + " of " + L;
+    more.setAttribute("aria-label", "More about " + m.short + ". Showing " + (n + 1) + " of " + L + ".");
+    stk.setAttribute("aria-label", "Peel the sticker for more about " + m.short + ". Was " + m.sticker.was + ", now " + m.sticker.now + ".");
+  }
+  function next() {
+    n = (n + 1) % L; show(true);
+    var first = !card.classList.contains("peeled");
     card.classList.add("peeled");
-    stk.classList.remove("flick"); void stk.offsetWidth; if (n > 1) stk.classList.add("flick");
-  });
+    stk.classList.remove("flick"); void stk.offsetWidth; if (!first) stk.classList.add("flick");
+  }
+  card._reset = function () { n = 0; card.classList.remove("peeled"); show(false); };
+  stk.addEventListener("click", next);
+  more.addEventListener("click", next);
+  show(false);
 });
 var shelfD = deck(shelf, $("#d4-sp"), $("#d4-sx"), $("#d4-sn"), function (c, n) { shelfC = c; wineCheck(); return (c + 1) + " of " + n + " · " + T[c].short + (T[c].pete ? ", behind the counter" : ""); });
 shelfD.upd();
@@ -1267,7 +1278,15 @@ function setWho(id) {
     if (on) { var x = b.offsetLeft - 10; if (x < whoRow.scrollLeft || x + b.offsetWidth > whoRow.scrollLeft + whoRow.clientWidth) whoRow.scrollLeft = Math.max(0, x - 40); }
   });
 }
-whoRow.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".wc"); if (b && !b.disabled) setWho(b.getAttribute("data-w")); });
+var lastText = "";
+function showWorking() { a5.scrollTop = Math.max(0, topIn($("#d4-ex")) - 8); }
+whoRow.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".wc"); if (!b) return;
+  var id = b.getAttribute("data-w"), t = lastText || (id ? "tell me about yourself" : AG.prompts[0]);
+  setWho(id); q.value = t; caretUpd();
+  if (busy) { pending = { t: t, w: id, pick: true }; return; }
+  send(t); showWorking();
+});
 var rxD = deck(rx, $("#d4-rp"), $("#d4-rxn"), $("#d4-rn"), function (c, n) { return c === n - 1 ? "Total" : (c + 1) + " / " + (n - 1); });
 var busy = false, sound = false, actx = null, sent = false;
 function beep(f, d) {
@@ -1338,12 +1357,12 @@ function stepsDone(res) {
 }
 function setBusy(b) {
   busy = b; scan.disabled = b;
-  var pl = $("#d4-pl"); pl.textContent = b ? "Approval needed. Please wait." : "Please type your item"; pl.classList.toggle("wait", b); $$("button", tiles).concat($$("button", whoRow)).forEach(function (t) { t.disabled = b; }); }
+  var pl = $("#d4-pl"); pl.textContent = b ? "Approval needed. Please wait." : "Please type your item"; pl.classList.toggle("wait", b); $$("button", tiles).forEach(function (t) { t.disabled = b; }); }
 function send(text) {
   if (busy) return;
   text = String(text || "").trim();
   if (!text) { voice.innerHTML = ""; vl("Please scan an item.", "uib"); say("Please scan an item."); q.focus(); return; }
-  sent = true; $("#d4-ex").textContent = "Your request";
+  sent = true; lastText = text; $("#d4-ex").textContent = "Your request";
   setBusy(true);
   addBasket();
   var res = who ? ABG.respond(text, who) : ABG.respond(text), i = 0, prev = null;
@@ -1361,7 +1380,7 @@ function send(text) {
         printRx(res, true);
         setBusy(false);
         restAtReceipt();
-        if (pending) { var p = pending; pending = null; later(function () { goAgent(p.t, p.w); }, 900); }
+        if (pending) { var p = pending; pending = null; later(function () { if (p.pick) { setWho(p.w); q.value = p.t; send(p.t); showWorking(); } else goAgent(p.t, p.w); }, p.pick ? 300 : 900); }
       }, 1100);
     }, 600);
   })();
