@@ -311,7 +311,10 @@
   .remote{max-height:calc(100cqh - 12px);gap:6px;padding:8px}
   .remote .rb{flex:none;height:34px;min-width:0;padding:0 6px;font-size:13px}
   .remote .rb.tx{height:40px;font-size:13px}
-  .remote .navl{order:3;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .remote .navl{order:3;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .remote .ni{gap:5px;padding:4px 6px;font-size:11px;letter-spacing:.02em;min-width:0}
+  .remote .ni b{font-size:15px;min-width:0}
+  .remote .ni.ag{font-size:13px}
   .led{flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:50px;padding:4px 8px}
   .led b{font-size:24px}.led span{font-size:14px;max-width:100%}
   #d3-up{order:-2}.led{order:-1}#d3-tx{order:1}#d3-dn{order:2}
@@ -402,7 +405,8 @@
   .prem b{font-size:24px}
   .ad .pt{right:auto;width:42%}
   .ad .shade{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 36%,#000 44%)}
-  .low{left:44%;right:3%;top:8px;bottom:8px;overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start}
+  .low{left:44%;right:3%;top:8px;bottom:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;justify-content:flex-start}
+  .low > *{max-width:100%;min-width:0}
   .disc{right:auto;width:40%;top:62px;font-size:16px}
   .slab{left:21%;top:auto;bottom:10px;height:calc(100cqh - 170px);min-height:80px}
   .wbtn{right:auto;left:4%;top:62px}

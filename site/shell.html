@@ -99,7 +99,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .closep{align-self:flex-end;margin:0 14px 8px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #5A4A52;background:transparent;font-size:13px;font-weight:700}
 .said{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:60;background:var(--ink);color:var(--night);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;max-width:min(88vw,360px);text-align:center}
 @media (min-width:700px){ .rail{justify-content:safe center;gap:18px;padding-inline:32px} .card{width:clamp(200px,17vw,280px);max-height:560px} .pick-head,.pick-foot{max-width:1100px;padding-inline:32px} .pick-h{font-size:clamp(40px,4.4vw,64px)} }
-@media (prefers-reduced-motion:reduce){ .card{transition:none} .beg span{animation:none} .mood.nudge{animation:none} }
+/* how to move: the same card and the same cues in every world */
+.tips{position:absolute;left:50%;bottom:96px;z-index:30;transform:translateX(-50%);width:min(330px,calc(100% - 28px));margin:0;padding:13px 14px 12px;border-radius:18px;background:rgba(11,9,12,.96);border:1px solid var(--hot);box-shadow:0 18px 44px -10px #000;color:var(--ink);text-align:left;display:grid;gap:9px;animation:howin .35s cubic-bezier(.2,1.2,.3,1)}
+.tips b{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--hot)}
+.tips span{display:flex;align-items:center;gap:11px;font-size:14.5px;line-height:1.25}
+.tips i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1C1418;border:1px solid #5A4A52}
+.tips svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tips .ud svg{animation:howud 1.3s ease-in-out infinite} .tips .lr svg,.tips .dg svg{animation:howlr 1.3s ease-in-out infinite}
+.tips u{justify-self:end;text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--hot);color:#14040A}
+@keyframes howin{from{opacity:0;transform:translate(-50%,14px)}}
+@keyframes howud{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes howlr{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@media (max-height:460px){ .tips{bottom:10px;left:auto;right:10px;transform:none;width:min(300px,calc(100% - 20px));gap:6px;padding:9px 12px;animation:none} .tips i{width:26px;height:26px} .tips span{font-size:13px} }
+@media (prefers-reduced-motion:reduce){ .card{transition:none} .beg span{animation:none} .mood.nudge{animation:none} .tips,.tips svg{animation:none!important} }
 @media (max-height:620px){ .pick-s{display:none} .beg{margin-top:8px} .pick-h{font-size:clamp(24px,6vw,34px)} }
 @media (max-height:480px){ .beg{display:none} .pick{padding-top:10px} .pick-k{margin-bottom:4px} .rail{padding-block:10px 6px} .card{padding:12px;border-radius:14px} .card .how{display:none} .card .nm{zoom:.55;padding:6px 0} .card .go{margin-top:8px;min-height:38px} .c3 .nm{margin-inline:-22px} }
 </style>
@@ -162,6 +174,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(!w || !M[w.id]) return;
     closePick();
     if(!quiet){ try{ history.replaceState(null,"","#"+w.slug); }catch(e){} }
+    setTimeout(function(){ how(w); }, 700);
     if(current===w.id) return;
     try{ if(live && live.destroy) live.destroy(); }catch(e){}
     if(host) host.remove();
@@ -172,14 +185,76 @@ button{font:inherit;color:inherit;cursor:pointer}
     stage.appendChild(host);
     try{ live=M[w.id](root, window.ABG, host) || null; }catch(e){ console.error(w.id, e); }
     $("moodname").textContent = "· " + title(w);
+    closeHow(); watch();
     store(w.slug);
   }
 
   function title(w){ return w.id==="d3" ? "Channel 969" : (w.id==="d5" ? "Financial Models Upstairs" : w.name.charAt(0).toUpperCase()+w.name.slice(1)); }
   function cur(){ for(var i=0;i<WORLDS.length;i++) if(WORLDS[i].id===current) return WORLDS[i]; return null; }
-  var site = document.querySelector(".site"), coached = false;
-  /* the first time someone goes into a world, point at the way back */
-  function coach(){ if(coached) return; coached = true; var m=$("mood"); m.classList.add("nudge"); say("Had enough? “Menu” takes you back. “Next” tries another way."); setTimeout(function(){ m.classList.remove("nudge"); }, 2600); }
+  var site = document.querySelector(".site");
+  /* How to move is the same in every world: up and down reads a page, sideways changes page. The first time someone
+     is in a world a card says so, and the page gives a small sideways peek. Rows that slide sideways fade at the edge
+     that has more, peek once when first seen, and do not drag the page with them when they reach their end. */
+  var SEEN = {}, howEl = null, howT = 0, trackEl = null, touching = false, scanT = 0, mo = null, io = null;
+  var RM = null; try{ RM = window.matchMedia("(prefers-reduced-motion: reduce)"); }catch(e){}
+  function still(){ return !!(RM && RM.matches); }
+  function coarse(){ try{ return window.matchMedia("(pointer: coarse)").matches; }catch(e){ return false; } }
+  function seen(id, set){ try{ var s=(localStorage.getItem("abg-how")||"").split(","); if(set && s.indexOf(id)<0){ s.push(id); localStorage.setItem("abg-how", s.join(",")); } return s.indexOf(id)>-1; }catch(e){ return false; } }
+  stage.addEventListener("pointerdown", function(){ touching = true; }, true);
+  ["pointerup","pointercancel"].forEach(function(n){ window.addEventListener(n, function(){ touching = false; }, true); });
+  /* a peek moves what is inside, not the scroll position, so scroll snapping cannot turn it into a page change */
+  function peekX(el, by){
+    if(still() || touching) return;
+    for(var i=0;i<el.children.length && i<16;i++) try{ el.children[i].animate([{translate:"0 0"},{translate:(-by)+"px 0"},{translate:"0 0"}], {duration:800, easing:"ease-in-out"}); }catch(e){}
+  }
+  function row(el, cs){
+    el.__abg = 1; el.style.overscrollBehaviorX = "contain";
+    var plain = (cs.maskImage || cs.webkitMaskImage || "none") === "none";
+    function upd(){
+      if(!plain) return;
+      var l = el.scrollLeft > 6, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 6;
+      var m = "linear-gradient(to right," + (l?"transparent":"#000") + " 0,#000 16px,#000 calc(100% - 34px)," + (r?"transparent":"#000") + " 100%)";
+      el.style.webkitMaskImage = m; el.style.maskImage = m;
+    }
+    el.addEventListener("scroll", function(){ requestAnimationFrame(upd); }, {passive:true}); upd();
+    if(io) io.observe(el);
+  }
+  function scan(){
+    if(!host || !host.shadowRoot) return;
+    var all = host.shadowRoot.querySelectorAll("*"), sw = stage.clientWidth, sh = stage.clientHeight;
+    for(var i=0;i<all.length;i++){
+      var el = all[i]; if(el.__abg || !el.clientWidth || el.scrollWidth <= el.clientWidth + 12) continue;
+      var cs = getComputedStyle(el); if(cs.overflowX!=="auto" && cs.overflowX!=="scroll") continue;
+      if(!trackEl && el.clientWidth >= sw*.6 && el.clientHeight >= sh*.6 && el.scrollWidth >= el.clientWidth*1.8){ el.__abg = 2; trackEl = el; }
+      else if(el.scrollHeight <= el.clientHeight + 12) row(el, cs);   /* a true row: it slides sideways and nothing else */
+    }
+  }
+  function watch(){
+    if(mo) mo.disconnect(); if(io) io.disconnect(); mo = io = null; trackEl = null; clearTimeout(scanT);
+    if(!host) return;
+    try{ io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.intersectionRatio < .7) return; io.unobserve(e.target); if(e.target.scrollLeft < 4) peekX(e.target, 40); }); }, {threshold:.7}); }catch(e){}
+    function soon(){ clearTimeout(scanT); scanT = setTimeout(scan, 500); }
+    try{ mo = new MutationObserver(soon); mo.observe(host.shadowRoot, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden"]}); }catch(e){}
+    soon();
+  }
+  var IC = { ud:'<path d="M12 4v16M7 8l5-4 5 4M7 16l5 4 5-4"/>', lr:'<path d="M4 12h16M8 7l-4 5 4 5M16 7l4 5-4 5"/>', dg:'<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M10 10l2-2 2 2M12 8v6"/>', mn:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>' };
+  function closeHow(){ clearTimeout(howT); if(howEl){ howEl.remove(); howEl = null; } }
+  function how(w){
+    closeHow();
+    if(!pick.hidden || current!==w.id || SEEN[w.id] || seen(w.id)) return;
+    SEEN[w.id] = 1; seen(w.id, true); scan();
+    var t = coarse(), rows = [["ud", t ? "Up and down to read the page." : "Scroll to read the page."]];
+    if(trackEl) rows.push(["lr", t ? "Sideways for the next page." : "Arrow keys, or the arrows on the page, for the next page."]);
+    if(w.id==="d2") rows.push(["dg", "First screen only: drag the card. Left replaces, right retains."]);
+    rows.push(["mn", "“Menu” at the top changes the mood."]);
+    howEl = document.createElement("button"); howEl.type = "button"; howEl.className = "tips"; howEl.setAttribute("aria-label", "How to get around. Tap to close.");
+    howEl.innerHTML = "<b>How to handle us</b>" + rows.map(function(r){ return '<span><i class="'+r[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[r[0]]+"</svg></i>"+r[1]+"</span>"; }).join("") + "<u>Got it</u>";
+    howEl.addEventListener("click", closeHow);
+    stage.appendChild(howEl);
+    howT = setTimeout(closeHow, 9000);
+    var m = $("mood"); m.classList.add("nudge"); setTimeout(function(){ m.classList.remove("nudge"); }, 2600);
+    if(trackEl){ var tr = trackEl; setTimeout(function(){ if(howEl && trackEl===tr && tr.scrollLeft + tr.clientWidth < tr.scrollWidth - 8) peekX(tr, 56); }, 1300); }
+  }
   function openPick(home){
     home = home === true;
     pick.hidden=false; site.inert = true; $("closep").hidden = home || !current;
@@ -206,7 +281,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     var nm=b.querySelector(".nm"); nm.textContent=w.name; var sm=document.createElement("small"); sm.textContent=w.sub; nm.appendChild(sm);
     b.querySelector(".how").textContent=w.how;
     b.querySelector(".go").textContent=w.cta+" →";
-    b.addEventListener("click", function(){ go(w); coach(); });
+    b.addEventListener("click", function(){ go(w); });
     rail.appendChild(b); dots.appendChild(document.createElement("i"));
   });
   rail.addEventListener("scroll", function(){ requestAnimationFrame(mark); }, {passive:true});
@@ -221,7 +296,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   $("closep").addEventListener("click", closePick);
   $("lucky").addEventListener("click", function(){
     var others = WORLDS.filter(function(w){ return w.id!==current; });
-    go(others[Math.floor(Math.random()*others.length)]); coached = true;
+    go(others[Math.floor(Math.random()*others.length)]);
     say(LUCKY[Math.floor(Math.random()*LUCKY.length)]);
   });
   /* The chooser is modal: keys stay inside it (so a world's arrow-key shortcuts do not fire behind it) and Tab wraps. */

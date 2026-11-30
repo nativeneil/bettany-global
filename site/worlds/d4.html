@@ -471,6 +471,9 @@ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12
 .lb-x{position:absolute;top:10px;right:10px;min-width:64px;height:48px;background:var(--y);color:#111;border:0;font:700 14px/1 var(--fs);text-transform:uppercase}
 .nav.six{grid-template-columns:44px repeat(5,minmax(0,1fr)) minmax(0,1.2fr)}
 .nav.six .nv b{display:none}
+@container (max-width:460px){.nav.six{grid-template-columns:36px repeat(5,minmax(0,1fr)) minmax(0,1.55fr)}.nav.six .nv{padding:2px 1px 0}.nav.six .nv span{font-size:10px;letter-spacing:-.01em}.nav.six .nv.ag{gap:3px;padding:0 3px}}
+@container (max-width:400px){.nav.six .nv span{font-size:9px;letter-spacing:-.02em}}
+@container (max-width:350px){.nav.six{grid-template-columns:28px repeat(5,minmax(0,1fr)) minmax(0,1.5fr)}.nav.six .nv span{font-size:8px;letter-spacing:-.03em}.nav.six .nv.ag .bk-i{transform:scale(.8);margin:0 -3px}}
 /* entrance: store directory (the home links) */
 .again2{margin:10px 16px 0;display:flex;justify-content:flex-end}
 .dir{margin:8px 16px 0;background:#fff;border:1px solid var(--g);box-shadow:0 8px 14px -12px rgba(0,0,0,.45)}
