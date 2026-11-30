@@ -29,6 +29,7 @@ How it works:
 - Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot.
 - [stoke, potteries, hanley, local, where] Rich is the most sophisticated man in Stoke-on-Trent. He decants in Hanley. He has been asked to stop decanting in Hanley.
 - [oatcake, food, lunch, dinner, eat] Rich pairs an oatcake with a 2019 Malbec and unbroken eye contact. The woman at the oatcake shop has asked for him to be served by someone else.
+- [disrupt, disruption, break, client, hard] Rich calls it disruption. He goes in hard, breaks something expensive and is gone before anyone wakes up. The clients keep asking for him by name.
 
 ## Emma
 
@@ -45,6 +46,7 @@ How it works:
 - She asked Lisa, very nicely, where the spare keys were kept. Lisa told her. Lisa has not slept properly since.
 - Emma has never asked for a promotion. Her job title has changed five times. HR can’t find the paperwork and has stopped looking.
 - She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office.
+- [presence, coaching, training, director, executive] Emma teaches executive presence. Three directors have had the one-to-one. None of them will say what was covered, and all of them now stand up when she comes in.
 
 ## Aaron
 
@@ -65,6 +67,7 @@ How it works:
 - He locks his laptop when he goes for a wee. Recently he has started taking it with him.
 - [rich, riccardo, future, hope, office] He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin.
 - Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’. James has asked to borrow the highlighter.
+- [pitch, present, screen, slides, deck, rich] Aaron still likes to open every pitch himself. These days he needs Rich to help him get it up on the screen.
 
 ## Lisa
 
@@ -80,6 +83,7 @@ How it works:
 - Lisa lets Aaron think he’s in charge. It’s the kindest thing anyone does in this building, and she does it nightly.
 - She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact.
 - [fire, sack, redundancy, pottery, kiln, stoke] Lisa lets people go the way Stoke fires a plate: twice, at twelve hundred degrees, and they come out harder.
+- [review, appraisal, performance, hr, feedback] Lisa does the performance reviews. Yours lasted four minutes. She says that’s about average and you’re not to take it personally.
 
 ## Neil
 
@@ -106,6 +110,7 @@ How it works:
 - The prompt for this website was four thousand words. The first thousand were about Neil.
 - [ai, agent, website, site, built, build, code] Neil would like you to know that he made this website. Yes, with AI. Yes, he’ll show you the prompt. No, you can’t leave.
 - [angelique, wife, marriage, relationship, love] Neil and Angelique have a shared calendar. His says ‘deep work’. Hers says ‘sound bath’. They meet on alternate Thursdays, by accident, in the kitchen.
+- [agent, agents, marriage, wife, angelique, weekend] Neil has twelve agents doing his job and one doing his marriage. Angelique says the agent is more present and has asked if it does weekends.
 
 ## Angelique
 
@@ -122,6 +127,7 @@ How it works:
 - She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask.
 - [stoke, potteries, trentham, garden, retreat, where] Angelique runs the retreat at Trentham Gardens. Forty people lying down by the lake, breathing. The monkeys in the forest have complained.
 - [pottery, clay, wheel, hands, kiln] Angelique does pottery as therapy. She says wet clay responds to a firm, slow hand. Three of the board have stopped coming. Two have started.
+- [vibe, vibes, mood, room, energy] Angelique checks the vibe in every room. If it’s stiff, she loosens it. If it’s flat, she lifts it. If it’s Neil, she opens a window.
 
 ## Hayley
 
@@ -140,6 +146,7 @@ How it works:
 - [legal, lawyer, pete, cost] Hayley knows Pete’s barrister by first name. They do a Secret Santa. She got him a highlighter.
 - [stoke, hanley, night, drink, party, robbie, music, sing] One prosecco and Hayley is on a table in Hanley doing all of ‘Angels’. Robbie is from Stoke. She says that makes it civic duty.
 - [duck, stoke, hello, hi, hey] Sober, Hayley says ‘good morning’. After one drink it’s ‘ay up duck’ to the client, the client’s wife and a bollard.
+- [client, experience, service, night, late] Hayley’s client experience is excellent until nine o’clock. After nine it’s unforgettable, to everybody except Hayley.
 
 ## James
 
@@ -166,6 +173,7 @@ How it works:
 - Other men have golf. James has succession planning: a forty-slide deck called ‘Day One’ and Aaron’s parking space as his lock screen.
 - James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.
 - He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. Taking over, he says, is a job for a human. He has one in mind.
+- [client, partner, partnership, deal, bed, relationship] James likes to get into bed with a client early, align on deliverables and stay for the full engagement. He leaves a slide deck on the pillow.
 
 ## Sam
 
@@ -183,6 +191,7 @@ How it works:
 - James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement.
 - [stoke, potteries, slogan, social, post, tourism] Sam has a new line for the city: ‘Stoke. We’ll show you our bottle ovens.’ The council has asked her to stop. Reach was huge.
 - [pottery, plate, bottom, backstamp] Sam turns every person over to check what’s stamped on the bottom, like a proper Stokie with a plate. Then she decides if they’re seconds.
+- [hot, trend, relevant, relevance, board] As Chief Relevance Officer, Sam keeps the firm on top of whatever’s hot. This quarter it’s her. She has put it in the board pack.
 
 ## Katrina
 
@@ -201,6 +210,7 @@ How it works:
 - [legal, pete, cheap, cheaper, price] Katrina worked out it would be cheaper to buy Pete a time machine than to keep defending him in this decade. She has asked Neil for a quote.
 - [pottery, plate, bottom, stoke, invoice, cost, price] Katrina turns every invoice over and checks the bottom, like any Stokie with a plate. If it doesn’t say what she wants, it goes in the seconds bin with Aaron’s ideas.
 - [oatcake, lunch, food, expense, budget] The entire entertainment budget is twelve oatcakes and they’re to be shared. Katrina counted them. She’ll count them again after.
+- [pay, paid, salary, bonus, performance, dan] Katrina decides who gets paid and how much. Dan has been on a performance-related arrangement at home since 2019. The out-of-office is not a coincidence.
 
 ## Dan
 
@@ -228,6 +238,7 @@ How it works:
 - [whistle, whistleblowing, hr, complaint] Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one.
 - [travel, trip, client, visit, expenses] He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client.
 - Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look.
+- [compliance, rules, golf, comply, away] Dan says compliance is all about what you can get away with. So are five-a-side, golf and leaving at two. He is very good at all four.
 
 ## Pete
 
@@ -255,6 +266,7 @@ How it works:
 - [cloud, data, storage, server, internet, online] Pete says the cloud is nothing new. In 1987 the whole office worked in one, in the snug of a pub in Burslem, and it smelt of Embassy No. 1.
 - [duck, stoke, hello, hi, hey, love] Pete calls everybody ‘duck’. It is the only thing HR will still let him call people. He has said it nine hundred times this week in case they take it away. [UNDER REVIEW]
 - [stoke, potteries, past, old, history, pit, pot] Pete misses when Stoke had pot banks, pits and no HR. He says you could see the smoke for miles and nobody could see anything else. [NOTED]
+- [deal, close, contract, paperwork, pint, old days] Pete says in his day you closed a deal with a firm hand, four pints and no paperwork. Legal say it’s the lack of paperwork that’s costing us.
 
 ## Intro
 

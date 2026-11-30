@@ -30,6 +30,7 @@ Partner: Lisa Bettany. Ids: AAR-nn.
 - **AAR-16** He locks his laptop when he goes for a wee. Recently he has started taking it with him. *(data.js lines; also in lines.md)*
 - **AAR-17** He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin. *(data.js lines; also in lines.md)*
 - **AAR-18** Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’. James has asked to borrow the highlighter. *(data.js lines; also in lines.md)*
+- **AAR-50** Aaron still likes to open every pitch himself. These days he needs Rich to help him get it up on the screen. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -111,6 +112,7 @@ Partner: Aaron Bettany. Ids: LIS-nn.
 - **LIS-14** She’s on top of everything. Operations, people, the fog machine. Nobody else has been on top of anything since 2023. *(data.js lines; also in lines.md)*
 - **LIS-15** Lisa lets Aaron think he’s in charge. It’s the kindest thing anyone does in this building, and she does it nightly. *(data.js lines; also in lines.md)*
 - **LIS-16** She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact. *(data.js lines; also in lines.md)*
+- **LIS-38** Lisa does the performance reviews. Yours lasted four minutes. She says that’s about average and you’re not to take it personally. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -185,6 +187,7 @@ Partner: Sam Leech. Ids: JAM-nn.
 - **JAM-20** Other men have golf. James has succession planning: a forty-slide deck called ‘Day One’ and Aaron’s parking space as his lock screen. *(data.js lines; also in lines.md)*
 - **JAM-21** James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account. *(data.js lines; also in lines.md)*
 - **JAM-22** He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. Taking over, he says, is a job for a human. He has one in mind. *(data.js lines; also in lines.md)*
+- **JAM-47** James likes to get into bed with a client early, align on deliverables and stay for the full engagement. He leaves a slide deck on the pillow. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -260,6 +263,7 @@ Partner: James Leech. Ids: SAM-nn.
 - **SAM-15** She has started bringing Aaron coffee. Aaron has started having it tested. *(data.js lines; also in lines.md)*
 - **SAM-16** Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know. *(data.js lines; also in lines.md)*
 - **SAM-17** James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement. *(data.js lines; also in lines.md)*
+- **SAM-39** As Chief Relevance Officer, Sam keeps the firm on top of whatever’s hot. This quarter it’s her. She has put it in the board pack. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -331,6 +335,7 @@ Partner: Emma Leech. Ids: RIC-nn.
 - **RIC-16** Rich wants to make a name for himself. He’s gone back to ‘Riccardo’ and had it put on an office door in gold. Nobody is sure whose door it was. *(data.js lines; also in lines.md)*
 - **RIC-17** Rich and James are very close. Their desks are four feet apart and neither of them will move. *(data.js lines; also in lines.md)*
 - **RIC-18** Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot. *(data.js lines; also in lines.md)*
+- **RIC-53** Rich calls it disruption. He goes in hard, breaks something expensive and is gone before anyone wakes up. The clients keep asking for him by name. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -414,6 +419,7 @@ Partner: Riccardo Leech. Ids: EMM-nn.
 - **EMM-15** She asked Lisa, very nicely, where the spare keys were kept. Lisa told her. Lisa has not slept properly since. *(data.js lines; also in lines.md)*
 - **EMM-16** Emma has never asked for a promotion. Her job title has changed five times. HR can’t find the paperwork and has stopped looking. *(data.js lines; also in lines.md)*
 - **EMM-17** She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office. *(data.js lines; also in lines.md)*
+- **EMM-39** Emma teaches executive presence. Three directors have had the one-to-one. None of them will say what was covered, and all of them now stand up when she comes in. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -488,6 +494,7 @@ Partner: Hayley Nicholls. Ids: PET-nn.
 - **PET-77** He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN] *(data.js lines; also in lines.md)*
 - **PET-20** Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE] *(data.js lines; lines.md has a near-duplicate with different wording, see PET-29)*
 - **PET-21** Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY] *(data.js lines; also in lines.md)*
+- **PET-78** Pete says in his day you closed a deal with a firm hand, four pints and no paperwork. Legal say it’s the lack of paperwork that’s costing us. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -592,6 +599,7 @@ Partner: Pete Nicholls. Ids: HAY-nn.
 - **HAY-15** Sober Hayley is firm, patient and always finishes on time. Prosecco Hayley has never finished before 4am and has never done it quietly. *(data.js lines; also in lines.md)*
 - **HAY-16** She puts out fires all day. At 9pm she starts them. She would like both sentences struck from a record she can’t remember making. *(data.js lines; also in lines.md)*
 - **HAY-17** She’s married to Pete and is still the one HR worries about in December. *(data.js lines; also in lines.md)*
+- **HAY-44** Hayley’s client experience is excellent until nine o’clock. After nine it’s unforgettable, to everybody except Hayley. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -671,6 +679,7 @@ Partner: Angelique Taylor. Ids: NEI-nn.
 - **NEI-22** Neil doesn’t drink. At the offsite he took a ‘heroic dose’ and tried to merge with the Q3 forecast. They were found together in the hot tub. *(data.js lines; also in lines.md)*
 - **NEI-23** He follows Elon’s every word. He named his standing desk after a rocket. It also goes up without warning and comes down in pieces. *(data.js lines; also in lines.md)*
 - **NEI-24** Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes. *(data.js lines; also in lines.md)*
+- **NEI-53** Neil has twelve agents doing his job and one doing his marriage. Angelique says the agent is more present and has asked if it does weekends. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -746,6 +755,7 @@ Partner: Neil Taylor. Ids: ANG-nn.
 - **ANG-14** Her wellness retreat promises a deep release. Katrina confirms that what gets released is £4,000 a head. *(data.js lines; also in lines.md)*
 - **ANG-15** Angelique can tell when you’re holding tension in your lower quarter. It’s Q4. It’s always Q4. *(data.js lines; also in lines.md)*
 - **ANG-16** She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask. *(data.js lines; also in lines.md)*
+- **ANG-36** Angelique checks the vibe in every room. If it’s stiff, she loosens it. If it’s flat, she lifts it. If it’s Neil, she opens a window. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -817,6 +827,7 @@ Partner: Katrina Dawson. Ids: DAN-nn.
 - **DAN-20** Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one. *(data.js lines; also in lines.md)*
 - **DAN-21** He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client. *(data.js lines; also in lines.md)*
 - **DAN-22** Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look. *(data.js lines; also in lines.md)*
+- **DAN-57** Dan says compliance is all about what you can get away with. So are five-a-side, golf and leaving at two. He is very good at all four. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -897,6 +908,7 @@ Partner: Dan Dawson. Ids: KAT-nn.
 - **KAT-15** Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up. *(data.js lines; also in lines.md)*
 - **KAT-16** Katrina holds the purse strings. Aaron asked to hold them once, briefly, at Christmas. She let him touch the bag. *(data.js lines; also in lines.md)*
 - **KAT-17** She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football. *(data.js lines; also in lines.md)*
+- **KAT-51** Katrina decides who gets paid and how much. Dan has been on a performance-related arrangement at home since 2019. The out-of-office is not a coincidence. *(data.js lines; also in lines.md)*
 
 ### Agent replies
 
@@ -1044,20 +1056,20 @@ Jokes that name several of the twelve and have no single main target. Each is cr
 
 | Person | Profile | Lines | Agent replies | In the worlds | Elsewhere | Total |
 |---|---|---|---|---|---|---|
-| Aaron Bettany | 10 | 8 | 11 | 11 | 9 | 49 |
-| Lisa Bettany | 10 | 6 | 8 | 11 | 2 | 37 |
-| James Leech | 10 | 12 | 13 | 8 | 3 | 46 |
-| Sam Leech | 10 | 7 | 9 | 11 | 1 | 38 |
-| Riccardo Leech | 10 | 8 | 10 | 19 | 5 | 52 |
-| Emma Leech | 10 | 7 | 8 | 10 | 3 | 38 |
-| Pete Nicholls | 10 | 13 | 14 | 29 | 11 | 77 |
-| Hayley Nicholls | 10 | 7 | 10 | 12 | 4 | 43 |
-| Neil Taylor | 10 | 14 | 11 | 12 | 5 | 52 |
-| Angelique Taylor | 10 | 6 | 9 | 9 | 1 | 35 |
-| Dan Dawson | 10 | 12 | 14 | 14 | 6 | 56 |
-| Katrina Dawson | 10 | 7 | 10 | 18 | 5 | 50 |
+| Aaron Bettany | 10 | 9 | 11 | 11 | 9 | 50 |
+| Lisa Bettany | 10 | 7 | 8 | 11 | 2 | 38 |
+| James Leech | 10 | 13 | 13 | 8 | 3 | 47 |
+| Sam Leech | 10 | 8 | 9 | 11 | 1 | 39 |
+| Riccardo Leech | 10 | 9 | 10 | 19 | 5 | 53 |
+| Emma Leech | 10 | 8 | 8 | 10 | 3 | 39 |
+| Pete Nicholls | 10 | 14 | 14 | 29 | 11 | 78 |
+| Hayley Nicholls | 10 | 8 | 10 | 12 | 4 | 44 |
+| Neil Taylor | 10 | 15 | 11 | 12 | 5 | 53 |
+| Angelique Taylor | 10 | 7 | 9 | 9 | 1 | 36 |
+| Dan Dawson | 10 | 13 | 14 | 14 | 6 | 57 |
+| Katrina Dawson | 10 | 8 | 10 | 18 | 5 | 51 |
 | Couples (all) | 0 | 0 | 0 | 41 | 10 | 51 |
 | Group and general | 0 | 0 | 0 | 3 | 0 | 3 |
-| **All** | 120 | 105 | 127 | 208 | 65 | **625** |
+| **All** | 120 | 119 | 127 | 208 | 65 | **639** |
 
 Couples and group jokes are counted once, in their own rows, and not under the individuals. Cross-reference lines are pointers and are not counted.
