@@ -308,8 +308,10 @@
   .crt,.remote{--H:calc(100cqh - 16px);--W:min(calc(var(--H) * 16 / 9),calc(100cqw - 140px));--X:calc((100cqw - var(--W) - 120px) / 2)}
   .crt{inset:auto;left:var(--X);top:8px;width:var(--W);height:var(--H);border-radius:16px/18px;box-shadow:0 0 0 6px #171717,0 0 0 7px #000}
   .remote{inset:auto;left:calc(var(--X) + var(--W) + 12px);top:50%;transform:translateY(-50%);width:108px;height:auto;flex-direction:column;padding:10px;gap:8px;border-radius:20px;background:#1a1a1a}
-  .remote .rb{height:46px;min-width:0;padding:0 6px;font-size:13px}
-  .rb.tx{font-size:13px}
+  .remote{max-height:calc(100cqh - 12px);gap:6px;padding:8px}
+  .remote .rb{flex:none;height:34px;min-width:0;padding:0 6px;font-size:13px}
+  .remote .rb.tx{height:40px;font-size:13px}
+  .remote .navl{order:3;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
   .led{flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:50px;padding:4px 8px}
   .led b{font-size:24px}.led span{font-size:14px;max-width:100%}
   #d3-up{order:-2}.led{order:-1}#d3-tx{order:1}#d3-dn{order:2}

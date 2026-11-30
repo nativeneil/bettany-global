@@ -235,11 +235,18 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(e.shiftKey && at===first){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey && at===last){ e.preventDefault(); first.focus(); }
   });
-  window.addEventListener("hashchange", function(){ var w=bySlug((location.hash||"").slice(1)); if(w) go(w, true); });
+  /* links can go deep: #smoulder opens a world, #smoulder/team a section (home, team, org, services, agent, lastyear), #soho/team/pete a person */
+  function route(){
+    var p=(location.hash||"").slice(1).split("/"), w=bySlug(p[0]); if(!w) return false;
+    go(w, true);
+    if(p[1]) setTimeout(function(){ try{ if(live && live.goTo) live.goTo(p[1], p[2]); }catch(e){} }, 60);
+    return true;
+  }
+  window.addEventListener("hashchange", route);
 
   window.ABG.ready.then(function(){
-  var first = bySlug((location.hash||"").slice(1)); /* no link to a world: the mood chooser is the homepage */
-  if(first) go(first, true); else { go(ORDER[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(true); }
+  /* no link to a world: the mood chooser is the homepage */
+  if(!route()) { go(ORDER[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(true); }
   });
 })();
 </script>
