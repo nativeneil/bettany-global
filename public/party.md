@@ -35,12 +35,12 @@ Black tie. One DJ. Eleven statements. What follows is the agreed version, as rea
 - From the back of the van, Aaron promised the party would be back bigger than ever, and said prison doesn’t fear him. We think he had that the wrong way round. So does prison.
 - Pete was floored by the “special sweets”. He thought they were Werther’s. He had six. He spent two hours under the balloon arch telling a pink elephant about fax machines. The elephant was also Pete.
 - The sweets are the only thing Pete did all night that did not need a solicitor. He has asked for that to be minuted. Saving to the firm: £1.4m.
-- James will not say where the peg went. Between you and me, he has told eleven people.
+- James will not say where the peg went. He calls it ‘a learning’ and wants to circle back, take a deep dive and see if it scales.
 - The husband’s advice on pegs: “Start small.” The wife gave no advice. She was counting them back in. She is one short.
 - Rich watched the peg incident from start to finish and has said nothing at all. He has it on video. He is waiting for the right board meeting.
 - Neil did not drink. He was still the one asked to leave the buffet, for telling a waiter the vol-au-vent was “basically an agent” and trying to give it equity.
 - Hayley had one drink. Witnesses say she then went straight to eleven. She remembers a lovely quiet evening and wants to know why her shoes are in Hanley.
-- Dan gave a half-time team talk at 22:15 to a table of people he did not know. They went out for the second half and lost the raffle.
+- Dan was in charge of conduct on the night. At 19:10 he found the late kick-off on a telly in the snooker room and was not seen again until he won the raffle. He has asked if that was compliant.
 - Lisa paid the bill, the damages and the DJ before the van had left the car park. Nobody saw her do it. The DJ now works for her.
 - We are not welcome back at the venue. They kept the deposit. They have framed it.
 - Christmas 2026: new venue, new DJ, same pegs.

@@ -834,7 +834,7 @@ function fx(a, b) { return '<div class="r2">' + pb(a, lp(up(a.short), HALF)) + S
 /* ---------- P302: Dan's fantasy league ---------- */
 var TABLE = ["riccardo", "emma", "lisa", "aaron", "james", "sam", "katrina", "hayley", "neil", "angelique", "dan", "pete"];
 var STAT = { riccardo: [50, 14, 0, 96, "WWWWW"], emma: ["?", 23, 0, 95, "WWWWW"], lisa: [60, 11, 412, 81, "NNNNN"], aaron: [45, 2, 0, 64, "LDLLW"], james: [40, 9, 3, 61, "WWLWD"], sam: [50, 8, 0, 58, "WDWWW"], hayley: [38, 5, 2, 44, "WWWWL"], neil: [0, 0, 0, 12, "LLLLL"], angelique: [9, 3, 0, 22, "DDDDD"] };
-var SPECIAL = { katrina: ["c", " PURSE. BUDGET £0"], dan: ["g", " GAFFER. 4 HRS/WK"], pete: ["e", " TOUCHLINE BAN"] };
+var SPECIAL = { katrina: ["c", " PURSE. BUDGET £0"], dan: ["g", " OUT OF OFFICE"], pete: ["e", " TOUCHLINE BAN"] };
 var ORDER = ["angelique", "hayley", "neil", "dan", "sam", "james", "aaron", "katrina", "pete", "lisa", "emma", "riccardo"];
 var BOT = { angelique: "MEDIT.APP", hayley: "CHATBOT", neil: "HIS AGENT", dan: "CHECKBOX", sam: "PROMPT", james: "DOCUSIGN", aaron: "FOG TIMER" };
 var WAGE = { riccardo: 1400, emma: 1250, aaron: 2000, lisa: 1600, neil: 1500, angelique: 650, hayley: 1300, james: 1350, sam: 650, katrina: 1800, dan: 1100, pete: 0 };
@@ -867,9 +867,9 @@ t302.innerHTML = hdr(302) + mos("TABLE", "#ff0", "#00f") +
   R(S("y", pad("  # PLAYER     HRS   W  NO PTS FORM", COLS)), "Bu") +
   '<div id="d3-tab"></div>' +
   R(" " + S("g", "█") + S("w", " PROMOTION   ") + S("e", "█") + S("w", " RELEGATION")) +
-  L("HRS hours worked a week. W power struggles won. NO times said no. PTS awarded by the gaffer.", WW, "c") +
+  L("HRS hours worked a week. W power struggles won. NO times said no. PTS awarded by the league admin.", WW, "c") +
   R("") +
-  R(S("g", " GAFFER: ") + S("w", "D. DAWSON")) +
+  R(S("g", " LEAGUE ADMIN: ") + S("w", "D. DAWSON")) +
   R(S("y", " " + up(tx(dan.tag)))) +
   '<div id="d3-cmp"></div>' +
   R("") +
