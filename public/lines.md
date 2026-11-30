@@ -149,7 +149,7 @@ How it works:
 - [cheap, cheaper, price, discount, cost] James won’t drop his price. He has been asked twice. He shook both people’s hands until they stopped asking.
 - [party, christmas] James is bringing ‘my partner, Sam’ to the party. The venue has laid a place for a Samuel. Nobody is going to fix it.
 - [pottery, kiln, stoke, burslem, hand, craft] James’s handshake was thrown in Burslem and fired twice. It doesn’t chip.
-- [football, vale, stoke, city, team] The Leeches are a Port Vale and Stoke City family, split down the middle. Christmas dinner is held at a neutral ground.
+- [football, stoke, city, united, utd, manchester, team] The Leech brothers both support Stoke City and Manchester United. It is the one thing they agree on. They still watch in separate rooms, to see who celebrates first.
 - [synergy, strategy, workshop, meeting, plan] James calls a synergy session whenever Aaron is at the dentist. Same room, blinds down, one flipchart titled ‘2027: A Fresh Pair of Hands’.
 - [aaron, boss, ceo, promotion, top, job, lead] James thinks Aaron has had a wonderful run. He says so at every meeting, warmly, with one hand resting on Aaron’s chair.
 - [budget, money, salary, pay, margin, cost] James wants to drill down into the numbers. He goes in deep, takes his time, and comes up asking why the founder costs £2,000 a day.
