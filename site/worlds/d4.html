@@ -214,6 +214,14 @@ ol,ul{padding:0;list-style:none}
 .bcn{font:11px/1 var(--fm)}
 .use{margin-left:auto;font:600 11px/1.25 var(--fm);text-align:right;text-transform:uppercase;min-width:0}
 .stk{position:absolute;right:-12px;bottom:-6px;width:102px;border:0;padding:0;background:none;transform:rotate(5deg);transform-origin:15% 10%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28));transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:3;text-align:left}
+/* a loyalty price in the supermarket's shelf-label style: purple label, big white price, the price without the card on a white foot */
+.nec{position:absolute;left:-6px;bottom:8px;z-index:3;width:118px;display:flex;flex-direction:column;background:#8223FA;color:#fff;border-radius:6px;overflow:hidden;transform:rotate(-3deg);transform-origin:0 100%;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.nec-h{padding:7px 9px 0;font:500 13px/1 var(--fs);letter-spacing:-.01em}
+.nec-h b{font-weight:800;font-size:16px;letter-spacing:-.03em}
+.nec strong{padding:1px 9px 5px;font:800 34px/1 var(--fs);letter-spacing:-.03em;color:#fff}
+.nec strong *{font:inherit;color:inherit}
+.nec-w{padding:5px 9px 5px;background:#fff;color:#111;font:500 11px/1.1 var(--fs);border:2px solid #8223FA;border-top:0;border-radius:0 0 6px 6px}
+.nec-w b{font-weight:800}
 .stk-face{display:flex;flex-direction:column;background:var(--y);color:#111;border-radius:5px;padding:0 0 7px}
 .stk-r{background:var(--r);color:#fff;font:14px/1 var(--fp);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px 3px;border-radius:5px 5px 0 0;white-space:nowrap;overflow:hidden}
 .stk-w{padding:5px 7px 0;font:700 11px/1.15 var(--fs)}
@@ -1138,6 +1146,7 @@ shelf.innerHTML = T.map(function (m, i) {
         (m.id === "riccardo" ? '<video class="pk-vid" muted playsinline loop preload="none" poster="' + esc(ABG.media.winePoster) + '" src="' + esc(ABG.media.wine) + '" aria-label="Rich tasting wine"></video>' : "") + "</div>" +
         (m.id === "riccardo" ? '<button type="button" class="pk-play" aria-pressed="false" aria-label="Play Rich’s tasting video"></button>' : "") +
         (m.pete ? '<span class="sectag" aria-hidden="true"></span><span class="ask">Ask a member of staff</span>' : "") +
+        (s.nectar ? '<span class="nec" role="img" aria-label="Nectar Price ' + esc(s.nectar.price) + ". " + esc(s.now) + ' without Nectar."><span class="nec-h"><b>nectar</b> price</span><strong>' + money(s.nectar.price) + '</strong><span class="nec-w"><b>' + esc(s.now) + "</b> without Nectar</span></span>" : "") +
         '<button type="button" class="stk' + kind + '" aria-label="Peel the sticker. Was ' + esc(s.was) + ", now " + esc(s.now) + '.">' +
           '<span class="stk-face"><span class="stk-r">' + band + '</span><span class="stk-w"><i>Was</i><s>' + esc(s.was) + "</s></span>" +
           '<span class="stk-n"><i>Now</i>' + money(s.now) + '</span><span class="stk-bc" style="' + bars(m.id + "s") + '"></span></span>' +
