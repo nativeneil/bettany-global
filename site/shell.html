@@ -198,7 +198,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   window.addEventListener("hashchange", function(){ var w=bySlug((location.hash||"").slice(1)); if(w) go(w, true); });
 
   window.ABG.ready.then(function(){
-  var first = bySlug((location.hash||"").slice(1)) || bySlug(store());
+  var first = bySlug((location.hash||"").slice(1)); /* no link to a world: the mood chooser is the homepage */
   if(first) go(first, true); else { go(ORDER[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
   });
 })();
