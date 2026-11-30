@@ -80,13 +80,23 @@ h2,h3,h4,p{margin:0}
 .slot.d2{z-index:2;transform:translateY(-24px) scale(.88) rotate(-2.8deg)}
 .slot.d3{z-index:1;transform:translateY(-24px) scale(.88);opacity:0;visibility:hidden}
 .slot.dx{visibility:hidden;opacity:0;transition:none}
-.card button{touch-action:pan-y}
-.card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#2E1826;box-shadow:0 22px 40px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,194,209,.1);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transform-origin:50% 115%;will-change:transform}
+.slot.dg{transition:none}
+.card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#2E1826;box-shadow:0 22px 40px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,194,209,.1);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transform-origin:50% 115%;will-change:transform}
+.card *{touch-action:none}
 .card::after{content:"";position:absolute;inset:0;background:#170A13;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
-.slot.d1 .card::after{opacity:.35}.slot.d2 .card::after{opacity:.6}
+.slot.d1 .card::after{opacity:var(--dim,.35)}.slot.d2 .card::after{opacity:.6}
 .card.drag{transition:none;cursor:grabbing}
 .card.spring{transition:transform .5s cubic-bezier(.25,1.6,.45,1)}
-.card.fly{transition:transform .32s cubic-bezier(.4,0,.9,.6),opacity .3s ease-in .05s;opacity:0}
+.card.wig{animation:wig 1.3s ease-in-out 1}
+@keyframes wig{0%,100%{transform:none}22%{transform:translateX(-30px) rotate(-3.5deg)}48%{transform:translateX(26px) rotate(3deg)}68%{transform:translateX(-9px) rotate(-1deg)}84%{transform:translateX(4px)}}
+.card.wig .bin{animation:wb 1.3s ease-in-out 1}
+.card.wig .keep{animation:wk 1.3s ease-in-out 1}
+@keyframes wb{0%,8%,38%,100%{opacity:0}16%,28%{opacity:.8}}
+@keyframes wk{0%,34%,64%,100%{opacity:0}44%,54%{opacity:.8}}
+.tint{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0}
+.tint.tk{background:linear-gradient(120deg,rgba(255,59,47,.8) 0%,rgba(255,59,47,.3) 45%,rgba(255,59,47,0) 85%)}
+.tint.tb{background:linear-gradient(240deg,rgba(23,10,19,.92) 0%,rgba(46,24,38,.55) 50%,rgba(23,10,19,.15) 100%)}
+.card.drag .more,.card.out .more{opacity:0}
 .card.nope{animation:nope .42s ease-out}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;pointer-events:none;-webkit-user-drag:none}
 .blur{filter:blur(18px) saturate(.5);transform:scale(1.18)}
@@ -103,10 +113,10 @@ h2,h3,h4,p{margin:0}
 .pr{margin-top:10px;padding:9px 12px;border-radius:14px;background:rgba(255,194,209,.13);border:1px solid rgba(255,194,209,.24)}
 .pr b{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#FFC2D1}
 .pr span{display:block;margin-top:2px;font-size:15px;color:#FFF4EC}
-.stamp{position:absolute;top:24px;z-index:5;padding:6px 10px;border:3px solid;border-radius:10px;font-family:var(--fd);font-weight:800;font-size:22px;line-height:1.05;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .1s;background:rgba(23,10,19,.3)}
+.stamp{position:absolute;top:26px;z-index:5;padding:6px 12px;border:4px solid;border-radius:12px;font-family:var(--fd);font-weight:800;font-size:clamp(24px,8cqw,34px);line-height:1.05;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .1s;background:rgba(23,10,19,.3)}
 .stamp.keep{left:16px;color:#FF3B2F;border-color:#FF3B2F;transform:rotate(-14deg)}
-.stamp.bin{top:72px;right:14px;max-width:58%;text-align:center;font-size:16px;color:#FFF4EC;border-color:#FFF4EC;transform:rotate(12deg)}
-.stamp.hrs{color:#E9FF5A;border-color:#E9FF5A;font-size:16px;max-width:58%}
+.stamp.bin{right:14px;max-width:60%;text-align:center;font-size:clamp(17px,5cqw,22px);color:#FFF4EC;border-color:#FFF4EC;transform:rotate(12deg)}
+.stamp.hrs{color:#E9FF5A;border-color:#E9FF5A;font-size:clamp(17px,5cqw,22px);max-width:60%}
 .peek{position:absolute;left:0;right:0;top:0;bottom:40%;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;color:#FFF4EC;background:rgba(23,10,19,.22)}
 .peek b{font-family:var(--fd);font-size:18px;font-weight:700;margin-top:4px}
 .peek span{font-size:14px;color:#E9FF5A;font-weight:700}
@@ -115,9 +125,15 @@ h2,h3,h4,p{margin:0}
 .in .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFC2D1}
 .in h3{margin:8px 0 12px;font-weight:800;font-size:min(7cqw,28px);line-height:1.04;color:#FFF4EC}
 .cov{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;background:#FFF4EC;color:#170A13;font-size:14px}
-.sw{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sw{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
 .sw i{position:relative;width:22px;height:2px;background:#FFC2D1}
 .sw i::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:2px solid #FFC2D1;border-right:2px solid #FFC2D1;transform:rotate(45deg)}
+.sw i.l{transform:scaleX(-1)}
+.card.wig .sw i.l{animation:swl .65s ease-in-out 2}
+.card.wig .sw i:not(.l){animation:swr .65s ease-in-out 2}
+@keyframes swl{50%{transform:scaleX(-1) translateX(8px)}}
+@keyframes swr{50%{transform:translateX(8px)}}
+.card.hint-static .sw{color:#FFF4EC}
 .endc{position:absolute;inset:0;z-index:5;overflow-y:auto;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#22111C;box-shadow:inset 0 0 0 1px var(--ln)}
 .endc .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFC2D1}
 .endc h3{font-weight:800;font-size:26px;line-height:1.05}
@@ -133,21 +149,38 @@ h2,h3,h4,p{margin:0}
 .ea .g-bot{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-30%) scale(.7);color:#FFC2D1}
 .dry{font-size:15px;color:#FFF4EC}
 .eb{display:flex;flex-wrap:wrap;gap:8px}
-.acts{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;justify-items:center;gap:8px}
+.acts{--pk:0;--pb:0;position:relative;z-index:6;flex:none;display:flex;justify-content:center;align-items:flex-start;gap:10px}
 .ab{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.ab span{max-width:72px;font-size:11px;font-weight:700;line-height:1.2;text-align:center;color:var(--mute)}
-.big{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .14s cubic-bezier(.3,1.6,.5,1)}
+.ab > span{max-width:62px;font-size:11px;font-weight:700;line-height:1.2;text-align:center;color:var(--mute)}
+.big{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;transition:transform .14s cubic-bezier(.3,1.6,.5,1)}
+.big > i{position:relative;z-index:1}
+.big::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #FFF4EC;opacity:0;pointer-events:none}
+.big.no{transform:scale(calc(1 + var(--pb) * .22))}
+.big.no::after{opacity:var(--pb)}
+.big.yes{transform:scale(calc(1 + var(--pk) * .22))}
+.big.yes::after{border-color:#FF3B2F;opacity:var(--pk)}
+.big.yes[aria-disabled="true"]::after{border-color:#E9FF5A}
+.acts.dg .big{transition:none}
 .big:active{transform:scale(.88)}
+.big.pulse{animation:bump .32s cubic-bezier(.3,1.4,.5,1)}
+.big.pulse::after{animation:ring .5s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.undo{width:44px;height:44px;margin-top:8px;border-radius:50%;display:grid;place-items:center;color:#FFC2D1;background:#22111C;box-shadow:inset 0 0 0 1.5px rgba(255,194,209,.4);transition:transform .14s}
+.undo:active{transform:scale(.88)}
+.undo:disabled{opacity:.3}
+.g-undo{position:relative;display:block;width:17px;height:17px;border:2.5px solid currentColor;border-left-color:transparent;border-radius:50%;transform:rotate(-40deg)}
+.g-undo::after{content:"";position:absolute;left:-6px;top:-1px;border:5px solid transparent;border-bottom:6px solid currentColor;transform:rotate(-25deg)}
 .big.no{background:#22111C;color:#FFF4EC;box-shadow:inset 0 0 0 2px rgba(255,244,236,.3)}
 .big.yes{background:#FF3B2F;color:#170A13;box-shadow:0 12px 24px -12px rgba(255,59,47,.9)}
 .big.yes[aria-disabled="true"]{background:#22111C;color:#E9FF5A;box-shadow:inset 0 0 0 2px rgba(233,255,90,.55)}
 .big.yes[aria-disabled="true"] .g-flame::after{background:#22111C}
 .big:disabled{opacity:.35}
-.msg{display:flex;align-items:center;gap:8px;max-width:46cqw;min-height:48px;margin-top:6px;padding:0 16px;border-radius:999px;background:#FFC2D1;color:#170A13;font-weight:700;font-size:14px;white-space:nowrap;transition:transform .14s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.msg{display:flex;align-items:center;gap:8px;max-width:40cqw;min-height:48px;margin-top:6px;padding:0 16px;border-radius:999px;background:#FFC2D1;color:#170A13;font-weight:700;font-size:14px;white-space:nowrap;transition:transform .14s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .msg span{overflow:hidden;text-overflow:ellipsis}
 .msg:active{transform:scale(.94)}
 .msg:disabled{opacity:.35}
 #d2-yes-l.y{color:#E9FF5A}
+@container (max-width:420px){.msg .mn{display:none}}
 
 /* top picks */
 .tp-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
@@ -648,8 +681,9 @@ h2,h3,h4,p{margin:0}
   .disc{grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding-bottom:10px}
   .dhead{display:none}
   .deck{grid-column:1;grid-row:1;height:calc(100cqh - 124px);width:clamp(320px,48cqw,420px);max-width:none;aspect-ratio:auto;margin:0}
-  .acts{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:12px;width:auto}
-  .ab span{display:none}
+  .acts{grid-column:2;grid-row:1;flex-direction:column;justify-content:center;align-items:center;gap:10px;width:auto}
+  .undo{margin-top:0}
+  .ab > span{display:none}
   .dock{grid-column:3}
   .slot.d1,.slot.d2{opacity:0}
   .nm h3{font-size:20px}
@@ -727,6 +761,7 @@ h2,h3,h4,p{margin:0}
         </div>
       </div>
       <div class="acts">
+        <div class="ab"><button type="button" class="undo" id="d2-undo" aria-label="Undo the last swipe" disabled><i class="g-undo" aria-hidden="true"></i></button><span aria-hidden="true">Undo</span></div>
         <div class="ab"><button type="button" class="big no" id="d2-no" aria-label="Replace with AI"><i class="g-bot"></i></button><span aria-hidden="true">Replace with AI</span></div>
         <div class="ab"><button type="button" class="msg" id="d2-info"><i class="g-msg" aria-hidden="true"></i><span id="d2-msg-l">Message</span></button></div>
         <div class="ab"><button type="button" class="big yes" id="d2-yes" aria-label="Retain"><i class="g-flame"></i></button><span aria-hidden="true" id="d2-yes-l">Retain</span></div>
@@ -946,14 +981,15 @@ var dock = Q('#d2-dock'), deck = Q('#d2-deck'), endc = Q('#d2-end'), yesB = Q('#
 var slots = [], cur = 0, busy = false, dec = [], goldAuto = false, drag = null;
 
 function stamps(id) {
-  if (id === 'intro') return '<span class="stamp keep">Sold</span><span class="stamp bin">Also sold</span>';
-  return '<span class="stamp keep' + (id === 'pete' ? ' hrs">Disabled by HR' : '">Retain') + '</span><span class="stamp bin">Replace with AI</span>';
+  var t = '<i class="tint tk"></i><i class="tint tb"></i>';
+  if (id === 'intro') return t + '<span class="stamp keep">Sold</span><span class="stamp bin">Also sold</span>';
+  return t + '<span class="stamp keep' + (id === 'pete' ? ' hrs">Disabled by HR' : '">Retain') + '</span><span class="stamp bin">Replace with AI</span>';
 }
 function introHTML() {
   return stamps('intro') + '<div class="in"><span class="k">Why we’re here</span><h3 class="disp">' + esc(A.brand.taglines[2]) + '</h3><p class="in-l">' + esc(A.brand.manifesto[0] + ' ' + A.brand.manifesto[1]) + '</p>' +
     '<button type="button" class="cta cov"><i class="g-msg" aria-hidden="true"></i>Message all twelve</button><span class="cov-h">It answers back.</span>' +
     '<div class="in-n"><button type="button" data-go="team">Team &amp; bios</button><button type="button" data-go="org">Org chart</button><button type="button" data-go="services" aria-label="Products and services">Services</button><button type="button" data-go="party">Date night</button></div>' +
-    '<span class="sw">Or swipe to start <i aria-hidden="true"></i></span></div>';
+    '<span class="sw"><i class="l" aria-hidden="true"></i>Swipe either way<i aria-hidden="true"></i></span></div>';
 }
 function peekBtn() { return '<button type="button" class="peek"' + (peek ? ' hidden' : '') + '><i class="g-eye" aria-hidden="true"></i><b>Tap to view.</b><span>HR will be notified.</span></button>'; }
 function cardHTML(m, i) {
@@ -978,7 +1014,7 @@ function buildDeck() {
 function topCard() { return slots[cur] ? slots[cur].firstChild : null; }
 function layout() {
   slots.forEach(function (s, i) {
-    var d = i - cur; s.className = 'slot ' + (d < 0 ? 'dx' : 'd' + Math.min(d, 3));
+    var d = i - cur; s.className = 'slot ' + (d < 0 ? 'dx' : 'd' + Math.min(d, 3)); s.style.transform = ''; s.style.removeProperty('--dim');
     s.inert = d !== 0; s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
   });
   var done = cur >= items.length, id = items[cur], n = T.length;
@@ -990,44 +1026,90 @@ function layout() {
   yesB.setAttribute('aria-label', pete ? 'Retain: disabled by HR' : 'Retain');
   var yl = Q('#d2-yes-l'); yl.textContent = pete ? 'Disabled by HR' : 'Retain'; yl.classList.toggle('y', pete);
   yesB.disabled = noB.disabled = done; infoB.disabled = done || id === 'intro';
-  Q('#d2-msg-l').textContent = done || id === 'intro' ? 'Message' : 'Message ' + A.member(id).short;
+  Q('#d2-msg-l').innerHTML = done || id === 'intro' ? 'Message' : 'Message<span class="mn"> ' + esc(A.member(id).short) + '</span>';
+  infoB.setAttribute('aria-label', done || id === 'intro' ? 'Message' : 'Message ' + A.member(id).short);
+  undoB.disabled = cur === 0;
   if (done) renderEnd();
   renderDock();
 }
-function resetStamps(c) { QA('.stamp', c).forEach(function (s) { s.style.opacity = ''; }); }
-function paint(c, dx, dy) {
-  c.style.transform = 'translate(' + dx + 'px,' + (dy * 0.25) + 'px) rotate(' + (dx * 0.06) + 'deg)';
-  drag.k.style.opacity = clamp(dx / 90, 0, 1); drag.b.style.opacity = clamp(-dx / 90, 0, 1);
+/* ---- swipe feel: indicators, fling, spring, undo, first-visit hint ---- */
+var acts = Q('.acts'), undoB = Q('#d2-undo'), swallow = 0, hintDone = false;
+function parts(c) { return { k: c.querySelector('.keep'), b: c.querySelector('.bin'), tk: c.querySelector('.tk'), tb: c.querySelector('.tb') }; }
+function nextSlot() { return slots[cur + 1] || null; }
+function cardXf(c, x, y, s) { c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + (s * x * 0.065).toFixed(2) + 'deg)'; }
+/* stamps, tint, the matching action button and the card underneath all follow the drag distance */
+function feedback(P, dx, w) {
+  var t = w * 0.24, pk = clamp(dx / t, 0, 1), pb = clamp(-dx / t, 0, 1);
+  P.k.style.opacity = pk; P.b.style.opacity = pb; P.tk.style.opacity = pk * 0.9; P.tb.style.opacity = pb * 0.9;
+  acts.classList.add('dg'); acts.style.setProperty('--pk', pk.toFixed(3)); acts.style.setProperty('--pb', pb.toFixed(3));
+  var ns = nextSlot(); if (!ns) return;
+  var q = clamp(Math.abs(dx) / (w * 0.5), 0, 1);
+  ns.classList.add('dg'); ns.style.transform = 'translateY(' + (-13 * (1 - q)).toFixed(1) + 'px) scale(' + (0.94 + 0.06 * q).toFixed(3) + ') rotate(' + (2.2 * (1 - q)).toFixed(2) + 'deg)';
+  ns.style.setProperty('--dim', (0.35 * (1 - q)).toFixed(3));
 }
-function spring(c) {
-  c.classList.remove('drag', 'fly', 'nope'); c.classList.add('spring'); c.style.transform = ''; resetStamps(c);
-  later(function () { c.classList.remove('spring'); }, 520);
+function clearFeedback(c) {
+  if (c) QA('.stamp,.tint', c).forEach(function (e) { e.style.opacity = ''; });
+  acts.classList.remove('dg'); acts.style.setProperty('--pk', '0'); acts.style.setProperty('--pb', '0');
+  var ns = nextSlot(); if (ns) { ns.classList.remove('dg'); ns.style.transform = ''; ns.style.removeProperty('--dim'); }
 }
+function springBack(c) {
+  c.classList.remove('drag', 'nope', 'wig'); c.style.transition = ''; c.classList.add('spring'); c.style.transform = ''; clearFeedback(c);
+  later(function () { c.classList.remove('spring'); if (!c.classList.contains('drag')) c.style.transformOrigin = ''; }, 520);
+}
+function pulse(b) { if (rm()) return; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); later(function () { b.classList.remove('pulse'); }, 520); }
 function blockPete(c) {
-  if (c) { spring(c); if (!rm()) { void c.offsetWidth; c.classList.add('nope'); later(function () { c.classList.remove('nope'); }, 450); } }
-  bump(yesB); hr('Retaining Pete has been disabled by HR. Your attempt has been recorded. Pete hates that.');
+  if (c) { springBack(c); if (!rm()) { void c.offsetWidth; c.classList.add('nope'); later(function () { c.classList.remove('nope'); }, 450); } }
+  buzz(); pulse(yesB); hr('Retaining Pete has been disabled by HR. Your attempt has been recorded. Pete hates that.');
 }
-function decide(dir, fromDrag) {
+/* the card leaves along its own path at its own speed; the next card is promoted when it has gone */
+function fling(c, dir, x0, y0, s, vx, vy) {
+  var id = items[cur], w = c.offsetWidth || 300, P = parts(c), xEnd = dir * w * 1.6;
+  busy = true; stopHint(); buzz(); pulse(dir > 0 ? yesB : noB);
+  var dur = rm() ? 0 : Math.round(clamp(Math.abs(xEnd - x0) / Math.max(Math.abs(vx || 0), 1.1), 170, 340));
+  var yEnd = y0 + clamp(vy || 0, -1.2, 1.2) * dur * 0.6;
+  P.k.style.opacity = dir > 0 ? 1 : 0; P.b.style.opacity = dir < 0 ? 1 : 0; P.tk.style.opacity = dir > 0 ? 0.9 : 0; P.tb.style.opacity = dir < 0 ? 0.9 : 0;
+  acts.classList.remove('dg'); acts.style.setProperty('--pk', '0'); acts.style.setProperty('--pb', '0');
+  var ns = nextSlot(); if (ns) { ns.classList.remove('dg'); ns.style.transform = 'none'; ns.style.setProperty('--dim', '0'); }
+  c.classList.remove('drag', 'spring', 'wig'); c.classList.add('out');
+  if (!c.style.transformOrigin) c.style.transformOrigin = s > 0 ? '50% 115%' : '50% -15%';
+  c.style.transition = dur ? 'transform ' + dur + 'ms cubic-bezier(.2,.55,.35,1)' : 'none';
+  cardXf(c, xEnd, yEnd, s);
+  later(function () { commit(id, dir); }, dur + 20);
+}
+/* buttons and arrow keys play the same fling as a swipe */
+function decide(dir) {
   if (busy || cur >= items.length) return;
-  var id = items[cur], c = topCard();
-  if (id === 'pete' && dir > 0) { blockPete(c); return; }
-  busy = true; buzz(); bump(dir > 0 ? yesB : noB);
-  var st = c.querySelector(dir > 0 ? '.keep' : '.bin'); if (st) st.style.opacity = 1;
-  var w = deck.clientWidth || 300;
-  function fly() {
-    c.classList.remove('drag', 'spring'); c.classList.add('fly');
-    var dy = fromDrag ? fromDrag.dy * 0.25 : -10;
-    c.style.transform = 'translate(' + (dir * w * 1.45) + 'px,' + (dy + 40) + 'px) rotate(' + (dir * 24) + 'deg)';
-    later(function () { commit(id, dir); }, rm() ? 0 : 290);
-  }
-  if (fromDrag || rm()) fly(); else { c.classList.add('spring'); c.style.transform = 'translate(' + (dir * 18) + 'px,-4px) rotate(' + (dir * 3) + 'deg)'; later(fly, 160); }
+  var c = topCard(); if (!c) return;
+  if (items[cur] === 'pete' && dir > 0) { blockPete(c); return; }
+  fling(c, dir, 0, 0, 1, dir * 1.5, -0.15);
 }
+function undo() {
+  if (busy || drag || cur <= 0) return;
+  var prev = items[cur - 1], last = prev !== 'intro' ? dec.pop() : null, dir = last ? last.dir : -1;
+  cur--; var c = topCard(); if (!c) return;
+  c.classList.remove('out', 'drag', 'spring', 'nope', 'wig'); QA('.stamp,.tint', c).forEach(function (e) { e.style.opacity = ''; });
+  c.style.transition = 'none'; c.style.transformOrigin = '50% 115%'; cardXf(c, dir * (c.offsetWidth || 300) * 1.3, -20, 1);
+  layout(); void c.offsetWidth;
+  c.style.transition = ''; c.classList.add('spring'); c.style.transform = '';
+  later(function () { c.classList.remove('spring'); c.style.transformOrigin = ''; }, 520);
+  buzz(); pulse(undoB); say(prev === 'intro' ? 'Back to the start.' : A.member(prev).short + ' is back.');
+}
+undoB.addEventListener('click', undo);
+/* first visit: the cover card nudges left and right once; a still hint under reduced motion */
+function hintWiggle() {
+  if (hintDone || tab !== 0 || cur !== 0 || busy || drag || profOpen) return;
+  var c = topCard(); if (!c) return;
+  if (rm()) { c.classList.add('hint-static'); return; }
+  c.classList.add('wig'); later(function () { c.classList.remove('wig'); }, 1350);
+}
+function stopHint() { hintDone = true; QA('.card.wig,.card.hint-static', deck).forEach(function (e) { e.classList.remove('wig', 'hint-static'); }); }
 function commit(id, dir) {
   if (id !== 'intro') {
     var m = A.member(id); dec.push({ id: id, dir: dir });
     if (dir < 0) { toast('bot', m.short + ': replaced with AI', m.replacedBy); say(m.short + ' replaced with AI. ' + m.replacedBy); }
     else { toast('keep', m.short + ': retained', 'Was ' + m.sticker.was + '. Now ' + soft(m.sticker.now) + '.'); say(m.short + ' retained.'); }
   }
+  var gone = topCard(); if (gone) gone.classList.remove('out');
   cur++; busy = false; layout();
   if (!goldAuto && dec.length === 5) { goldAuto = true; later(function () { if (!profOpen && tab === 0) showBanner('tick', 'Smoulder Gold', 'You’ve used your five free swipes. Upgrade in Services, or carry on. It costs us the same.'); }, 1500); }
 }
@@ -1045,41 +1127,52 @@ function renderEnd() {
 }
 function again() { dec = []; cur = 1; buildDeck(); layout(); say('Deck reshuffled. Same twelve people.'); }
 
-/* Card drag: the card has touch-action:pan-y, so the browser keeps vertical scrolling and
-   never pans the main sideways scroller from a card. Gaps and the end card pan it as normal. */
-/* One drag engine, two feeds. Phones use touch events (touchmove can cancel the browser's own sideways pan, which is
-   the only thing iOS Safari respects reliably); mouse and pen use pointer events. A swipe of 30% of the card width
-   commits however it ends; shorter drags spring back. */
+/* One drag engine, two feeds: touch events on phones (touchmove can cancel the browser's own pan, the only thing
+   iOS Safari respects reliably) and pointer events for mouse and pen. The card itself is touch-action:none.
+   - The axis is decided in the first 6px: sideways locks the drag, vertical lets go.
+   - Until then any sideways-leaning touchmove is already cancelled, so iOS never starts a pan.
+   - The card follows the finger 1:1 and rotates about a pivot below it (or above it, for a grab in the bottom half).
+   - Release commits at 24% of the card width, or on a flick (velocity over the last 100ms); otherwise it springs back.
+   - A drag that starts on a button still drags; the click that follows a drag is swallowed. */
 var TOUCH = 'ontouchstart' in window;
 function dragStart(id, x, y, target) {
   if (busy) return;
   var c = target.closest && target.closest('.card'); if (!c || c !== topCard()) return;
-  drag = { id: id, x: x, y: y, dx: 0, dy: 0, on: false, c: c, vx: 0, lx: x, lt: performance.now() };
+  if (drag && drag.on) springBack(drag.c);
+  var r = c.getBoundingClientRect();
+  drag = { id: id, x: x, y: y, dx: 0, dy: 0, on: false, c: c, w: r.width || 300, s: (y - r.top) < r.height / 2 ? 1 : -1, hist: [[x, y, performance.now()]], over: false };
 }
 function dragMove(id, x, y, capture) {
   if (!drag || id !== drag.id) return false;
-  var dx = x - drag.x, dy = y - drag.y;
-  if (!drag.on) {
-    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-      drag.on = true; if (capture) { try { drag.c.setPointerCapture(id); } catch (er) {} }
-      drag.c.classList.remove('spring', 'nope'); drag.c.classList.add('drag');
-      drag.k = drag.c.querySelector('.keep'); drag.b = drag.c.querySelector('.bin');
-    } else { if (Math.abs(dy) > 10) drag = null; return false; }
+  var d = drag, dx = x - d.x, dy = y - d.y;
+  if (!d.on) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return dx !== 0 && Math.abs(dx) >= Math.abs(dy);
+    if (Math.abs(dy) > Math.abs(dx)) { drag = null; return false; }
+    d.on = true; stopHint();
+    if (capture) { try { d.c.setPointerCapture(id); } catch (er) {} }
+    d.c.classList.remove('spring', 'nope', 'wig'); d.c.classList.add('drag'); d.c.style.transition = '';
+    d.c.style.transformOrigin = d.s > 0 ? '50% 115%' : '50% -15%'; d.P = parts(d.c);
   }
-  var now = performance.now(); drag.vx = (x - drag.lx) / Math.max(1, now - drag.lt); drag.lx = x; drag.lt = now;
-  drag.dx = dx; drag.dy = dy; paint(drag.c, dx, dy);
+  var now = performance.now(); d.dx = dx; d.dy = dy; d.hist.push([x, y, now]);
+  while (d.hist.length > 2 && now - d.hist[0][2] > 100) d.hist.shift();
+  cardXf(d.c, dx, dy * 0.3, d.s); feedback(d.P, dx, d.w);
+  var over = Math.abs(dx) >= d.w * 0.24; if (over !== d.over) { d.over = over; if (over) buzz(); }
   return true;
 }
 function dragEnd(id, up, target, release) {
   if (!drag || id !== drag.id) return;
   var d = drag; drag = null;
   if (!d.on) { if (up && !(target.closest && target.closest('button')) && items[cur] !== 'intro') openProf(); return; }
+  swallow = Date.now() + 450;
   if (release) { try { d.c.releasePointerCapture(id); } catch (er) {} }
-  var w = d.c.offsetWidth || deck.clientWidth || 300, dir = d.dx > 0 ? 1 : -1;
-  var go = Math.abs(d.dx) >= w * 0.3 || (up && Math.abs(d.dx) > 40 && Math.abs(d.vx) > 0.6 && (d.vx > 0) === (d.dx > 0));
-  if (!go) { spring(d.c); return; }
+  var h = d.hist, a = h[0], b = h[h.length - 1], dt = Math.max(1, b[2] - a[2]);
+  var vx = (b[0] - a[0]) / dt, vy = (b[1] - a[1]) / dt;
+  if (performance.now() - b[2] > 120) { vx = 0; vy = 0; } /* the finger stopped before it lifted: no flick */
+  var flick = up && Math.abs(vx) > 0.35 && Math.abs(d.dx) > 16 && (vx > 0) === (d.dx > 0);
+  var dir = d.dx > 0 ? 1 : -1;
+  if (!(Math.abs(d.dx) >= d.w * 0.24 || flick)) { springBack(d.c); return; }
   if (items[cur] === 'pete' && dir > 0) { blockPete(d.c); return; }
-  decide(dir, d);
+  fling(d.c, dir, d.dx, d.dy * 0.3, d.s, vx, vy);
 }
 function viaTouch(e) { return TOUCH && e.pointerType === 'touch'; }
 deck.addEventListener('pointerdown', function (e) { if (e.button > 0 || viaTouch(e)) return; dragStart(e.pointerId, e.clientX, e.clientY, e.target); });
@@ -1089,10 +1182,11 @@ deck.addEventListener('pointerup', pEnd);
 deck.addEventListener('pointercancel', pEnd);
 deck.addEventListener('lostpointercapture', function (e) { if (drag && drag.on && e.pointerId === drag.id && e.target === drag.c) pEnd(e); });
 function myTouch(e) { if (!drag) return null; for (var i = 0; i < e.changedTouches.length; i++) if (e.changedTouches[i].identifier === drag.id) return e.changedTouches[i]; return null; }
-deck.addEventListener('touchstart', function (e) { if (e.touches.length > 1) { drag = null; return; } var t = e.changedTouches[0]; dragStart(t.identifier, t.clientX, t.clientY, e.target); }, { passive: true });
+deck.addEventListener('touchstart', function (e) { if (e.touches.length > 1) { if (drag && drag.on) springBack(drag.c); drag = null; return; } var t = e.changedTouches[0]; dragStart(t.identifier, t.clientX, t.clientY, e.target); }, { passive: true });
 deck.addEventListener('touchmove', function (e) { var t = myTouch(e); if (t && dragMove(t.identifier, t.clientX, t.clientY, false) && e.cancelable) e.preventDefault(); }, { passive: false });
 deck.addEventListener('touchend', function (e) { var t = myTouch(e); if (t) { var on = drag.on; dragEnd(t.identifier, true, e.target, false); if (on && e.cancelable) e.preventDefault(); } });
 deck.addEventListener('touchcancel', function (e) { var t = myTouch(e); if (t) dragEnd(t.identifier, false, e.target, false); });
+deck.addEventListener('click', function (e) { if (Date.now() < swallow) { e.preventDefault(); e.stopPropagation(); } }, true);
 deck.addEventListener('click', function (e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.classList.contains('more')) openProf();
@@ -1597,6 +1691,7 @@ if (A.ready && A.ready.then) A.ready.then(function () { if (dead) return; buildL
 buildLastYear();
 tickLoop(true);
 tyTick();
+later(hintWiggle, 1400);
 
 return {
   destroy: function () {
