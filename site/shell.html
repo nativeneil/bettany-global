@@ -26,21 +26,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .site{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;padding-top:env(safe-area-inset-top,0px)}
-.strip{flex:none;width:100%;max-width:430px;height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:var(--night);border-bottom:1px solid var(--line)}
-.brand{font-family:"Bodoni Moda","Didot","Times New Roman",serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.strip{flex:none;width:100%;height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:var(--night);border-bottom:1px solid var(--line)}
+.brand{background:none;border:0;padding:0;height:100%;color:inherit;font-family:"Bodoni Moda","Didot","Times New Roman",serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 .mood{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:12px;font-weight:500;white-space:nowrap;min-width:0}
 .mood b{font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .mood i{width:7px;height:7px;border-radius:50%;background:var(--hot);flex:none}
 .mood:hover{border-color:var(--mute)}
-.stagewrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:flex-start}
-#stage{position:relative;width:100%;max-width:430px;height:100%;max-height:900px;overflow:hidden;background:#000;isolation:isolate}
+.stagewrap{flex:1;min-height:0;width:100%;display:flex}
+/* the stage is the whole window under the strip, on every device; each world lays itself out with container queries */
+#stage{position:relative;flex:1;min-width:0;height:100%;overflow:hidden;background:#000;isolation:isolate}
 .dir-host{position:absolute;inset:0;display:block}
-@media (min-width:700px){
-  body{background:radial-gradient(120% 90% at 50% 0%,#241018 0%,var(--night) 60%)}
-  .site{padding-block:18px}
-  .strip{border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0}
-  #stage{border:1px solid var(--line);border-top:0;border-radius:0 0 22px 22px;box-shadow:0 40px 80px -40px #000}
-}
+@media (min-width:700px){ .strip{height:44px;padding-inline:20px} .brand{font-size:14px} .mood{height:30px;font-size:13px} }
 
 /* chooser */
 .pick{position:fixed;inset:0;z-index:50;background:var(--night);display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top,0px)) 0 max(14px,env(safe-area-inset-bottom,0px));overflow:hidden}
@@ -82,14 +78,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lucky:hover{border-color:var(--mute)}
 .closep{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px;line-height:1}
 .said{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--night);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;max-width:min(88vw,360px);text-align:center}
-@media (min-width:700px){ .rail{justify-content:safe center} .card{width:230px} }
+@media (min-width:700px){ .rail{justify-content:safe center;gap:18px;padding-inline:32px} .card{width:clamp(200px,17vw,280px);max-height:560px} .pick-head,.pick-foot{max-width:1100px;padding-inline:32px} .pick-h{font-size:clamp(40px,4.4vw,64px)} }
 @media (prefers-reduced-motion:reduce){ .card{transition:none} }
 </style>
 </head>
 <body>
 <div class="site">
   <header class="strip">
-    <span class="brand">A. Bettany Global</span>
+    <button type="button" class="brand" id="brand" aria-label="A. Bettany Global, home">A. Bettany Global</button>
     <button type="button" class="mood" id="mood" aria-haspopup="dialog"><i></i><span>Mood:</span> <b id="moodname">choose</b></button>
   </header>
   <div class="stagewrap"><main id="stage"></main></div>
@@ -152,22 +148,25 @@ button{font:inherit;color:inherit;cursor:pointer}
     if(!quiet){ try{ history.replaceState(null,"","#"+w.slug); }catch(e){} }
   }
 
+  var site = document.querySelector(".site");
   function openPick(){
-    pick.hidden=false; $("closep").hidden = !current;
-    var i = 0; WORLDS.forEach(function(w,k){ if(w.id===current) i=k; });
+    pick.hidden=false; site.inert = true; $("closep").hidden = !current;
+    var i = 0; for(var k=0;k<rail.children.length;k++){ if(current && rail.children[k].dataset.id===current && !$("closep").hidden) i=k; }
     var c = rail.children[i]; if(c) rail.scrollLeft = c.offsetLeft - (rail.clientWidth - c.offsetWidth)/2;
     mark();
     var f = rail.children[i]; if(f) try{ f.focus({preventScroll:true}); }catch(e){}
   }
-  function closePick(){ pick.hidden=true; }
+  function closePick(){ if(pick.hidden) return; var had = pick.contains(document.activeElement); pick.hidden=true; site.inert = false; if(had) try{ $("mood").focus({preventScroll:true}); }catch(e){} }
   function mark(){
     var mid = rail.scrollLeft + rail.clientWidth/2, best=0, d=1e9;
     for(var k=0;k<rail.children.length;k++){ var c=rail.children[k], x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(x<d){ d=x; best=k; } }
     for(var j=0;j<dots.children.length;j++) dots.children[j].className = j===best ? "on" : "";
   }
 
-  WORLDS.forEach(function(w, i){
-    var b=document.createElement("button"); b.type="button"; b.className="card c"+(i+1);
+  /* a different running order on every visit, so no world is always first */
+  var ORDER = WORLDS.slice(); for(var z=ORDER.length-1;z>0;z--){ var y=Math.floor(Math.random()*(z+1)), tmp=ORDER[z]; ORDER[z]=ORDER[y]; ORDER[y]=tmp; }
+  ORDER.forEach(function(w){
+    var b=document.createElement("button"); b.type="button"; b.className="card c"+w.id.slice(1); b.dataset.id=w.id;
     b.innerHTML='<span class="for"></span><span class="nm"></span><span><span class="how"></span><br><span class="go">Go in</span></span>';
     b.querySelector(".for").textContent=w.forWho;
     var nm=b.querySelector(".nm"); nm.textContent=w.name; var sm=document.createElement("small"); sm.textContent=w.sub; nm.appendChild(sm);
@@ -177,6 +176,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
   rail.addEventListener("scroll", function(){ requestAnimationFrame(mark); }, {passive:true});
   rail.addEventListener("wheel", function(e){ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){ rail.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+  $("brand").addEventListener("click", function(){ try{ if(live && live.goTo) live.goTo("home"); }catch(e){} });
   $("mood").addEventListener("click", openPick);
   $("closep").addEventListener("click", closePick);
   $("lucky").addEventListener("click", function(){
@@ -184,11 +184,23 @@ button{font:inherit;color:inherit;cursor:pointer}
     go(others[Math.floor(Math.random()*others.length)]);
     say(LUCKY[Math.floor(Math.random()*LUCKY.length)]);
   });
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !pick.hidden && current) closePick(); });
+  /* The chooser is modal: keys stay inside it (so a world's arrow-key shortcuts do not fire behind it) and Tab wraps. */
+  pick.addEventListener("keydown", function(e){
+    e.stopPropagation();
+    if(e.key==="Escape" && current && !$("closep").hidden){ closePick(); return; }
+    if(e.key!=="Tab") return;
+    var f=[].filter.call(pick.querySelectorAll("button"), function(b){ return !b.hidden && !b.disabled; });
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1], at=document.activeElement;
+    if(e.shiftKey && at===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && at===last){ e.preventDefault(); first.focus(); }
+  });
   window.addEventListener("hashchange", function(){ var w=bySlug((location.hash||"").slice(1)); if(w) go(w, true); });
 
+  window.ABG.ready.then(function(){
   var first = bySlug((location.hash||"").slice(1)) || bySlug(store());
-  if(first) go(first, true); else { go(WORLDS[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
+  if(first) go(first, true); else { go(ORDER[0], true); try{ localStorage.removeItem("abg-world"); }catch(e){} openPick(); $("closep").hidden=true; }
+  });
 })();
 </script>
 </body>

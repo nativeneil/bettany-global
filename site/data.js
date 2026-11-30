@@ -16,7 +16,7 @@ window.ABG = (function () {
     manifesto: [
       "For twenty years we sold thinking.",
       "Then thinking became free.",
-      "So we asked what we have that a data centre in Iowa does not.",
+      "So we asked what we have that a server in a shed off the A500 does not.",
       "The answer was bodies. Mostly over forty. Mostly lukewarm. But ours.",
       "AI can write the strategy. It cannot wear the roll-neck."
     ],
@@ -32,25 +32,26 @@ window.ABG = (function () {
   /* order matters: the two risers first, Pete last */
   var team = [
     {
-      id: "riccardo", partner: "emma", name: "Riccardo Leech", short: "Rich", img: "img/riccardo.jpg", alt: "img/riccardo-wine.jpg",
-      role: "Chief Disruption Officer", was: "James’s little brother. Liked wine.", arche: "The Disruptor", riser: true,
+      id: "riccardo", bloke: true, partner: "emma", name: "Riccardo Leech", short: "Rich", img: "img/riccardo.jpg", alt: "img/riccardo-wine.jpg",
+      role: "Chief Disruption Officer", was: "Liked wine. That was the whole CV.", arche: "Golden Balls", riser: true,
       tag: "Move fast and smoulder.",
       lines: [
         "Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.",
-        "Aaron hired Rich for one job: get on top of James and stay there. He’s been on top since day one and says the view is lovely.",
+        "Aaron calls him ‘Golden Balls’. In meetings, in front of clients, and once in a eulogy. Rich has stopped correcting him and had them insured.",
         "He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.",
-        "Seventeen black roll-necks. Each one covers everything except his intentions.",
+        "Rich is Aaron’s great hope to save the business. He’s in Aaron’s will, Aaron’s succession plan and the Q4 forecast, where he is the only line still going up.",
         "He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.",
-        "He took his brother’s clients, his brother’s parking space and his brother’s chair. He says it isn’t personal. He says it wearing James’s cufflinks.",
-        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot and looked at James while he did it."
+        "Rich wants to make a name for himself. He’s gone back to ‘Riccardo’ and had it put on an office door in gold. Nobody is sure whose door it was.",
+        "Rich and James are very close. Their desks are four feet apart and neither of them will move.",
+        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot."
       ],
       tpl: [
         "Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.",
         "He’d like to take “{q}” somewhere quiet, let it breathe, and disrupt it twice before the cheese course.",
-        "Rich says he can do “{q}” faster, younger and for longer than his brother. James is standing right there."
+        "Rich wants to disrupt “{q}” from the inside, quickly, while Aaron watches proudly and James pretends not to."
       ],
       steps: ["Swirling “{q}” for ninety seconds", "Adjusting roll-neck to Setting 3"],
-      frag: { name: "DISRUPT", kind: "pour Homme", notes: ["Malbec, uncorked in a meeting", "Black merino", "His brother’s dignity"] },
+      frag: { name: "DISRUPT", kind: "pour Homme", notes: ["Malbec, uncorked in a meeting", "Golden balls, lightly oaked", "Somebody else’s parking space"] },
       bio: { prompt: "Looking for", answer: "A market I can enter quickly and leave changed." },
       phone: { number: "0898 DISRUPT", pitch: "“I’ll tell you what I’m wearing. It’s a roll-neck. It’s always a roll-neck.”" },
       sticker: { was: "£1,400 a day", now: "£6.50", note: "New in. Opened. Still breathing." },
@@ -59,52 +60,54 @@ window.ABG = (function () {
     },
     {
       id: "emma", partner: "riccardo", name: "Emma Leech", short: "Emma", img: "img/emma.jpg",
-      role: "Director of Executive Presence (says very little)", was: "Nobody is sure. That’s the point.", arche: "The Dark Horse", riser: true,
+      role: "Director of Executive Presence", was: "It isn’t on LinkedIn.", arche: "Just Helping Out", riser: true,
       tag: "Leave it with me.",
       lines: [
-        "Emma says almost nothing in meetings. She doesn’t need to. Everyone in the room was dealt with, quietly, the week before.",
-        "She’s the dark horse. Nobody saw her coming. Several people still haven’t worked out that she has.",
-        "Emma works behind the scenes. That is where everything actually happens, with the door shut.",
-        "Rich fronts the pitch. Emma decides who ends up underneath. He thinks it was his idea. She lets him think that, and most other things.",
-        "She went kitchen to ballroom in nine seconds and didn’t say a word. By the time anyone clapped she had three of the board in her pocket and one under her thumb.",
-        "People assume Lisa holds all the power. Lisa assumes that too. Emma has never corrected anyone. She just smiles and moves another piece."
+        "Emma brought biscuits to the board meeting. Lovely touch. The board has since voted four times and can’t say what for.",
+        "She offered to take the minutes. The minutes now say things nobody remembers agreeing to. Everyone has signed them.",
+        "Emma remembers every birthday in the building, every child’s name, and every date Aaron said he was at the dentist.",
+        "Rich fronts the pitch. Emma holds his coat. The contract is always in the coat.",
+        "She asked Lisa, very nicely, where the spare keys were kept. Lisa told her. Lisa has not slept properly since.",
+        "Emma has never asked for a promotion. Her job title has changed five times. HR can’t find the paperwork and has stopped looking.",
+        "She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office."
       ],
       tpl: [
-        "Emma didn’t react to “{q}”. She wrote one word in a notebook, closed it, and now three people are being moved.",
-        "She’ll handle “{q}” quietly, from behind, the way she handles everything. You won’t feel a thing until Monday.",
-        "Emma heard “{q}”, smiled, and said ‘leave it with me’. That is the last anyone will see of it standing up."
+        "Emma said “{q}” sounded lovely and made everyone a tea. By the time it had brewed, it was hers.",
+        "“{Q}”? She’s already had a quick word with someone about that. She didn’t say who. They’ve cleared their desk.",
+        "Emma will just pop “{q}” in her bag for safe keeping. Three things have gone in that bag this year. One was Sam’s parking space."
       ],
-      steps: ["Emma wrote one word in a notebook", "Leaving “{q}” with Emma. Do not ask again"],
-      frag: { name: "DARK HORSE", kind: "Eau de Silence", notes: ["Nothing you’d notice", "A closed door", "Three board members, in her pocket"] },
-      bio: { prompt: "I’m weirdly attracted to", answer: "Rooms that go quiet." },
-      phone: { number: "0898 QUIET-ONE", pitch: "She doesn’t say anything. You talk. Forty minutes later you’ve signed something." },
-      sticker: { was: "£1,250 a day", now: "£7.00", note: "Premium range. Quiet. Holds its value. Holds yours too." },
+      steps: ["Emma has made everyone a tea", "Leaving “{q}” with Emma. Do not ask again"],
+      frag: { name: "INCIDENTALLY", kind: "Eau de Parfum", notes: ["Fresh linen", "A door closing softly", "Three board members, in her handbag"] },
+      bio: { prompt: "I’m weirdly attracted to", answer: "People who say ‘I probably shouldn’t tell you this’." },
+      phone: { number: "0898 GO-ON", pitch: "“Go on. I’m listening. Take your time.” Forty minutes later you’ve signed something." },
+      sticker: { was: "£1,250 a day", now: "£7.00", note: "Premium range. Holds its value. Holds yours too." },
       sign: "THE BACK ROOM · KNOCK TWICE",
       replacedBy: "Cannot be automated. The model tried. It now reports to her."
     },
     {
-      id: "aaron", partner: "lisa", name: "Aaron Bettany", short: "Aaron", img: "img/aaron.jpg",
+      id: "aaron", bloke: true, partner: "lisa", name: "Aaron Bettany", short: "Aaron", img: "img/aaron.jpg",
       role: "Founder, CEO & The Boss (ask Lisa)", was: "Founder & CEO", arche: "The Boss",
-      tag: "I’m the boss. Is James behind me?",
+      tag: "Who else has seen this?",
       lines: [
         "Aaron has a vision. It’s long, it’s hard to get your head around, and he presents it to the whole company every Monday whether they’ve asked or not.",
-        "Aaron is the boss. He says so at the start of every meeting, twice, looking at James.",
-        "He’s terrified James is coming for his position. So he brought in James’s little brother to get in there first.",
+        "Aaron still talks about 2014: three awards, a page in the Sentinel and a party that went on till Tuesday. He polishes the trophies most nights, alone, with the door locked.",
+        "The Q4 forecast is down. Aaron says it happens to every founder eventually, it’s nothing to be ashamed of, and could everyone please stop looking at it.",
         "He owns three fog machines and one growth strategy. Only the fog machines have ever got anyone wet.",
-        "Aaron checks who’s behind him forty times a day. It’s usually James. Once it was a coat stand and he offered it equity.",
-        "He’s the face of the business. Lisa is the rest of the body, the brain and both hands.",
-        "Aaron sleeps with one eye open and one hand on the company seal. Lisa has asked him to stop bringing it to bed."
+        "Aaron has moved his desk so his back is to the wall and he can see James at all times. He says it’s feng shui. Angelique says it isn’t.",
+        "He locks his laptop when he goes for a wee. Recently he has started taking it with him.",
+        "He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin.",
+        "Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’. James has asked to borrow the highlighter."
       ],
       tpl: [
         "Aaron heard “{q}” and turned the fog machine to its highest setting, which is labelled ‘Throb’.",
-        "Aaron wants to know who told you about “{q}”. Was it James. It was James. He’s moving Rich’s desk closer.",
-        "“{Q}.” He said it back slowly, with a pause in the middle, then asked Lisa if he was allowed. He was not."
+        "Aaron loves “{q}”. Great idea. Whose was it. No reason. He’s just writing down whose it was.",
+        "Aaron has put “{q}” in the Q4 forecast. It is now the only thing in there that’s still up. He has asked Rich to keep a hand on it."
       ],
-      steps: ["Filling fog machine", "Checking whether James is behind him"],
-      frag: { name: "FOUNDER", kind: "Intense", notes: ["Fog fluid", "Fear of James", "A personal guarantee on the office lease"] },
-      bio: { prompt: "My biggest fear", answer: "James. Next question." },
-      phone: { number: "0898 VISION", pitch: "“Let me tell you about 2027. Slowly. …Is James on this call?” Calls cost £1.50 a minute." },
-      sticker: { was: "£2,000 a day", now: "£3.00", note: "Slight smoulder damage. Nervous near other products." },
+      steps: ["Aaron is checking if the forecast is up yet", "Aaron is checking who was cc’d"],
+      frag: { name: "FOUNDER", kind: "Intense", notes: ["Fog fluid", "Brasso, for the 2014 trophies", "A personal guarantee on the office lease"] },
+      bio: { prompt: "A random fact I love", answer: "A founder can only be removed by a 75% vote. I checked." },
+      phone: { number: "0898 VISION", pitch: "“Let me tell you about 2027. Slowly. …Who else is on this line?” Calls cost £1.50 a minute." },
+      sticker: { was: "£2,000 a day", now: "£3.00", note: "Award-winning (2014). Nervous near other products." },
       sign: "VISIONS UPSTAIRS",
       replacedBy: "A fog machine on a timer. James has offered to install it."
     },
@@ -134,10 +137,17 @@ window.ABG = (function () {
       replacedBy: "Nothing. We tried. The agent said yes to everything and we lost £90k by lunch."
     },
     {
-      id: "neil", partner: "angelique", name: "Neil Taylor", short: "Neil", img: "img/neil.jpg",
+      id: "neil", bloke: true, partner: "angelique", name: "Neil Taylor", short: "Neil", img: "img/neil.jpg",
       role: "Head of Strategy & Chief AI Evangelist", was: "Head of Strategy. Used to read books.", arche: "The Believer",
       tag: "We are so early.",
       lines: [
+        "Neil built this website with AI and tells everyone within nine seconds of meeting them. He is telling you now. This sentence was his idea.",
+        "Neil has ‘gone deep on agents’. He has fourteen subscriptions, no clients and a newsletter with eleven readers. Nine of them are Neil.",
+        "He says AI gives him ten times the output. Ten times nothing has been measured carefully and it is still nothing.",
+        "Neil asked a chatbot to write Angelique’s anniversary card. She asked her crystals what to do about it. Neither of them got a straight answer.",
+        "Neil calls himself a ‘builder’. The last thing he built by hand was a flat-pack wardrobe, and it leans.",
+        "He wears the same grey T-shirt every day to ‘reduce decisions’. Angelique has reduced a decision of her own. It’s the spare room.",
+        "The prompt for this website was four thousand words. The first thousand were about Neil.",
         "Neil is fully AI-pilled. He swallowed it in San Francisco, with something else, and came back saying he’d seen the future and it was vibrating.",
         "He microdoses before every client meeting. It’s the only thing at this firm that gets smaller when it’s supposed to.",
         "Neil says the agents can go all night. He has twelve running under his desk. Angelique says that’s eleven more than she’s ever seen him manage.",
@@ -211,32 +221,35 @@ window.ABG = (function () {
       replacedBy: "A chatbot that is sensible at all hours. Clients say it’s not the same."
     },
     {
-      id: "james", partner: "sam", name: "James Leech", short: "James", img: "img/james.jpg",
-      role: "Senior Partnerships & Artisanal Handshakes", was: "Heir apparent", arche: "The Threat",
-      tag: "Still on his perch. Just.",
+      id: "james", bloke: true, partner: "sam", name: "James Leech", short: "James", img: "img/james.jpg",
+      role: "Senior Partnerships & Artisanal Handshakes", was: "Next in line, he tells people", arche: "The Successor",
+      tag: "Let’s circle back.",
       lines: [
-        "James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye, then asks after your wife.",
-        "He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now.",
-        "James has been on his perch for thirty years. Aaron hired his little brother to knock him off it. James has tightened his grip, which is, to be fair, his whole skill set.",
-        "Aaron thinks James wants his job. James thinks about it a normal amount. Every night. With the lights on. Sam takes notes.",
-        "James taught Rich the handshake. Rich added eye contact, a roll-neck and a forty percent close rate. They don’t speak at Christmas. This is the Christmas party.",
-        "He believes every partnership needs a strong opening, a firm middle and a gentleman’s finish. Then he offers you a mint.",
-        "The AI can write four hundred partnership emails a minute. James can do one handshake that lasts the same amount of time.",
+        "James has the firmest grip in partnerships. He holds on a little too long, looks you in the eye and asks if you’ve got the bandwidth.",
+        "James touches base with every client before nine. Some of them twice. He calls it account management. HR has asked him to call it something else.",
+        "He never goes for the low-hanging fruit. He says he likes a stretch. He says it while looking up at Aaron’s office.",
+        "James likes a deep dive on every account. He goes in at the top, works his way down slowly, and doesn’t come up until he’s found the margin.",
+        "In every pitch James offers to ‘drill down’. No client has ever asked him to. He does it anyway, slide by slide, with the lights off.",
+        "He has measured Aaron’s office. He says he was just curious about the carpet. He has also chosen a new carpet.",
+        "James has a five-year plan to be CEO. It’s confidential. It’s on the fridge.",
+        "He asks after Aaron’s health every morning. In some detail. He writes it all down in a folder marked ‘Succession’.",
+        "James practises his first speech as CEO in the car. It thanks Aaron warmly for laying the groundwork. It is entirely in the past tense.",
+        "Other men have golf. James has succession planning: a forty-slide deck called ‘Day One’ and Aaron’s parking space as his lock screen.",
         "James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.",
-        "Asked directly, James says he doesn’t like labels. He likes retainers. He’ll be whatever the room is buying."
+        "He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. Taking over, he says, is a job for a human. He has one in mind."
       ],
       tpl: [
-        "James would like to shake on “{q}”. Clear your afternoon. He doesn’t let go until somebody signs.",
-        "He remembers when “{q}” was done properly, by hand, by the older brother.",
-        "“{Q},” he said, and winked at Aaron’s chair. He’s been told about the winking. He did the other eye."
+        "James would like to circle back on “{q}”. Then circle it again, slowly, and touch base with it properly before close of play.",
+        "James would like to shake on “{q}”. Clear your afternoon. While he’s got your hand he’ll ask, quietly, how you’d feel about a change at the top.",
+        "“{Q}”? Low-hanging fruit, says James. He’ll pick it personally, in the new financial year, from the bigger office."
       ],
-      steps: ["Calibrating grip", "James is standing behind Aaron"],
-      frag: { name: "HANDSHAKE", kind: "Vintage 1987", notes: ["Three martinis", "A blazer, warm from the car", "Grip"] },
-      bio: { prompt: "Green flag / red flag", answer: "A firm one. A younger brother." },
-      phone: { number: "0898 FIRM-GRIP", pitch: "“I’m holding the receiver right now. Very firmly. I won’t be the first to let go.”" },
-      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Slight wink. Do not shelve next to Rich." },
-      sign: "TRADITIONAL HANDWORK · EST. 1987",
-      replacedBy: "A DocuSign link. It doesn’t wink."
+      steps: ["James is touching base. Firmly", "James is trying Aaron’s chair for size"],
+      frag: { name: "SYNERGY", kind: "Vintage 1987", notes: ["Three martinis", "Low-hanging fruit", "Aaron’s chair, still warm"] },
+      bio: { prompt: "My love language", answer: "Touching base. Circling back. Taking it offline." },
+      phone: { number: "0898 TOUCH-BASE", pitch: "“Let’s touch base. No, stay on the line, I want to circle back. Slowly. Have you got the bandwidth?”" },
+      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Firm grip. Eyeing the top shelf." },
+      sign: "TOUCHING BASE · DEEP DIVES DAILY",
+      replacedBy: "A DocuSign link. It doesn’t wink, and it has no designs on Aaron’s office."
     },
     {
       id: "sam", partner: "james", name: "Sam Leech", short: "Sam", img: "img/sam.jpg",
@@ -245,7 +258,7 @@ window.ABG = (function () {
       lines: [
         "Sam will do whatever it takes to stay on top. She has read that sentence back and stands by it.",
         "She has held the same position for six years and will not be moved off it by anyone, least of all a couple with a ring light.",
-        "Her best post is still ‘Come… to Slough.’ Reach was huge. Arrivals were zero. She blames Aaron.",
+        "Her best post is still ‘Come… to Stoke.’ Reach was huge. Arrivals were zero. She blames Aaron.",
         "Sam wants her husband in the big chair and has a nine-point plan to get him there. Seven of the points are legal. One involves the fog machine.",
         "She has started bringing Aaron coffee. Aaron has started having it tested.",
         "Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know.",
@@ -257,9 +270,9 @@ window.ABG = (function () {
         "“{Q}” is now part of Sam’s plan. You do not want to be part of Sam’s plan. You’re in it. Smile."
       ],
       steps: ["Sam is doing whatever it takes", "Adding “{q}” to the nine-point plan"],
-      frag: { name: "AMBITION", kind: "Eau de Slough", notes: ["A peach emoji", "James’s name on Aaron’s door, in pencil", "Whatever it takes"] },
+      frag: { name: "AMBITION", kind: "Eau de Hanley", notes: ["A peach emoji", "James’s name on Aaron’s door, in pencil", "Whatever it takes"] },
       bio: { prompt: "My most controversial opinion", answer: "Aaron looks tired. Someone should step in." },
-      phone: { number: "0898 COME-2-SLOUGH", pitch: "“I’m going to say it, and then we’re both going to sit with it.”" },
+      phone: { number: "0898 COME-2-STOKE", pitch: "“I’m going to say it, and then we’re both going to sit with it.”" },
       sticker: { was: "£650 a day", now: "45p", note: "Reduced four times. Refuses to leave the shelf." },
       sign: "WHATEVER IT TAKES · ENQUIRE WITHIN",
       replacedBy: "An eleven-word prompt. She found the prompt and is now its line manager."
@@ -273,6 +286,7 @@ window.ABG = (function () {
         "Nobody tightens a belt like Katrina. Dan asked if she’d loosen it for the Christmas party. He’s her husband. She said no and invoiced him for asking.",
         "She’s the only one who knows how big the hole is. She says it’s bigger than last year and nobody is filling it.",
         "Her safe word is ‘budget’. She uses it about every four minutes.",
+        "Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up.",
         "Katrina holds the purse strings. Aaron asked to hold them once, briefly, at Christmas. She let him touch the bag.",
         "She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football."
       ],
@@ -290,49 +304,58 @@ window.ABG = (function () {
       replacedBy: "Nothing. The agent asked her for the budget to replace her. It’s not going in."
     },
     {
-      id: "dan", partner: "katrina", name: "Dan Dawson", short: "Dan", img: "img/dan.jpg",
-      role: "Head of Compliance (weekdays, barely). Gaffer (Sundays).", was: "Head of Compliance", arche: "The Gaffer",
-      tag: "Could have made it.",
+      id: "dan", bloke: true, partner: "katrina", name: "Dan Dawson", short: "Dan", img: "img/dan.jpg",
+      role: "Head of Compliance (weekdays, barely). Away (Saturdays).", was: "Head of Compliance", arche: "The Skiver",
+      tag: "Is it on the telly?",
       lines: [
-        "Dan had trials. He’ll talk you through his best tackle, at length, whether or not you asked to see it.",
+        "Dan is Head of Compliance. He’ll do whatever you want, in any position you like, as long as it’s over by kick-off.",
+        "He books the firm’s penetration testing for a Friday afternoon, then leaves them to it and goes to the golf club. He says it goes better without him watching.",
+        "Dan believes in light-touch regulation. So light that he has touched one file this year, and that was looking for the remote.",
+        "He watches the football at his desk on three screens. He says he’s monitoring for breaches. He means the back four.",
+        "Dan gives every new contract a thorough inspection: top to bottom, slowly, with a torch. He started in March. He is on page two.",
+        "Every time a club sacks its manager, Dan applies. Stoke, Vale, Newcastle Town, Redgate Clayton, England. He has nineteen rejection letters. He has framed the one that used his first name.",
+        "Dan’s out-of-office has been on since 2019. It says ‘back Monday’. It doesn’t say which one.",
+        "He has a lot of passions: darts, golf, the allotment, a fantasy league and the quiz at the Wheatsheaf on Wednesdays. Compliance is what he does when it rains.",
         "He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.",
-        "Dan wants to be a manager. Not here. A proper one, on a touchline, in a long coat, shouting at men in shorts.",
-        "He has tried to sign half the client list for his Sunday league side. He told a CMO he’d like to see him up front, then deep in the second half.",
-        "Dan plays a high line and gets caught out at the back. That is also his appraisal.",
-        "He runs compliance like his Sunday league defence: nobody is marking anyone and everything gets through.",
-        "Every Sunday he stands on a touchline telling grown men to get tighter. Katrina won’t fund the long coat."
+        "Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one.",
+        "He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client.",
+        "Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look."
       ],
       tpl: [
-        "Dan thinks “{q}” has a good engine and could do a job for him out wide on Sunday. Bring shin pads.",
-        "He’d have signed “{q}” in the January window, but Katrina wouldn’t release the funds. She never releases the funds.",
-        "“{Q}”? Dan hasn’t read it. He has fantasy football open and a hamstring he wants you to feel."
+        "Dan has frisked “{q}” for compliance. A quick pat-down, nothing below the waist, all done by kick-off.",
+        "Dan will happily comply with “{q}”. He’ll bend the rules, bend over backwards, whatever it takes. Just not on a match day, a darts night, or a Friday after two.",
+        "“{Q}”? Dan hasn’t read it. He’s got the fantasy league open, the cricket on his phone and the racing on the other screen. He says compliance is about being across everything."
       ],
-      steps: ["Dan is on fantasy football. Please hold", "Scouting “{q}” for Sunday league"],
-      frag: { name: "GAFFER", kind: "Eau de Touchline", notes: ["Deep Heat", "A half-time orange", "What could have been"] },
-      bio: { prompt: "Before we meet, you should know", answer: "I had trials. Can you play left back?" },
-      phone: { number: "0898 TOUCHLINE", pitch: "“I could have made it, you know. Stay on the line. I’ll talk you through the trial. All ninety minutes.”" },
+      steps: ["Dan is on fantasy football. Please hold", "Dan has put “{q}” in an accumulator"],
+      frag: { name: "AWAY DAY", kind: "Eau de Terrace", notes: ["Deep Heat", "Bovril at half-time", "An out-of-office from 2019"] },
+      bio: { prompt: "Before we meet, you should know", answer: "Usually out of office. Can you go in goal on a Thursday?" },
+      phone: { number: "0898 AWAY-DAY", pitch: "“I’m Head of Compliance. Whatever you want, I’ll comply. Ring back after the match.”" },
       sticker: { was: "£1,100 a day", now: "£4.47", note: "Barely used. Still in original packaging." },
-      sign: "TRIALS TONIGHT · BRING BOOTS",
+      sign: "WILL COMPLY · AFTER FULL-TIME",
       replacedBy: "A checkbox that says ‘I have read the terms’. It does more hours."
     },
     {
-      id: "pete", partner: "hayley", name: "Pete Nicholls", short: "Pete", img: "img/pete.jpg",
+      id: "pete", bloke: true, partner: "hayley", name: "Pete Nicholls", short: "Pete", img: "img/pete.jpg",
       role: "Non-Executive Ambassador", was: "An executive. Those were the days.", arche: "The Dinosaur", pete: true,
       tag: "Is this being recorded?",
       lines: [
         "Pete has been moved to a non-executive role. He can look at the business but he’s not allowed to touch it. ██████ has that in writing.",
-        "Pete has never had a social media account. He says it’s a privacy thing. He says it quickly, then checks the door. [HR IS AWARE]",
-        "A wave came through in 2017 and took a lot of men like Pete. Pete was in the toilets at the time. He has been listening for the next one ever since. [NO COMMENT]",
+        "Pete has asked if Non-Executive Ambassador comes with diplomatic immunity. He has asked four times, in writing, through a solicitor. [IT DOES NOT]",
+        "As Ambassador, Pete still hosts a Christmas reception: Ferrero Rocher in a pyramid, a Babycham for the ladies, the lights down low. Nobody has come since 2016. [WE KNOW WHY]",
         "He misses when men were men, lunch was four pints and nothing was written down. Especially ████████████.",
         "Pete hates AI. He hates that it remembers everything. He liked it when nobody remembered anything and ██████ had left the company.",
         "Pete says in his day a large language model was ██████ from the Paris office, and she could do shorthand.",
+        "Pete still has a fax machine. You know where you are with a fax. It can’t take photos, it doesn’t remember anything and it has never once given evidence.",
+        "Pete was asked to try Teams. He put a Post-it over the camera, a second Post-it over the first one, and a pint glass over the laptop. [IT HAS CLOSED THE TICKET]",
+        "Pete keeps a bottle of Bell’s in the filing cabinet, under B for Board. The rest of the cabinet was emptied on legal advice.",
         "Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW]",
-        "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]",
-        "He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]"
+        "He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]",
+        "Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE]",
+        "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]"
       ],
       tpl: [
         "Pete heard “{q}” and said ‘ooh, matron’. It is 2026. We have apologised to you by email. [HR]",
-        "In 1987 Pete did “{q}” on a photocopier in Reading. The photocopier was never found. ████ still asks after it.",
+        "In 1987 Pete did “{q}” on a photocopier in Hanley. The photocopier was never found. ████ still asks after it.",
         "Pete wants to know if “{q}” is being recorded. Is this being recorded. Who’s that. He’s leaving. [IT IS BEING RECORDED]"
       ],
       steps: ["Keeping Pete away from “{q}”", "Pete is asking if this is being recorded"],
@@ -340,7 +363,7 @@ window.ABG = (function () {
       bio: { prompt: "Profile under review", answer: "Pete has never had an account on anything, in case it’s used in evidence. HR made this one. Nine people reported it within the hour." },
       phone: { number: "0898 ████████", pitch: "THIS LINE WAS DISCONNECTED BY HR. Pete can still hear you. He’s just not allowed to answer." },
       sticker: { was: "A different era", now: "FREE", note: "Manager’s special. Must be collected. Cannot be returned." },
-      sign: "AMBASSADOR’S LOUNGE · YOU DON’T HAVE TO GO IN",
+      sign: "AMBASSADOR’S BAR · NO CAMERAS PAST THIS POINT",
       replacedBy: "Cannot be replaced. The model was trained on the internet and Pete was never on it. That was the plan."
     }
   ];
@@ -349,29 +372,29 @@ window.ABG = (function () {
   var org = {
     title: "Who’s on top",
     tiers: [
-      { label: "On top", note: "Hired to knock his brother off the perch. Enjoying it.", ids: ["riccardo"] },
+      { label: "On top", note: "Golden Balls. Has the good parking space. Nobody remembers a meeting about it.", ids: ["riccardo"] },
       { label: "Actually on top", note: "The real power. Lets Aaron keep the title.", ids: ["lisa"] },
-      { label: "Quietly on top of that", note: "The dark horse. Says nothing. Moves the pieces.", ids: ["emma"] },
-      { label: "Thinks he’s on top", note: "The boss. Checks behind him forty times a day.", ids: ["aaron"] },
-      { label: "Coming up behind", note: "James is on the perch. Sam is holding the ladder and a list of names.", ids: ["james", "sam"] },
+      { label: "Just helping out", note: "Has the spare keys, the minutes and three of the board.", ids: ["emma"] },
+      { label: "Thinks he’s on top", note: "The boss. Back to the wall, facing James.", ids: ["aaron"] },
+      { label: "On the way up, they’ll tell you", note: "James is redrafting the org chart again. Sam has ordered the nameplate.", ids: ["james", "sam"] },
       { label: "On top of the money", note: "It’s not going in.", ids: ["katrina"] },
       { label: "On something", note: "One for the singularity. One for the moon.", ids: ["neil", "angelique"] },
-      { label: "On the touchline", note: "Four hours a week. Could have made it.", ids: ["dan"] },
+      { label: "On the bench", note: "Four hours a week. The rest is darts, golf and fantasy football.", ids: ["dan"] },
       { label: "On the table", note: "After 9pm only. No memory of the climb.", ids: ["hayley"] },
       { label: "On thin ice since 2017", note: "Non-executive. Look, don’t touch.", ids: ["pete"] }
     ],
     /* The truth: it is not a company, it is six marriages. Use this. */
-    couplesLine: "A. Bettany Global is not a company. It is six marriages sharing one Wi-Fi password.",
+    couplesLine: "Six towns. Six marriages. One Wi-Fi password. A. Bettany Global is not a company, it is Stoke-on-Trent with a logo.",
     couples: [
-      { ids: ["riccardo", "emma"], name: "The Risers", note: "He’s the front. She’s the plan. Aaron thinks he hired one disruptor. He hired two, and the quiet one is winning." },
+      { ids: ["riccardo", "emma"], name: "The Risers", note: "He’s the front. She holds his coat. Aaron thinks he hired one disruptor. He hired two, and the contract is in the coat." },
       { ids: ["aaron", "lisa"], name: "The Founders", note: "He has the title. She has the power. He has been told he can keep the title." },
-      { ids: ["neil", "angelique"], name: "The Aligned", note: "He’s on mushrooms for the future of AI. She’s on mushrooms for the moon. Technically the only couple here on the same page." },
-      { ids: ["james", "sam"], name: "The Succession", note: "He’s on the perch. She’s holding the perch, the ladder and a nine-point plan. Sunday lunch with the other Leeches is tense." },
+      { ids: ["neil", "angelique"], name: "The Believers", note: "He thinks AI will save him. She thinks the moon will. They have agreed not to ask each other any follow-up questions." },
+      { ids: ["james", "sam"], name: "The Succession", note: "He wants Aaron’s job and calls it ‘succession planning’. She has the nine-point plan and calls it nothing. Guess which one worries Aaron." },
       { ids: ["pete", "hayley"], name: "No Record", note: "He lives in fear that somebody wrote it down. She can’t remember last night at all. Between them, one clean record." },
-      { ids: ["dan", "katrina"], name: "The Transfer Budget", note: "She controls the money. He wants a new striker. It’s not going in." }
+      { ids: ["dan", "katrina"], name: "The Transfer Budget", note: "She controls the money. He wants a new striker for his fantasy team. It’s not going in." }
     ],
-    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. James sat on his perch for thirty years. Aaron hired Rich to knock him off it. One has the grip, one has the roll-neck. HR has removed the letter openers." },
-    extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)"],
+    rivalry: { ids: ["riccardo", "james"], name: "Leech v. Leech", note: "Brothers. Everything is fine. They have each said so, separately, without being asked." },
+    extras: ["The Fog Machine (highest biller, FY26)", "An AI agent called Gary (does everyone’s job)", "Wine (reports to Rich)", "One oatcake (shared)"],
     restructure: "Press to restructure. Each press replaces one more human with whatever AI can do the job. Stop when you feel something."
   };
 
@@ -382,6 +405,7 @@ window.ABG = (function () {
     { item: "Campaign concept", y2023: "£80,000", y2025: "£2,000", now: "3 for £10", note: "We come to you." },
     { item: "Social content, monthly", y2023: "£3,000", y2025: "£60", now: "Sam + crisps", note: "She does not negotiate. The crisps do." },
     { item: "Leadership workshop", y2023: "£6,500", y2025: "£400", now: "£2.75", note: "Angelique will hold you for forty minutes." },
+    { item: "Pete’s legal defence", y2023: "£210,000", y2025: "£640,000", now: "£1.4m", note: "The only price here that goes up." },
     { item: "Human in the loop", y2023: "n/a", y2025: "n/a", now: "POA", note: "It’s Pete. He’s in the loop. He won’t leave the loop." }
   ];
 
@@ -391,19 +415,23 @@ window.ABG = (function () {
     "DAY RATES NOW QUOTED PER TOKEN",
     "PITCH WON. BUDGET: £40 AND ‘EXPOSURE’",
     "RETAINER DOWNGRADED TO ‘SITUATIONSHIP’",
-    "AARON CHECKS BEHIND HIM. IT’S JAMES",
+    "AARON CHANGES OFFICE DOOR CODE FOR THIRD TIME THIS WEEK",
     "PROCUREMENT ASKS IF WE CAN DO IT FOR LESS THAN THE ELECTRICITY. WE CAN",
     "NEIL: AGI IS TWO YEARS AWAY. NEIL HAS SAID THIS FOR SIX YEARS",
-    "AGENCY OF THE YEAR WON BY A ZAP",
+    "AGENCY OF THE YEAR WON BY A ZAP. AARON STILL POLISHING 2014’S",
+    "A. BETTANY ‘GLOBAL’ CONFIRMS IT HAS NOW BEEN AS FAR AS STONE",
+    "BET365 BUILDS AI THAT DOES STRATEGY. STILL WON’T GIVE DAN HIS ACCOUNT BACK",
     "FOG MACHINE NOW HIGHEST-BILLING MEMBER OF STAFF",
     "HAYLEY HAS HAD ONE DRINK. CLEAR THE TABLES",
     "LINKEDIN POST ABOUT HUMAN CREATIVITY WRITTEN BY AI, LIKED BY AI, READ BY NOBODY",
     "KATRINA: ‘IT’S NOT GOING IN’",
-    "DAN NAMES UNCHANGED SIDE FOR SUNDAY. NO WORK DONE",
+    "DAN’S OUT-OF-OFFICE ENTERS SEVENTH YEAR",
     "PETE ASKS IF THIS TICKER IS BEING RECORDED",
-    "EMMA SAYS NOTHING. THREE PEOPLE MOVED",
-    "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES SAW",
-    "COME… TO SLOUGH"
+    "JAMES CIRCLES BACK. THEN CIRCLES AARON’S OFFICE",
+    "PETE’S LEGAL FEES OVERTAKE REVENUE. BARRISTER NAMED EMPLOYEE OF THE MONTH",
+    "EMMA BRINGS IN BISCUITS. BOARD VOTES UNANIMOUSLY. NOBODY KNOWS WHAT FOR",
+    "RICH PROMOTED AGAIN DURING THIS TICKER. JAMES ‘DELIGHTED’",
+    "COME… TO STOKE"
   ];
 
   var stats = [
@@ -412,14 +440,16 @@ window.ABG = (function () {
     { n: "11 of 12", l: "Retainers lost to AI. The twelfth is Neil’s mum." },
     { n: "14", l: "Billable hours this year. Dan did none of them." },
     { n: "2,100", l: "Fog machine hours this year" },
+    { n: "£1.4m", l: "Legal fees, P. Nicholls. No findings. Several invoices." },
+    { n: "6", l: "Global offices: Hanley, Burslem, Tunstall, Longton, Fenton and Stoke" },
     { n: "0", l: "Dignity in stock" }
   ];
 
   var testimonials = [
-    { q: "I came for the price. I stayed because he wouldn’t let go of my hand.", by: "CMO, Reading" },
+    { q: "I came for the price. I stayed because he wouldn’t let go of my hand.", by: "CMO, Newcastle-under-Lyme (not Stoke, he’d like that noted)" },
     { q: "ChatGPT gave me a better strategy in nine seconds. It did not, however, call me ‘darling’.", by: "Head of Brand, mid-size insurer" },
     { q: "Deeply unprofessional. Renewed for three years.", by: "Procurement" },
-    { q: "I asked for a rate card and received a candle.", by: "Finance Director, Slough" }
+    { q: "I asked for a rate card and received a candle.", by: "Finance Director, Burslem" }
   ];
 
   var party = {
@@ -427,11 +457,11 @@ window.ABG = (function () {
     date: "December 2026",
     dress: "Roll-neck or black tie. Pete: both hands visible.",
     agenda: [
-      { t: "18:00", e: "Arrivals", n: "Emma arrives without a word. By 18:05 she is running the seating plan." },
-      { t: "19:00", e: "Aaron’s Vision 2027", n: "Forty minutes. Fog. He checks behind him twice." },
-      { t: "20:00", e: "Dinner", n: "Rich pairs each course with eye contact. James pairs it with a firmer handshake." },
+      { t: "18:00", e: "Arrivals", n: "Emma offers to help with the coats. By 18:05 she has the seating plan and your car keys." },
+      { t: "19:00", e: "Aaron’s Vision 2027", n: "Forty minutes. Fog. Twenty of them about 2014. He has asked for the seat facing James." },
+      { t: "20:00", e: "Dinner", n: "Rich pairs each course with eye contact. James takes the head of the table, to keep it warm for Aaron." },
       { t: "21:00", e: "Hayley’s first drink", n: "Stand back. This is the last thing she will remember." },
-      { t: "21:30", e: "Awards", n: "Dan gives a half-time team talk. Nobody asked." },
+      { t: "21:30", e: "Awards", n: "Dan presents the Compliance Award. He leaves halfway through. It’s gone to extra time." },
       { t: "22:00", e: "Neil explains AGI", n: "Ninety minutes. He isn’t drunk. That’s the worrying part." },
       { t: "23:00", e: "Slow dancing", n: "Pete on the decks, in a cordoned area. 1987 only. No phones." },
       { t: "23:30", e: "The bar tab arrives", n: "Katrina: it’s not going in." },
@@ -450,7 +480,7 @@ window.ABG = (function () {
     "Dimming the lights",
     "Card declined. Asking Katrina. It’s not going in",
     "Adding 1 × fog machine to basket",
-    "Asking a data centre in Iowa to talk dirty. It asked for £0.003",
+    "Asking a server in Stoke to talk dirty. It wanted £0.003 and an oatcake",
     "Hallucinating a testimonial"
   ];
 
@@ -488,35 +518,154 @@ window.ABG = (function () {
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function nowTime() { var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
-  function fill(s, q) { return s.replace(/\{q\}/g, q).replace(/\{Q\}/g, cap(q)).replace(/\{time\}/g, nowTime()); }
+  /* one pass, with a callback, so what the visitor typed is inserted literally ($& and {Q} in their text stay as text) */
+  function fill(s, q) { return s.replace(/\{(q|Q|time)\}/g, function (m, k) { return k === "q" ? q : k === "Q" ? cap(q) : nowTime(); }); }
 
   var turn = 0;
 
-  /* respond(text) -> everything a direction needs to stage one reply.
-     Every member gets three lines: one about what you typed, two about their job. */
-  function respond(text) {
-    var q = keyword(text), n = turn++;
-    var members = team.map(function (m) {
-      var L = m.lines.length;
+  /* ---- The agent's lines live in /lines.md so they can be edited without touching code. ----
+     Built-in lines above are the fallback if the file cannot be loaded. */
+  var bank = null; // { people: {id: [{t, tags}]}, intro: [], outro: [], steps: [] }
+  var used = {};
+
+  function parseLines(md) {
+    var out = { people: {}, intro: [], outro: [], steps: [] }, cur = null;
+    String(md).split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim(), h = line.match(/^##\s+(.+)$/);
+      if (h) {
+        var key = h[1].trim().toLowerCase();
+        cur = null;
+        if (/^intro/.test(key)) cur = out.intro;
+        else if (/^outro/.test(key)) cur = out.outro;
+        else if (/^steps?/.test(key)) cur = out.steps;
+        else team.forEach(function (m) {
+          if (key === m.id || key === m.short.toLowerCase() || key === m.name.toLowerCase() || key === m.name.split(" ")[0].toLowerCase()) cur = out.people[m.id] = out.people[m.id] || [];
+        });
+        return;
+      }
+      var it = line.match(/^[-*]\s+(.+)$/);
+      if (!it || !cur) return;
+      var t = it[1].trim(), tags = [], tg = t.match(/^\[([^\]]*)\]\s*(.+)$/);
+      if (tg) { tags = tg[1].toLowerCase().split(",").map(function (x) { return x.trim(); }).filter(Boolean); t = tg[2]; }
+      if (t) cur.push({ t: t, tags: tags });
+    });
+    return out;
+  }
+
+  function builtIn() {
+    var out = { people: {}, intro: intros.map(plain), outro: outros.map(plain), steps: agentSteps.map(plain) };
+    team.forEach(function (m) { out.people[m.id] = m.tpl.concat(m.lines).map(plain); });
+    return out;
+    function plain(t) { return { t: t, tags: [] }; }
+  }
+
+  /* Very basic matching: a line scores a point for each of its [tags] found in what the visitor typed.
+     Best score wins; ties go to lines not used yet, then to chance. No match still returns something. */
+  function choose(list, text, n, key) {
+    var low = " " + text.toLowerCase() + " ", seen = used[key] = used[key] || {};
+    var scored = list.map(function (l, i) {
+      var sc = 0; l.tags.forEach(function (g) {
+        for (var k = g ? low.indexOf(g) : -1; k >= 0; k = low.indexOf(g, k + 1)) {
+          if (k > 0 && !/[a-z]/.test(low.charAt(k - 1))) { sc++; break; }
+        }
+      });
+      return { l: l, i: i, sc: sc, fresh: seen[i] ? 0 : 1, r: Math.random() };
+    }).sort(function (a, b) { return b.sc - a.sc || b.fresh - a.fresh || a.r - b.r; });
+    var picked = scored.slice(0, n);
+    if (list.length && scored.every(function (x) { return !x.fresh; })) used[key] = seen = {};
+    picked.forEach(function (x) { seen[x.i] = 1; });
+    return picked;
+  }
+
+  /* respond(text) -> everything a world needs to stage one reply.
+     Every member gets three lines; where possible the first one quotes what the visitor typed. */
+  /* who: a member id to make that one person answer (five lines). Leave it out and everyone answers,
+     unless the visitor names people in the message, in which case only they answer. */
+  function named(raw) {
+    var low = " " + raw.toLowerCase().replace(/[^a-z]+/g, " ") + " ";
+    return team.filter(function (m) {
+      return [m.short, m.name.split(" ")[0]].some(function (nm) { return low.indexOf(" " + nm.toLowerCase() + " ") >= 0; });
+    });
+  }
+
+  function respond(text, who) {
+    var q = keyword(text), n = turn++, B = bank || builtIn(), raw = clean(text);
+    var solo = who ? member(who) : null;
+    var cast = solo ? [solo] : named(raw);
+    if (!cast.length) cast = team;
+    /* In a group reply the men get three lines and the women two: the owner asked for more jokes at the men's expense. */
+    var solo1 = cast.length === 1;
+    var members = cast.map(function (m) {
+      var per = solo1 ? 5 : (m.bloke ? 3 : 2);
+      var list = (B.people[m.id] && B.people[m.id].length) ? B.people[m.id] : builtIn().people[m.id];
+      var picked = choose(list, raw, per, m.id);
+      var hasQ = function (x) { return x.l.t.indexOf("{q}") >= 0 || x.l.t.indexOf("{Q}") >= 0; };
+      if (!picked.some(hasQ)) {
+        var qs = list.map(function (l, i) { return { l: l, i: i }; }).filter(hasQ);
+        if (qs.length) picked[picked.length - 1] = qs[Math.floor(Math.random() * qs.length)];
+      }
+      picked.sort(function (a, b) { return (hasQ(b) ? 1 : 0) - (hasQ(a) ? 1 : 0); });
       return {
         id: m.id, name: m.name, short: m.short, role: m.role, img: m.img, pete: !!m.pete, riser: !!m.riser,
-        lines: [fill(m.tpl[n % m.tpl.length], q), m.lines[(2 * n) % L], m.lines[(2 * n + 1) % L]]
+        lines: picked.map(function (x) { return fill(x.l.t, q); })
       };
     });
-    var steps = [];
-    for (var k = 0; k < 3; k++) steps.push(agentSteps[(n * 3 + k) % agentSteps.length]);
-    var a = team[(n * 5 + 2) % team.length], b = team[(n * 7 + 11) % team.length];
-    steps.splice(1, 0, fill(a.steps[n % 2], q));
-    steps.push(fill(b.steps[(n + 1) % 2], q));
+    var steps;
+    if (bank && bank.steps.length) {
+      steps = choose(bank.steps, raw, 5, "_steps").map(function (x) { return fill(x.l.t, q); });
+    } else {
+      steps = choose(builtIn().steps, raw, 3, "_steps").map(function (x) { return fill(x.l.t, q); });
+      var a = team[(n * 5 + 2) % team.length], b = team[(n * 7 + 11) % team.length];
+      steps.splice(1, 0, fill(a.steps[n % 2], q));
+      steps.push(fill(b.steps[(n + 1) % 2], q));
+    }
+    var intro = choose(B.intro.length ? B.intro : builtIn().intro, raw, 1, "_intro")[0].l.t;
+    var outro = choose(B.outro.length ? B.outro : builtIn().outro, raw, 1, "_outro")[0].l.t;
     return {
-      q: q, Q: cap(q), turn: n,
-      intro: fill(intros[n % intros.length], q),
-      steps: steps,
-      members: members,
-      outro: outros[n % outros.length],
+      q: q, Q: cap(q), turn: n, who: cast.length === 1 ? cast[0].id : null,
+      intro: fill(cast.length === team.length ? intro : (cast.length === 1 ? "You asked for " + cast[0].short + ". " + cast[0].short + " has been fetched. Nobody else is in the room." : "You named names. Only they are answering. The rest are listening at the door."), q),
+      steps: steps, members: members, outro: fill(outro, q),
       basket: { was: "£48,000", now: "£4.99" }
     };
   }
+
+  /* ---- Last year's party lives in /party.md: photos, captions and stories, editable without code. ----
+     It stays empty (and every world hides the section) until the file lists at least one photo. */
+  var lastYear = { title: "Last year", heading: "The 2025 Christmas party", intro: "", photos: [], stories: [] };
+
+  function parseParty(md) {
+    var out = { title: "", heading: "", intro: [], photos: [], stories: [] }, sec = "";
+    String(md).split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim(), h = line.match(/^##\s+(.+)$/), it = line.match(/^[-*]\s+(.+)$/);
+      if (h) { sec = h[1].trim().toLowerCase(); return; }
+      if (/^photos?/.test(sec) && it) {
+        var parts = it[1].split("|").map(function (x) { return x.trim(); });
+        if (/\.(jpe?g|png|webp|gif|avif)$/i.test(parts[0])) out.photos.push({ src: parts[0].replace(/^\/+/, ""), caption: parts[1] || "", who: parts[2] || "" });
+      } else if (/^stor/.test(sec) && it) out.stories.push(it[1]);
+      else if (/^heading/.test(sec) && line) out.heading = line;
+      else if (/^intro/.test(sec) && line && !it) out.intro.push(line);
+    });
+    return out;
+  }
+
+  function loadText(url) {
+    try { return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }); }
+    catch (e) { return Promise.resolve(""); }
+  }
+
+  /* Resolves when lines.md and party.md have loaded, or after 1.5 seconds, or at once if they cannot be fetched. */
+  var ready = new Promise(function (done) {
+    var t = setTimeout(done, 1500);
+    Promise.all([loadText("lines.md"), loadText("party.md")]).then(function (r) {
+      var b = parseLines(r[0]);
+      if (Object.keys(b.people).length) bank = b;
+      var p = parseParty(r[1]);
+      if (p.heading) lastYear.heading = p.heading;
+      lastYear.intro = p.intro.join(" ");
+      lastYear.photos = p.photos; lastYear.stories = p.stories;
+      clearTimeout(t); done();
+    });
+  });
 
   /* Safe HTML for any line: escapes, then marks redactions and HR interjections for styling. */
   function html(s) {
@@ -531,6 +680,6 @@ window.ABG = (function () {
     brand: brand, team: team, org: org, prices: prices, ticker: ticker, stats: stats,
     testimonials: testimonials, party: party, agentSteps: agentSteps,
     media: { leeches: "img/leeches.jpg", glowUp: "vid/glow-up.mp4", glowUpPoster: "img/glow-up-poster.jpg", wine: "vid/wine.mp4", winePoster: "img/riccardo.jpg" },
-    respond: respond, keyword: keyword, html: html, member: member
+    respond: respond, keyword: keyword, html: html, member: member, ready: ready, parseLines: parseLines, lastYear: lastYear, parseParty: parseParty
   };
 })();
