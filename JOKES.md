@@ -326,7 +326,7 @@ Partner: Emma Leech. Ids: RIC-nn.
 - **RIC-11** Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first. *(data.js lines; also in lines.md)*
 - **RIC-12** Aaron calls him ‘Golden Balls’. In meetings, in front of clients, and once in a eulogy. Rich has stopped correcting him and had them insured. *(data.js lines; also in lines.md)*
 - **RIC-13** He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since. *(data.js lines; also in lines.md)*
-- **RIC-14** Rich is Aaron’s great hope. He’s in Aaron’s will, Aaron’s succession plan and the Q4 forecast, where he is the only line still going up. *(data.js lines; also in lines.md)*
+- **RIC-14** Rich is Aaron’s great hope to save the business. He’s in Aaron’s will, Aaron’s succession plan and the Q4 forecast, where he is the only line still going up. *(data.js lines; also in lines.md)*
 - **RIC-15** He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight. *(data.js lines; also in lines.md)*
 - **RIC-16** Rich wants to make a name for himself. He’s gone back to ‘Riccardo’ and had it put on an office door in gold. Nobody is sure whose door it was. *(data.js lines; also in lines.md)*
 - **RIC-17** Rich and James are very close. Their desks are four feet apart and neither of them will move. *(data.js lines; also in lines.md)*
@@ -484,6 +484,8 @@ Partner: Hayley Nicholls. Ids: PET-nn.
 - **PET-17** Pete still has a fax machine. You know where you are with a fax. It can’t take photos, it doesn’t remember anything and it has never once given evidence. *(data.js lines; also in lines.md)*
 - **PET-18** Pete was asked to try Teams. He put a Post-it over the camera, a second Post-it over the first one, and a pint glass over the laptop. [IT HAS CLOSED THE TICKET] *(data.js lines; also in lines.md)*
 - **PET-19** Pete keeps a bottle of Bell’s in the filing cabinet, under B for Board. The rest of the cabinet was emptied on legal advice. *(data.js lines; also in lines.md)*
+- **PET-76** Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW] *(data.js lines; also in lines.md)*
+- **PET-77** He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN] *(data.js lines; also in lines.md)*
 - **PET-20** Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE] *(data.js lines; lines.md has a near-duplicate with different wording, see PET-29)*
 - **PET-21** Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY] *(data.js lines; also in lines.md)*
 
@@ -808,12 +810,12 @@ Partner: Katrina Dawson. Ids: DAN-nn.
 - **DAN-13** Dan believes in light-touch regulation. So light that he has touched one file this year, and that was looking for the remote. *(data.js lines; also in lines.md)*
 - **DAN-14** He watches the football at his desk on three screens. He says he’s monitoring for breaches. He means the back four. *(data.js lines; also in lines.md)*
 - **DAN-15** Dan gives every new contract a thorough inspection: top to bottom, slowly, with a torch. He started in March. He is on page two. *(data.js lines; also in lines.md)*
-- **DAN-16** Every time Port Vale or Stoke sack a manager, Dan applies. He has nineteen rejection letters. He has framed the one that used his first name. *(data.js lines; also in lines.md)*
+- **DAN-16** Every time a club sacks its manager, Dan applies. Stoke, Vale, Newcastle Town, Redgate Clayton, England. He has nineteen rejection letters. He has framed the one that used his first name. *(data.js lines; also in lines.md)*
 - **DAN-17** Dan’s out-of-office has been on since 2019. It says ‘back Monday’. It doesn’t say which one. *(data.js lines; also in lines.md)*
 - **DAN-18** He has a lot of passions: darts, golf, the allotment, a fantasy league and the quiz at the Wheatsheaf on Wednesdays. Compliance is what he does when it rains. *(data.js lines; also in lines.md)*
 - **DAN-19** He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions. *(data.js lines; also in lines.md)*
 - **DAN-20** Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one. *(data.js lines; also in lines.md)*
-- **DAN-21** He has done every away day this season and claimed each one as a client visit. He says Plymouth on a Tuesday night is a very demanding client. *(data.js lines; also in lines.md)*
+- **DAN-21** He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client. *(data.js lines; also in lines.md)*
 - **DAN-22** Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look. *(data.js lines; also in lines.md)*
 
 ### Agent replies
@@ -833,7 +835,7 @@ Partner: Katrina Dawson. Ids: DAN-nn.
 - **DAN-30** [legal, lawyer, pete, compliance] Dan is Head of Compliance. Pete’s file is the only one he has ever opened. He closed it again and went back to fantasy football. *(lines.md only)*
 - **DAN-31** [bet, bet365, gamble, odds, fantasy, football, stoke] Dan lives a mile from bet365 and has made them a great deal of money. He calls this ‘supporting local business’. Katrina calls it clause one of the prenup. *(lines.md only)*
 - **DAN-32** [wet, cold, rain, tuesday, night, stoke] Dan tests every new policy the same way: could it do it on a cold, wet Tuesday night in Stoke? He wouldn’t know. On a wet Tuesday night he’s at the match. *(lines.md only)*
-- **DAN-33** [football, stoke, city, vale, match, game, watch, telly, tv] Dan has Sky, TNT and a Firestick a man in Longton sorted for him. He has watched every game this season, live, at work. He calls it horizon scanning. *(lines.md only)*
+- **DAN-33** [football, stoke, city, vale, match, game, watch, telly, tv, england, brazil, stone, redgate, newcastle, drayton, team, support] Dan supports all of them: Stoke, Vale, England, Brazil, Newcastle Town, Stone, Redgate Clayton. He has Sky, TNT and a Firestick from a man in Longton, and has watched every game this season, live, at work. He calls it horizon scanning. *(lines.md only)*
 - **DAN-34** [strategy, plan, policy] Ask Dan for the compliance strategy and he says ‘get it wide, get it in the box’. To be fair it’s a clearer plan than Neil’s. *(lines.md only)*
 - **DAN-35** [team, staff, people, hire, recruit] Dan has one interview question: can you go in goal on a Thursday? The five-a-side has been one short since 2021. *(lines.md only)*
 - **DAN-36** [box, tick, checklist, form, audit, risk] Dan says compliance is all about ticking boxes. He hasn’t ticked one at work since 2022. He ticked eleven on Saturday’s accumulator and calls that a portfolio. *(lines.md only)*
@@ -1048,7 +1050,7 @@ Jokes that name several of the twelve and have no single main target. Each is cr
 | Sam Leech | 10 | 7 | 9 | 11 | 1 | 38 |
 | Riccardo Leech | 10 | 8 | 10 | 19 | 5 | 52 |
 | Emma Leech | 10 | 7 | 8 | 10 | 3 | 38 |
-| Pete Nicholls | 10 | 11 | 14 | 29 | 11 | 75 |
+| Pete Nicholls | 10 | 13 | 14 | 29 | 11 | 77 |
 | Hayley Nicholls | 10 | 7 | 10 | 12 | 4 | 43 |
 | Neil Taylor | 10 | 14 | 11 | 12 | 5 | 52 |
 | Angelique Taylor | 10 | 6 | 9 | 9 | 1 | 35 |

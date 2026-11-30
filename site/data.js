@@ -39,7 +39,7 @@ window.ABG = (function () {
         "Rich doesn’t pitch. He decants. Gives the client twenty minutes to breathe, then goes in nose first.",
         "Aaron calls him ‘Golden Balls’. In meetings, in front of clients, and once in a eulogy. Rich has stopped correcting him and had them insured.",
         "He promised the board he’d disrupt the market from behind. Nobody asked a follow-up question, and the market hasn’t sat down since.",
-        "Rich is Aaron’s great hope. He’s in Aaron’s will, Aaron’s succession plan and the Q4 forecast, where he is the only line still going up.",
+        "Rich is Aaron’s great hope to save the business. He’s in Aaron’s will, Aaron’s succession plan and the Q4 forecast, where he is the only line still going up.",
         "He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.",
         "Rich wants to make a name for himself. He’s gone back to ‘Riccardo’ and had it put on an office door in gold. Nobody is sure whose door it was.",
         "Rich and James are very close. Their desks are four feet apart and neither of them will move.",
@@ -313,12 +313,12 @@ window.ABG = (function () {
         "Dan believes in light-touch regulation. So light that he has touched one file this year, and that was looking for the remote.",
         "He watches the football at his desk on three screens. He says he’s monitoring for breaches. He means the back four.",
         "Dan gives every new contract a thorough inspection: top to bottom, slowly, with a torch. He started in March. He is on page two.",
-        "Every time Port Vale or Stoke sack a manager, Dan applies. He has nineteen rejection letters. He has framed the one that used his first name.",
+        "Every time a club sacks its manager, Dan applies. Stoke, Vale, Newcastle Town, Redgate Clayton, England. He has nineteen rejection letters. He has framed the one that used his first name.",
         "Dan’s out-of-office has been on since 2019. It says ‘back Monday’. It doesn’t say which one.",
         "He has a lot of passions: darts, golf, the allotment, a fantasy league and the quiz at the Wheatsheaf on Wednesdays. Compliance is what he does when it rains.",
         "He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.",
         "Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one.",
-        "He has done every away day this season and claimed each one as a client visit. He says Plymouth on a Tuesday night is a very demanding client.",
+        "He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client.",
         "Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look."
       ],
       tpl: [
@@ -348,6 +348,8 @@ window.ABG = (function () {
         "Pete still has a fax machine. You know where you are with a fax. It can’t take photos, it doesn’t remember anything and it has never once given evidence.",
         "Pete was asked to try Teams. He put a Post-it over the camera, a second Post-it over the first one, and a pint glass over the laptop. [IT HAS CLOSED THE TICKET]",
         "Pete keeps a bottle of Bell’s in the filing cabinet, under B for Board. The rest of the cabinet was emptied on legal advice.",
+        "Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW]",
+        "He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]",
         "Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE]",
         "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]"
       ],
