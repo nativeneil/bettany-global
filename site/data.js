@@ -43,7 +43,8 @@ window.ABG = (function () {
         "He calls it penetration pricing. Katrina calls it giving it away. Both are correct, and he’s doing it by candlelight.",
         "Rich wants to make a name for himself. He’s gone back to ‘Riccardo’ and had it put on an office door in gold. Nobody is sure whose door it was.",
         "Rich and James are very close. Their desks are four feet apart and neither of them will move.",
-        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot."
+        "Asked for his five-year plan, he swirled a glass for ninety seconds and said ‘full-bodied, with a long finish’. Aaron promoted him on the spot.",
+        "Rich calls it disruption. He goes in hard, breaks something expensive and is gone before anyone wakes up. The clients keep asking for him by name."
       ],
       tpl: [
         "Rich heard “{q}” and loosened the roll-neck by one fold. That is the most he has ever loosened it for a client.",
@@ -69,7 +70,8 @@ window.ABG = (function () {
         "Rich fronts the pitch. Emma holds his coat. The contract is always in the coat.",
         "She asked Lisa, very nicely, where the spare keys were kept. Lisa told her. Lisa has not slept properly since.",
         "Emma has never asked for a promotion. Her job title has changed five times. HR can’t find the paperwork and has stopped looking.",
-        "She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office."
+        "She’s ever so helpful. She helped James with his diary, Katrina with the banking log-in and Aaron out of his own office.",
+        "Emma teaches executive presence. Three directors have had the one-to-one. None of them will say what was covered, and all of them now stand up when she comes in."
       ],
       tpl: [
         "Emma said “{q}” sounded lovely and made everyone a tea. By the time it had brewed, it was hers.",
@@ -96,7 +98,8 @@ window.ABG = (function () {
         "Aaron has moved his desk so his back is to the wall and he can see James at all times. He says it’s feng shui. Angelique says it isn’t.",
         "He locks his laptop when he goes for a wee. Recently he has started taking it with him.",
         "He gave Rich the corner office next to his own. Aaron says the light is better for Rich’s skin.",
-        "Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’. James has asked to borrow the highlighter."
+        "Aaron has read the articles of association four times this month. He has highlighted the word ‘removal’. James has asked to borrow the highlighter.",
+        "Aaron still likes to open every pitch himself. These days he needs Rich to help him get it up on the screen."
       ],
       tpl: [
         "Aaron heard “{q}” and turned the fog machine to its highest setting, which is labelled ‘Throb’.",
@@ -121,7 +124,8 @@ window.ABG = (function () {
         "Lisa says ‘no’ the way other people say ‘harder’: clearly, repeatedly, and to her husband.",
         "She’s on top of everything. Operations, people, the fog machine. Nobody else has been on top of anything since 2023.",
         "Lisa lets Aaron think he’s in charge. It’s the kindest thing anyone does in this building, and she does it nightly.",
-        "She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact."
+        "She’s had her hands on everybody’s package this year. Redundancy packages. She does them firmly and without eye contact.",
+        "Lisa does the performance reviews. Yours lasted four minutes. She says that’s about average and you’re not to take it personally."
       ],
       tpl: [
         "Lisa has reviewed your request for “{q}”. It’s a no. You may ask again, slower, with three quotes from approved suppliers.",
@@ -154,7 +158,8 @@ window.ABG = (function () {
         "He’ll explain the singularity for ninety minutes without drawing breath. Nobody finishes. Several people leave their bodies.",
         "Neil doesn’t drink. At the offsite he took a ‘heroic dose’ and tried to merge with the Q3 forecast. They were found together in the hot tub.",
         "He follows Elon’s every word. He named his standing desk after a rocket. It also goes up without warning and comes down in pieces.",
-        "Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes."
+        "Neil automated his own job in March and hasn’t told anyone. Clients prefer the agent. It listens. It finishes.",
+        "Neil has twelve agents doing his job and one doing his marriage. Angelique says the agent is more present and has asked if it does weekends."
       ],
       tpl: [
         "Neil put “{q}” into four different models at once and watched. He says it’s research. He has been watching for six hours.",
@@ -179,7 +184,8 @@ window.ABG = (function () {
         "She says the company’s energy is blocked and she can release it by hand. She means reiki. She has stopped clarifying.",
         "Her wellness retreat promises a deep release. Katrina confirms that what gets released is £4,000 a head.",
         "Angelique can tell when you’re holding tension in your lower quarter. It’s Q4. It’s always Q4.",
-        "She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask."
+        "She replaced the staff survey with a hands-on aura check. Engagement is up. So are complaints. So, she tells us, is Neil’s kundalini. We did not ask.",
+        "Angelique checks the vibe in every room. If it’s stiff, she loosens it. If it’s flat, she lifts it. If it’s Neil, she opens a window."
       ],
       tpl: [
         "Angelique senses that “{q}” is holding a lot of tension. Lie back, breathe out, and let her work it loose.",
@@ -205,7 +211,8 @@ window.ABG = (function () {
         "Every January she asks what happened. Every January nobody will look at her.",
         "Sober Hayley is firm, patient and always finishes on time. Prosecco Hayley has never finished before 4am and has never done it quietly.",
         "She puts out fires all day. At 9pm she starts them. She would like both sentences struck from a record she can’t remember making.",
-        "She’s married to Pete and is still the one HR worries about in December."
+        "She’s married to Pete and is still the one HR worries about in December.",
+        "Hayley’s client experience is excellent until nine o’clock. After nine it’s unforgettable, to everybody except Hayley."
       ],
       tpl: [
         "Hayley has reviewed “{q}” sensibly and will reply by Friday. Ask her again after one prosecco and she’ll do it on the table.",
@@ -236,7 +243,8 @@ window.ABG = (function () {
         "James practises his first speech as CEO in the car. It thanks Aaron warmly for laying the groundwork. It is entirely in the past tense.",
         "Other men have golf. James has succession planning: a forty-slide deck called ‘Day One’ and Aaron’s parking space as his lock screen.",
         "James introduces her as ‘my partner, Sam’ and then leaves a pause. Three clients now send Christmas cards to ‘James and his husband’. He has corrected none of them. One is a seven-figure account.",
-        "He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. Taking over, he says, is a job for a human. He has one in mind."
+        "He’s been doing it by hand for thirty years and doesn’t see why a machine should take over now. Taking over, he says, is a job for a human. He has one in mind.",
+        "James likes to get into bed with a client early, align on deliverables and stay for the full engagement. He leaves a slide deck on the pillow."
       ],
       tpl: [
         "James would like to circle back on “{q}”. Then circle it again, slowly, and touch base with it properly before close of play.",
@@ -262,7 +270,8 @@ window.ABG = (function () {
         "Sam wants her husband in the big chair and has a nine-point plan to get him there. Seven of the points are legal. One involves the fog machine.",
         "She has started bringing Aaron coffee. Aaron has started having it tested.",
         "Ask Sam how far is too far for a promotion and you get a long silence, then ‘define far’. Then she asks who wants to know.",
-        "James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement."
+        "James calls her ‘my partner, Sam’. Half the client list thinks Sam is a man called Samuel. She has met them all, in person, and still not cleared it up. It tests well with procurement.",
+        "As Chief Relevance Officer, Sam keeps the firm on top of whatever’s hot. This quarter it’s her. She has put it in the board pack."
       ],
       tpl: [
         "Sam wrote fourteen captions for “{q}”. The best is ‘{Q}: we’ll take you all the way.’ Legal is coming up the stairs.",
@@ -288,7 +297,8 @@ window.ABG = (function () {
         "Her safe word is ‘budget’. She uses it about every four minutes.",
         "Katrina has one budget line she never cuts. It says ‘P. Nicholls, misc. legal’. It is bigger than payroll and she pays it without looking up.",
         "Katrina holds the purse strings. Aaron asked to hold them once, briefly, at Christmas. She let him touch the bag.",
-        "She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football."
+        "She looked at the pivot’s figures and said they were the least attractive thing she’d ever seen. Then she saw what Dan spends on fantasy football.",
+        "Katrina decides who gets paid and how much. Dan has been on a performance-related arrangement at home since 2019. The out-of-office is not a coincidence."
       ],
       tpl: [
         "Katrina has seen the cost of “{q}”. It’s not going in. She was very clear that it’s not going in.",
@@ -319,7 +329,8 @@ window.ABG = (function () {
         "He does four hours of work a week and forty on fantasy football. He says it’s all about getting the right men in the right positions.",
         "Dan is the firm’s whistleblowing officer. He has never blown anything at work. At five-a-side he has been on the wrong end of the whistle eleven times this season and argued every one.",
         "He has done every away day this season and claimed each one as a client visit. He says Market Drayton Town on a wet Tuesday night is a very demanding client.",
-        "Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look."
+        "Dan insists on full disclosure from every new client: a small room, the blinds down, everything out on the table. Then the darts come on and he forgets to look.",
+        "Dan says compliance is all about what you can get away with. So are five-a-side, golf and leaving at two. He is very good at all four."
       ],
       tpl: [
         "Dan has frisked “{q}” for compliance. A quick pat-down, nothing below the waist, all done by kick-off.",
@@ -351,7 +362,8 @@ window.ABG = (function () {
         "Every time someone says ‘we’ve been going back through the archive’, Pete has to sit down. [HE IS SITTING DOWN NOW]",
         "He’s done the Respect at Work course nine times. Hayley books him in. She says it’s the only two hours a week she knows where his hands are. [HAYLEY HAS ASKED US TO KEEP THAT IN]",
         "Pete’s legal defence is now the firm’s largest cost after the fog machines. The barrister has a company car. The barrister’s junior has a company car. [KATRINA IS AWARE]",
-        "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]"
+        "Pete has been in the closet since 1987. It’s the stationery closet on the second floor. No cameras, no Wi-Fi, a kettle. He says a man could be himself in there. [HR HAS A KEY]",
+        "Pete says in his day you closed a deal with a firm hand, four pints and no paperwork. Legal say it’s the lack of paperwork that’s costing us."
       ],
       tpl: [
         "Pete heard “{q}” and said ‘ooh, matron’. It is 2026. We have apologised to you by email. [HR]",
