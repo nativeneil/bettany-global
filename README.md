@@ -27,3 +27,11 @@ Edit `public/lines.md`. It is grouped by person and explains its own format. The
 npm run build   # writes dist/
 npm run dev     # builds, then serves dist/
 ```
+
+## Links to a section
+
+`/#smoulder` opens a world. `/#smoulder/team` opens a section (home, team, org, services, agent, lastyear). `/#soho/team/pete` opens a person. World names: maison, smoulder, ch969, reduced, soho.
+
+## Cross-browser check
+
+`tools/cross-browser.mjs` opens every section of every world at nine screen sizes in Chromium, Firefox or WebKit and prints what it finds. See the comment at the top of the file.
