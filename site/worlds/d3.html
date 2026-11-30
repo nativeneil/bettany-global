@@ -128,8 +128,8 @@
 .ln .hs{position:absolute;left:0;right:0;top:0;bottom:26px}
 .hs{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .ad{flex:0 0 100%;width:100%;min-width:0;height:100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#000}
-.ad .pt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.ad .shade{background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 54%,#000 90%)}
+.ad .pt{position:absolute;inset:0 0 auto 0;width:100%;height:54%;object-fit:cover;object-position:50% 28%}
+.ad .shade{background:linear-gradient(180deg,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 12%,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 52%,#000 56%)}
 .low{position:absolute;left:4%;right:4%;bottom:10px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .pitch{background:#000;color:#fff;font:italic 500 min(4.3cqw,18.5px)/1.28 var(--ar);padding:.3em .5em;max-width:100%}
 .subs{font:400 min(6cqw,25.8px)/1.18 var(--tt);color:#fff;max-width:100%;min-height:3.6em}
@@ -403,10 +403,10 @@
   .lt .nm{font-size:20px}
   .bugs{gap:2px}.live{font-size:14px}.prem{font-size:12px}
   .prem b{font-size:24px}
-  .ad .pt{right:auto;width:42%}
+  .ad .pt{right:auto;width:42%;height:100%;object-position:50% 22%}
   .ad .shade{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 36%,#000 44%)}
   .low{left:44%;right:3%;top:8px;bottom:8px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;justify-content:flex-start}
-  .low > *{max-width:100%;min-width:0}
+  .low > *{max-width:100%;min-width:0;flex:none}
   .disc{right:auto;width:40%;top:62px;font-size:16px}
   .slab{left:21%;top:auto;bottom:10px;height:calc(100cqh - 170px);min-height:80px}
   .wbtn{right:auto;left:4%;top:62px}

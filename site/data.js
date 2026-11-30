@@ -255,7 +255,7 @@ window.ABG = (function () {
       frag: { name: "SYNERGY", kind: "Vintage 1987", notes: ["Three martinis", "Low-hanging fruit", "Aaron’s chair, still warm"] },
       bio: { prompt: "My love language", answer: "Touching base. Circling back. Taking it offline." },
       phone: { number: "0898 TOUCH-BASE", pitch: "“Let’s touch base. No, stay on the line, I want to circle back. Slowly. Have you got the bandwidth?”" },
-      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Firm grip. Eyeing the top shelf." },
+      sticker: { was: "£1,350 a day", now: "£1.99", note: "Vintage. Firm grip. Eyeing the top shelf. Nectar Price with card: collect the whole board and the company is yours.", nectar: { price: "£1.49" } },
       sign: "TOUCHING BASE · DEEP DIVES DAILY",
       replacedBy: "A DocuSign link. It doesn’t wink, and it has no designs on Aaron’s office."
     },
