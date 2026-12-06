@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Director in therapy after turkey swept away on ‘river of gravy’ | The Bettany Globe</title>
-<meta name="description" content="The Bettany Globe, late gravy edition. A turkey is lost at table, the search is called off when the pub opens, and a director of A. Bettany Global plans to bring his own granules. A parody.">
+<meta name="description" content="The Bettany Globe, late gravy edition. A turkey is swept away on Christmas Day at the in-laws’, a director of A. Bettany Global is in therapy, and the granules are in his wife’s coat. A parody.">
 <meta name="theme-color" content="#F5F1E6">
 <link rel="icon" href="/logo.jpg">
 <meta property="og:type" content="article">
@@ -38,7 +38,7 @@ a:hover{color:var(--red)}
 h1,h2,p,figure,blockquote,ol,dl,dd{margin:0}
 
 .paper{
-  max-width:1200px;margin:0 auto;padding:12px 14px 26px;
+  max-width:1200px;margin:0 auto;padding:8px 14px 26px;
   padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));
   background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -49,44 +49,64 @@ h1,h2,p,figure,blockquote,ol,dl,dd{margin:0}
 .label{font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 
 /* ---------- top of the page ---------- */
-.folio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-bottom:7px;border-bottom:1px solid var(--ink);font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-
-.mast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;padding:14px 0 10px;text-align:center}
-.mast-mid{grid-column:1/-1}
-.mast-title{font-family:var(--black);font-weight:700;font-size:clamp(2rem,9.6vw,5.6rem);line-height:1;letter-spacing:.01em;text-wrap:balance}
-.mast-motto{margin-top:6px;font-style:italic;font-size:14px;line-height:1.3;color:var(--soft);text-wrap:balance}
-.ear{border:1px solid var(--ink);padding:7px 8px;font-size:12.5px;line-height:1.3}
+.mast{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;text-align:center}
+.mast-title{font-family:var(--black);font-weight:700;font-size:clamp(1.75rem,7.6vw,4.4rem);line-height:1;letter-spacing:.01em;text-wrap:balance}
+.mast-motto{display:none;margin-top:6px;font-style:italic;font-size:14px;line-height:1.3;color:var(--soft);text-wrap:balance}
+.ear{display:none;border:1px solid var(--ink);padding:7px 8px;font-size:12.5px;line-height:1.3}
 .ear b{display:block;margin-bottom:2px;font:700 11px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:700px){
+  .mast{padding:12px 0 10px}
+  .mast-motto{display:block}
+}
 @media(min-width:860px){
   .mast{grid-template-columns:172px minmax(0,1fr) 172px;gap:18px}
-  .mast-mid{grid-column:auto}
+  .ear{display:block}
   .ear-l{order:-1}
 }
 
-.dateline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;padding:5px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);font:500 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-@media(min-width:700px){.dateline{justify-content:space-between}}
+.dateline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;padding:3px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);font:500 10.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.wide{display:none}
+@media(min-width:700px){
+  .dateline{justify-content:space-between;padding:5px 0;font-size:12px;letter-spacing:.14em}
+  .wide{display:inline}
+}
 
 /* ---------- breaking ---------- */
-.breaking{display:flex;align-items:stretch;margin-top:12px;background:var(--ink);color:#fff;overflow:hidden}
-.breaking-tag{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--red);font:700 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.breaking{display:flex;align-items:stretch;margin-top:8px;background:var(--ink);color:#fff;overflow:hidden}
+.breaking-tag{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--red);font:700 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .breaking-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.5s ease-in-out infinite}
 .crawl{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
-.track{flex:none;display:inline-flex;white-space:nowrap;animation:crawl 30s linear infinite;will-change:transform}
+.track{flex:none;display:inline-flex;white-space:nowrap;animation:crawl 35s linear infinite;will-change:transform}
 .set{display:inline-flex;align-items:center}
-.set span{display:inline-flex;align-items:center;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.set span{display:inline-flex;align-items:center;font:500 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .set span::after{content:"";width:7px;height:7px;margin:0 18px;background:var(--red)}
+@media(min-width:700px){
+  .breaking{margin-top:12px}
+  .breaking-tag{padding:9px 12px;font-size:15px}
+  .set span{font-size:14px}
+}
 @keyframes crawl{to{transform:translateX(-50%)}}
 @keyframes blink{50%{opacity:.25}}
 
 /* ---------- the lead ---------- */
-.headline{margin:18px 0 16px;font-weight:900;font-size:clamp(2.1rem,8.2vw,4.8rem);line-height:.98;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+.headline{margin:12px 0 10px;font-weight:900;font-size:clamp(1.75rem,7.6vw,4.8rem);line-height:.98;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
 
 .lead{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .lead-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
-.subhead{font-weight:500;font-size:clamp(1.35rem,3.6vw,1.9rem);line-height:1.17;text-wrap:pretty}
-.byline{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.byline b{padding:3px 7px 4px;background:var(--red);color:#fff;font-weight:700}
+.subhead{font-weight:500;font-size:clamp(1.1rem,3.4vw,1.9rem);line-height:1.17;text-wrap:pretty}
+.byline{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.byline b{padding:2px 6px 3px;background:var(--red);color:#fff;font-weight:700}
 @media(min-width:640px){.lead-top{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px}}
+@media(min-width:700px){.headline{margin:18px 0 16px}}
+/* phones: headline, then the first two paragraphs, then the photo */
+@media(max-width:639.98px){
+  .lead-main{display:flex;flex-direction:column}
+  .lead-top,.story{display:contents}
+  .lead-top>div{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+  .lead-main figure{order:1;margin:2px 0 14px}
+  .story p:nth-child(n+3){order:2}
+  .pull{order:3}
+}
 
 .ph{position:relative;background:var(--paper)}
 .ph img{width:100%;height:auto;object-fit:cover;filter:grayscale(1) contrast(1.14) brightness(1.04);mix-blend-mode:multiply}
@@ -183,11 +203,6 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
 <div class="paper">
 
   <header>
-    <div class="folio">
-      <span>No. 2 · Christmas Party Special</span>
-      <a href="/">A. Bettany Global: front office →</a>
-    </div>
-
     <div class="mast">
       <div class="mast-mid">
         <p class="mast-title">The Bettany Globe</p>
@@ -199,8 +214,8 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
 
     <div class="dateline">
       <span>Stoke-on-Trent</span>
-      <span>Sunday 6 December 2026</span>
-      <span>Circulation: twelve</span>
+      <span><span class="wide">Sunday </span>6 December 2026</span>
+      <span class="wide">Circulation: twelve</span>
     </div>
 
     <div class="breaking">
@@ -208,15 +223,17 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
       <div class="crawl">
         <div class="track">
           <div class="set">
-            <span>Turkey swept from table on river of gravy</span>
+            <span>Turkey swept from in-laws’ table on river of gravy</span>
             <span>RNLI: ‘Stoke-on-Trent is not on the coast’</span>
             <span>Granules believed to be in the coat</span>
+            <span>HMRC raids gravy lab</span>
             <span>Cleethorpes asks Stoke to stop sending its dinners</span>
           </div>
           <div class="set" aria-hidden="true">
-            <span>Turkey swept from table on river of gravy</span>
+            <span>Turkey swept from in-laws’ table on river of gravy</span>
             <span>RNLI: ‘Stoke-on-Trent is not on the coast’</span>
             <span>Granules believed to be in the coat</span>
+            <span>HMRC raids gravy lab</span>
             <span>Cleethorpes asks Stoke to stop sending its dinners</span>
           </div>
         </div>
@@ -231,7 +248,7 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
       <article class="lead-main">
         <div class="lead-top">
           <div>
-            <p class="subhead">Riccardo Leech to Smuggle Bisto Into Christmas Meal. Wife Emma Denies Being ‘Mule’</p>
+            <p class="subhead">Riccardo Leech to Smuggle Bisto Into In‑Laws’, Paid For by Refereeing Under-9s</p>
             <p class="byline"><b>Exclusive</b><span>By Our Gravy Correspondent</span></p>
           </div>
           <figure>
@@ -241,33 +258,34 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
         </div>
 
         <div class="story">
-          <p><b>Rich Leech is in therapy</b> over the gravy at the firm’s Christmas meal. He has had six sessions. His therapist is now seeing someone.</p>
-          <p>He likes a spoon to stand up in it. <b>Last year’s gravy took the turkey.</b></p>
-          <p><b>This year he is smuggling in Bisto.</b> The granules are in the coat. Emma is holding the coat. She denies being a mule. She has ordered tea for the table. Boiling. “Don’t worry about the bags.”</p>
-          <p><b>Plan B is a secret lab,</b> paid for by refereeing under-9s.</p>
-          <p><b>Katrina will not expense the £2.10 tub:</b> “It’s not going in.” Rich says it is going in, potatoes first.</p>
-          <p><b>Lisa has already paid the venue £15 corkage</b> on “one outside sauce”. Nobody has told Rich. He is enjoying the smuggling.</p>
+          <p><b>Rich Leech is in therapy</b> over the gravy at his in-laws’ on Christmas Day. Six sessions so far. His therapist is now seeing someone.</p>
+          <p><b>He pays for it in cash, earned refereeing under-9s football.</b> Notes under the half-time oranges. Paid by the hour. Forty-one minutes of stoppage time.</p>
+          <p>He likes a spoon to stand up in it. He tells Emma’s mum hers is lovely. <b>Last year it took the turkey.</b></p>
+          <p><b>This year he is smuggling Bisto into his in-laws’.</b> The granules are in the coat. Emma is holding the coat, at her own mum’s door. She denies being a mule. She also denies it to her mum.</p>
+          <p><b>None of the cash was declared.</b> It also funds a secret gravy lab. HMRC raided it and found only granules.</p>
+          <p><b>Emma’s mum has known for years.</b> There is a tub of Bisto in her cupboard with his name on it. Nobody has told Rich. He is enjoying the smuggling.</p>
         </div>
 
         <blockquote class="pull">
-          <p>“A Yorkshire pudding should not have a waterline.”</p>
-          <cite>Rich Leech, at the inquest</cite>
+          <p>“I like my gravy like I like my tarmac. Thick, laid hot and paid for in cash.”</p>
+          <cite>Rich Leech, in his statement to HMRC</cite>
         </blockquote>
       </article>
 
-      <aside class="rail" aria-label="The night of the turkey">
+      <aside class="rail" aria-label="The day of the turkey">
         <section class="log">
-          <p class="log-top">Christmas 2025</p>
+          <p class="log-top">Christmas Day 2025 · The in-laws’</p>
           <div class="log-body">
-            <h2 class="box-title">The night of the turkey</h2>
+            <h2 class="box-title">The day of the turkey</h2>
             <dl class="lines">
-              <div><dt>20:31</dt><dd>He pours and it does not stop. The turkey lifts.</dd></div>
-              <div><dt>20:34</dt><dd>It takes the fire exit.</dd></div>
-              <div><dt>20:36</dt><dd>RNLI called: “Stoke-on-Trent is not on the coast.” Rich: “It was that night.”</dd></div>
-              <div><dt>22:15</dt><dd>Last seen on the Trent, passing Stone. It has now been further than the firm.</dd></div>
-              <div><dt>00:30</dt><dd>Search called off. The pub is open.</dd></div>
-              <div><dt>Boxing Day</dt><dd>Remains come ashore at Cleethorpes. Emma identifies it: “At peace and, for the first time, moist.”</dd></div>
-              <div><dt>This year</dt><dd>A minute’s silence, led by Aaron. Forty minutes have been set aside.</dd></div>
+              <div><dt>14:52</dt><dd>He pours and it does not stop. The turkey lifts.</dd></div>
+              <div><dt>14:55</dt><dd>Out by the cat flap and down the drive.</dd></div>
+              <div><dt>15:00</dt><dd>The King’s Speech. Nobody mentions the turkey. Rich says “lovely gravy” twice.</dd></div>
+              <div><dt>15:04</dt><dd>RNLI called: “Stoke-on-Trent is not on the coast.” Rich: “It is today.”</dd></div>
+              <div><dt>17:30</dt><dd>Last seen on the Trent, passing Stone. It has now been further than the firm.</dd></div>
+              <div><dt>19:00</dt><dd>Search called off. There is trifle.</dd></div>
+              <div><dt>Boxing Day</dt><dd>Remains come ashore at Cleethorpes. Emma identifies it: “At peace and, for the first time, moist.” Her mum is not to be told.</dd></div>
+              <div><dt>This year</dt><dd>Emma’s mum has bought him a plate with a rim.</dd></div>
             </dl>
           </div>
         </section>
@@ -284,14 +302,14 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
           <ol class="losses">
             <li><i>11</i><span><b>Sprouts.</b> Nobody has ever searched for a sprout.</span></li>
             <li><i>2</i><span><b>Pigs in blankets.</b> One blanket recovered.</span></li>
-            <li><i>1</i><span><b>Yorkshire pudding.</b> Went down with all peas.</span></li>
+            <li><i>1</i><span><b>Yorkshire pudding.</b> Rich: “It should not have a waterline.”</span></li>
             <li><i>1</i><span><b>Turkey.</b> Gone to a thicker place. No flowers, granules only.</span></li>
           </ol>
         </section>
 
         <figure>
           <div class="ph ph-emma"><img src="img/emma.jpg" width="400" height="736" loading="lazy" alt="Emma Leech in a black dress, hands clasped, smiling slightly"></div>
-          <figcaption>Emma Leech, asked where the coat is. She smiled like this for some time.</figcaption>
+          <figcaption>Emma Leech at her mum’s, asked where the coat is. She asked for the kettle. Boiling. “Don’t worry about the bags.”</figcaption>
         </figure>
       </div>
 
@@ -302,12 +320,25 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
             <h2 class="box-title">The gravy laundering</h2>
           </div>
           <dl class="lines">
-            <div><dt>The cash</dt><dd>He referees under-9s football. Notes only, kept under the oranges.</dd></div>
-            <div><dt>Stoppage time</dt><dd>Forty-one minutes. He is paid by the hour.</dd></div>
             <div><dt>The parents</dt><dd>They shout he does not know what he is doing. He knows exactly what he is doing.</dd></div>
-            <div><dt>The lab</dt><dd>Turns the cash into a thickener no venue can detect. He calls it a reduction.</dd></div>
+            <div><dt>The lab</dt><dd>Turns the cash into a thickener no mother-in-law can detect. He calls it a reduction.</dd></div>
             <div><dt>Batch 7</dt><dd>Would not stop thickening. The room is sealed. It is still in there.</dd></div>
             <div><dt>Project Whisper</dt><dd>Pale. No smell, no taste. Fourteen months. It is cornflour.</dd></div>
+          </dl>
+        </section>
+
+        <section>
+          <div class="box-head">
+            <p class="label">Tax inquiry</p>
+            <h2 class="box-title">HMRC v. Leech</h2>
+          </div>
+          <dl class="lines">
+            <div><dt>The charge</dt><dd>Running a gravy train.</dd></div>
+            <div><dt>The defence</dt><dd>“Proper gravy doesn’t run.”</dd></div>
+            <div><dt>His tax return</dt><dd>Income from refereeing: “The love of the game.”</dd></div>
+            <div><dt>R&amp;D tax credit</dt><dd>Claimed for the lab. Asked what it has discovered, he declined to say.</dd></div>
+            <div><dt>Business loss</dt><dd>One turkey, “lost at sea”. HMRC notes it was his mother-in-law’s.</dd></div>
+            <div><dt>The books</dt><dd>Katrina: “Absolutely not. It’s not going in.”</dd></div>
           </dl>
         </section>
       </div>
