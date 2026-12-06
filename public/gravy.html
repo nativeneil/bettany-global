@@ -75,7 +75,7 @@ h1,h2,h3,p,figure,blockquote,ol,ul,dl,dd{margin:0}
 .breaking-tag{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--red);font:700 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .breaking-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.5s ease-in-out infinite}
 .crawl{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
-.track{flex:none;display:inline-flex;white-space:nowrap;animation:crawl 70s linear infinite;will-change:transform}
+.track{flex:none;display:inline-flex;white-space:nowrap;animation:crawl 84s linear infinite;will-change:transform}
 .set{display:inline-flex;align-items:center}
 .set span{display:inline-flex;align-items:center;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .set span::after{content:"";width:7px;height:7px;margin:0 18px;background:var(--red)}
@@ -122,10 +122,12 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
 .log{border:3px solid var(--ink)}
 .log-top{padding:6px 12px 7px;background:var(--ink);color:var(--paper);font:700 12px/1.2 var(--sans);letter-spacing:.26em;text-transform:uppercase}
 .log-body{padding:12px 14px 6px}
-.log dl{margin-top:11px}
-.log dl div{padding:7px 0 8px;border-top:1px solid var(--hair);font-size:15.5px;line-height:1.36}
-.log dt{display:inline;margin-right:.4em;font:700 13.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-variant-numeric:tabular-nums}
-.log dd{display:inline}
+.log dl,.lab dl{margin-top:11px}
+.log dl div,.lab dl div{padding:7px 0 8px;border-top:1px solid var(--hair);font-size:15.5px;line-height:1.36}
+.log dt,.lab dt{display:inline;margin-right:.4em;font:700 13.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);font-variant-numeric:tabular-nums}
+.log dd,.lab dd{display:inline}
+.lab>p{margin-top:10px;font-size:15.5px;line-height:1.4}
+.lab dl+p{margin-top:0;padding-top:9px;border-top:1px solid var(--hair)}
 
 /* in memoriam */
 .memo>p{padding:9px 0 10px;border-top:1px solid var(--hair);font-size:15px;line-height:1.36;text-align:center;text-wrap:balance}
@@ -238,6 +240,8 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
             <span>Search called off at 00:30. Pub was open</span>
             <span>Remains ashore at Cleethorpes. Wife makes identification</span>
             <span>Therapist now in therapy</span>
+            <span>Under-9s match enters 41st minute of stoppage time. Referee is paid by the hour</span>
+            <span>Secret lab’s only success is cornflour</span>
             <span>Granules believed to be in the coat</span>
             <span>Katrina: ‘It’s not going in.’ Rich: ‘It is going in’</span>
             <span>Wreath laid on gravy. Wreath sinks</span>
@@ -250,6 +254,8 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
             <span>Search called off at 00:30. Pub was open</span>
             <span>Remains ashore at Cleethorpes. Wife makes identification</span>
             <span>Therapist now in therapy</span>
+            <span>Under-9s match enters 41st minute of stoppage time. Referee is paid by the hour</span>
+            <span>Secret lab’s only success is cornflour</span>
             <span>Granules believed to be in the coat</span>
             <span>Katrina: ‘It’s not going in.’ Rich: ‘It is going in’</span>
             <span>Wreath laid on gravy. Wreath sinks</span>
@@ -290,7 +296,8 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
           <p>This year he is thinking of bringing his own. The product is Bisto. The form is granules. He calls the quantity “personal use”.</p>
           <p>At the firm, Rich fronts the pitch and Emma holds his coat. We understand the granules are in the coat. A tub rattles. Mrs Leech has walked very smoothly since November.</p>
           <p>She denies being a mule. “I’m just helping out,” she said. She has asked the venue for a pot of tea for the table, boiling, “and don’t worry about the bags”.</p>
-          <p>Six sessions have cost him £420. A tub is £2.10. Katrina Dawson, CFO, refused the £2.10. “It’s not going in,” she said. Mr Leech has confirmed that it is going in. It is going on the potatoes first.</p>
+          <p>Bisto is the short-term plan. The long-term plan is a private laboratory, paid for in cash from refereeing under-9s football.</p>
+          <p>Katrina Dawson, CFO, refused £2.10 for the tub. “It’s not going in,” she said. Mr Leech has confirmed that it is going in. It is going on the potatoes first.</p>
           <p>Lisa Bettany declined to comment. The venue says a woman rang on Tuesday, agreed corkage of £15 on “one outside sauce” and paid on the spot. She gave no name. She did not need to.</p>
           <p>Mr Leech has not been told. It was felt he was enjoying the smuggling.</p>
           <p>The meal is later this month. His therapist has booked the morning after. For herself.</p>
@@ -364,7 +371,7 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
             <span class="stamp">Confidential</span>
             <p class="notes-head">Client: R.L. · Ref: Gravy/26</p>
             <p><b>Session 1.</b> Asked what brought him here. He said “the current”.</p>
-            <p><b>Session 2.</b> Asked him to describe the gravy. He poured my water over my desk and said “That.”</p>
+            <p><b>Session 2.</b> He pays in cash. Fives and tens. They smell of oranges.</p>
             <p><b>Session 3.</b> Asked him to draw somewhere he feels safe.</p>
             <svg class="doodle" viewBox="0 0 200 122" role="img" aria-label="His drawing: a brown rectangle with a spoon standing upright in it">
               <path d="M21 63 C62 58 141 61 179 60 L181 106 C131 110 69 108 20 107 Z" fill="#6B4220" fill-opacity=".86" stroke="#3B2410" stroke-width="2.2" stroke-linejoin="round"/>
@@ -380,9 +387,7 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
             <p><b>Session 6.</b> He told me about the turkey. I have started seeing someone myself. She has asked me not to mention the turkey.</p>
           </div>
         </section>
-      </div>
 
-      <div class="col">
         <section>
           <div class="box-head">
             <p class="label">Science</p>
@@ -411,6 +416,25 @@ figcaption{padding-top:6px;font-size:13.5px;line-height:1.36;color:var(--soft)}
               <p class="st-note">The spoon went in on Tuesday. We cannot get it out.</p>
             </li>
           </ol>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="lab">
+          <div class="box-head">
+            <p class="label">Investigation</p>
+            <h2 class="box-title">The gravy laundering</h2>
+            <p class="box-dek">On Saturday mornings Mr Leech referees under-9s football. He is paid in cash. The cash does not stay cash.</p>
+          </div>
+          <p>The notes go into the kit bag, under the oranges. From there they go into a private laboratory. Its one job is a thickening agent no venue can detect. Accountants call this laundering. He calls it a reduction.</p>
+          <p>Last Saturday’s match had forty-one minutes of stoppage time. He is paid by the hour. A penalty was given during the half-time oranges. Parents on the touchline shout that he does not know what he is doing. He knows exactly what he is doing.</p>
+          <dl>
+            <div><dt>Project Cufflink</dt><dd>A granule shaped like a cufflink. Got past the door. Then it rained. One shirt was lost.</dd></div>
+            <div><dt>Project Anchor</dt><dd>A gravy that sets in the boat. It set in eleven seconds. The boat is now a paperweight.</dd></div>
+            <div><dt>Batch 7</dt><dd>Would not stop thickening. The room has been sealed. It is still in there.</dd></div>
+            <div><dt>Project Whisper</dt><dd>A pale powder with no smell and no taste. The lab’s only success. Fourteen months’ work. It is cornflour.</dd></div>
+          </dl>
+          <p>It is the only department at the firm with a budget. It has never asked Katrina for a penny. Dan Dawson, whistleblowing officer, has been asked to blow the whistle on a referee. He says he has waited his whole life.</p>
         </section>
 
         <section class="says">
